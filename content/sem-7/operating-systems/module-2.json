@@ -1,0 +1,665 @@
+{
+  "title": "Process and Threads",
+  "sources": [
+    "Module 2/Module 2 - Slides part 1 (Processes and Threads).pptx",
+    "Module 2/Module 2 - Slides part 2 (Synchronization).pptx",
+    "Modules 1-2 Combined/Modules 1-2 - Notes with Mnemonics.pdf (Module 2 part)",
+    "Modules 1-2 Combined/Modules 1-2 - Last Minute Important.pdf (Module 2 part)",
+    "Past Papers/CAT1_Aug2026_C14+E11+E12.jpg (question 3b only)"
+  ],
+  "questions": [
+    {
+      "id": "process-definition",
+      "type": "mcq",
+      "topic": "Process concept",
+      "q": "What is a process?",
+      "correct": "A program in execution",
+      "wrong": ["An executable file on disk", "A block of shared memory", "A queue of waiting jobs"],
+      "explain": "A program is passive. It becomes a process when its executable file is loaded into memory and runs."
+    },
+    {
+      "id": "process-memory-sections",
+      "type": "match",
+      "topic": "Process concept",
+      "q": "Match each section of a process in memory to its contents.",
+      "pairs": [["Text", "Machine instructions"], ["Data", "Global and static variables"], ["Heap", "Memory allocated dynamically at run time"], ["Stack", "Function parameters, return addresses and local variables"]],
+      "explain": "From high to low addresses the usual order is stack, heap, data and text."
+    },
+    {
+      "id": "malloc-section",
+      "type": "mcq",
+      "topic": "Process concept",
+      "q": "In a C program, where does memory obtained with `malloc()` come from?",
+      "correct": "Heap",
+      "wrong": ["Stack", "Data section", "Text section"],
+      "explain": "The heap holds memory allocated dynamically during execution."
+    },
+    {
+      "id": "stack-contents",
+      "type": "multi",
+      "topic": "Process concept",
+      "q": "Which of these are stored on the stack of a process?",
+      "correct": ["Return addresses", "Local variables", "Function parameters"],
+      "wrong": ["Global variables", "Machine instructions"],
+      "explain": "The stack holds temporary data for function calls. Global variables are in the data section and instructions are in the text section."
+    },
+    {
+      "id": "program-vs-process",
+      "type": "multi",
+      "topic": "Process concept",
+      "q": "Which statements about programs and processes are true?",
+      "correct": ["A program is a passive entity stored on disk", "A process uses the CPU, memory and I/O", "One program can create many processes"],
+      "wrong": ["A stored program uses CPU time", "A process exists until its file is deleted"],
+      "explain": "A process exists only from creation to termination. Several users running the same program give several processes."
+    },
+    {
+      "id": "process-becomes",
+      "type": "fill",
+      "topic": "Process concept",
+      "q": "A program is a ___ entity, while a process is an ___ entity.",
+      "blanks": [["passive"], ["active"]],
+      "explain": "The program is only a stored file. The process is running and has a program counter, registers and memory."
+    },
+    {
+      "id": "process-states",
+      "type": "match",
+      "topic": "Process states and PCB",
+      "q": "Match each process state to its meaning.",
+      "pairs": [["New", "The process is being created"], ["Ready", "In main memory, waiting only for the CPU"], ["Running", "Instructions are being executed"], ["Waiting", "Cannot continue until some event occurs"], ["Terminated", "Execution finished and resources released"]],
+      "explain": "A process moves between these states as it executes."
+    },
+    {
+      "id": "state-transitions",
+      "type": "match",
+      "topic": "Process states and PCB",
+      "q": "Match each state change to what causes it.",
+      "pairs": [["New to ready", "The process is admitted"], ["Ready to running", "The scheduler dispatches it"], ["Running to ready", "An interrupt occurs"], ["Running to waiting", "It requests I/O or waits for an event"], ["Waiting to ready", "The I/O or event completes"]],
+      "explain": "The remaining transition is running to terminated, caused by exit."
+    },
+    {
+      "id": "after-io-completes",
+      "type": "mcq",
+      "topic": "Process states and PCB",
+      "q": "A process was waiting for a disk read, and the read has just completed. Which state does it enter?",
+      "correct": "Ready",
+      "wrong": ["Running", "New", "Terminated"],
+      "explain": "A waiting process never goes straight to running. It becomes ready and must be dispatched again."
+    },
+    {
+      "id": "impossible-transitions",
+      "type": "multi",
+      "topic": "Process states and PCB",
+      "q": "Which direct state changes do **not** occur in the five-state process diagram?",
+      "correct": ["Waiting to running", "Ready to waiting", "New to running"],
+      "wrong": ["Running to ready", "Running to waiting"],
+      "explain": "Only a running process can ask for I/O, and every process must be ready before it is dispatched."
+    },
+    {
+      "id": "time-quantum-state",
+      "type": "mcq",
+      "topic": "Process states and PCB",
+      "q": "The time quantum of the running process expires, but the process still has work to do. Where does it go?",
+      "correct": "To the ready state",
+      "wrong": ["To the waiting state", "To the terminated state", "To the new state"],
+      "explain": "The timer interrupt takes the CPU away. The process waits for nothing except the CPU, so it is ready."
+    },
+    {
+      "id": "pcb-name",
+      "type": "fill",
+      "topic": "Process states and PCB",
+      "q": "The data structure the OS uses to manage, schedule and track a process is the process ___ ___.",
+      "blanks": [["control"], ["block"]],
+      "explain": "The PCB is created with the process and deleted when the process finishes."
+    },
+    {
+      "id": "pcb-fields",
+      "type": "match",
+      "topic": "Process states and PCB",
+      "q": "Match each PCB field to what it holds.",
+      "pairs": [["Program counter", "Address of the next instruction"], ["CPU registers", "Register values saved during interrupts"], ["CPU scheduling information", "Priority level and queue pointers"], ["Memory management information", "Page or segment tables, base and limit registers"], ["I/O status information", "Open files and allocated devices"]],
+      "explain": "The PCB also holds the process ID and the process state."
+    },
+    {
+      "id": "pcb-contents",
+      "type": "multi",
+      "topic": "Process states and PCB",
+      "q": "Which of these are kept in the PCB?",
+      "correct": ["Process ID", "Process state", "List of open files"],
+      "wrong": ["Source code of the program", "Contents of the job queue"],
+      "explain": "The PCB stores what the OS needs to manage and resume one process."
+    },
+    {
+      "id": "context-switch-definition",
+      "type": "mcq",
+      "topic": "Context switching",
+      "q": "What happens in a context switch?",
+      "correct": "The CPU saves the state of one process and loads the saved state of another",
+      "wrong": ["The CPU changes from user mode to kernel mode and stays with one process", "The OS moves a process from main memory to disk to free some space", "The OS copies the shared memory of one process into another process"],
+      "explain": "Saving and loading the state lets each process resume where it stopped. A mode change alone is not a context switch."
+    },
+    {
+      "id": "context-switch-causes",
+      "type": "multi",
+      "topic": "Context switching",
+      "q": "Which events can cause a context switch?",
+      "correct": ["The running process requests I/O", "The time quantum expires", "A higher-priority process becomes ready"],
+      "wrong": ["The running process calls one of its own functions", "The running process updates a local variable"],
+      "explain": "A switch also occurs when an interrupt occurs or a process completes."
+    },
+    {
+      "id": "context-switch-overhead",
+      "type": "mcq",
+      "topic": "Context switching",
+      "q": "Why is context-switch time called pure overhead?",
+      "correct": "The system does no useful work while switching",
+      "wrong": ["The running process loses all its saved data", "The memory of both processes must be cleared", "The degree of multiprogramming always drops"],
+      "explain": "The CPU spends the time saving and restoring state instead of running application code."
+    },
+    {
+      "id": "context-switch-speed",
+      "type": "multi",
+      "topic": "Context switching",
+      "q": "What does the speed of a context switch depend on?",
+      "correct": ["Memory speed", "Number of registers", "Special instructions of the machine"],
+      "wrong": ["Number of users logged in", "Size of the executable file on disk"],
+      "explain": "The registers must be saved to and loaded from memory, and some machines have special instructions for it."
+    },
+    {
+      "id": "context-switch-effects",
+      "type": "multi",
+      "topic": "Context switching",
+      "q": "Which are drawbacks of frequent context switching?",
+      "correct": ["Cache contents may be disrupted", "The CPU pipeline may be disrupted", "System performance can fall"],
+      "wrong": ["Interactive systems respond less well", "Processes can no longer share the CPU"],
+      "explain": "Better responsiveness and fair CPU sharing are advantages of context switching. The cost is overhead."
+    },
+    {
+      "id": "queues",
+      "type": "match",
+      "topic": "Queues and schedulers",
+      "q": "Match each scheduling queue to the processes it holds.",
+      "pairs": [["Job queue", "All processes in the system, kept on disk"], ["Ready queue", "Processes in main memory waiting only for the CPU"], ["Device queue", "Processes waiting for a particular I/O device"]],
+      "extra": ["Processes that have already terminated"],
+      "explain": "Processes migrate among these queues during their lifetime."
+    },
+    {
+      "id": "scheduler-names",
+      "type": "match",
+      "topic": "Queues and schedulers",
+      "q": "Match each scheduler to its other name.",
+      "pairs": [["Long-term scheduler", "Job scheduler"], ["Medium-term scheduler", "Swapper"], ["Short-term scheduler", "CPU scheduler"]],
+      "extra": ["Device driver"],
+      "explain": "Long-term admits jobs, medium-term swaps, and short-term allocates the CPU."
+    },
+    {
+      "id": "scheduler-transitions",
+      "type": "match",
+      "topic": "Queues and schedulers",
+      "q": "Match each scheduler to the state change it controls.",
+      "pairs": [["Long-term scheduler", "New to ready"], ["Short-term scheduler", "Ready to running"], ["Medium-term scheduler", "Ready to suspended ready"]],
+      "extra": ["Running to terminated"],
+      "explain": "The medium-term scheduler suspends processes by swapping them out and resumes them by swapping them in."
+    },
+    {
+      "id": "degree-multiprogramming",
+      "type": "fill",
+      "topic": "Queues and schedulers",
+      "q": "The number of processes present in main memory at the same time is called the degree of ___.",
+      "blanks": [["multiprogramming", "multi programming"]],
+      "explain": "It rises when jobs are admitted or swapped in, and falls when processes finish or are swapped out."
+    },
+    {
+      "id": "greatest-control-degree",
+      "type": "mcq",
+      "topic": "Queues and schedulers",
+      "q": "Which scheduler has the greatest control over the degree of multiprogramming?",
+      "correct": "Long-term scheduler",
+      "wrong": ["Short-term scheduler", "Medium-term scheduler", "All three have equal control"],
+      "explain": "It admits or delays new jobs. The medium-term scheduler only lowers the degree temporarily."
+    },
+    {
+      "id": "short-term-degree",
+      "type": "mcq",
+      "topic": "Queues and schedulers",
+      "q": "What effect does the short-term scheduler have on the degree of multiprogramming?",
+      "correct": "No effect",
+      "wrong": ["It increases the degree", "It decreases the degree", "It keeps the degree at one"],
+      "explain": "It only chooses which ready process runs next. The number of processes in memory stays the same."
+    },
+    {
+      "id": "most-frequent-scheduler",
+      "type": "mcq",
+      "topic": "Queues and schedulers",
+      "q": "Which scheduler runs most often and so must be the fastest?",
+      "correct": "Short-term scheduler",
+      "wrong": ["Long-term scheduler", "Medium-term scheduler", "Job scheduler"],
+      "explain": "It is invoked every time the CPU needs a new process. The long-term (job) scheduler runs least often."
+    },
+    {
+      "id": "wait-queue-events",
+      "type": "multi",
+      "topic": "Queues and schedulers",
+      "q": "Which processes belong in a wait queue and not in the ready queue?",
+      "correct": ["One waiting for a disk read", "One waiting for a network response", "One waiting for a signal from another process"],
+      "wrong": ["One waiting only for CPU allocation", "One whose time quantum has just expired"],
+      "explain": "The ready queue holds processes that need only the CPU. Wait queues hold processes waiting for an event."
+    },
+    {
+      "id": "thread-definition",
+      "type": "fill",
+      "topic": "Threads",
+      "q": "The smallest unit of execution within a process is a ___.",
+      "blanks": [["thread", "threads"]],
+      "explain": "One process can contain several threads that run concurrently."
+    },
+    {
+      "id": "threads-share",
+      "type": "multi",
+      "topic": "Threads",
+      "q": "What do threads of the same process share?",
+      "correct": ["Address space", "File descriptors"],
+      "wrong": ["The memory of all other processes", "The process ID of every other process"],
+      "explain": "Because memory is shared, threads can access each other's data directly."
+    },
+    {
+      "id": "thread-sync-need",
+      "type": "mcq",
+      "topic": "Threads",
+      "q": "Why do threads of one process need synchronization?",
+      "correct": "They access the same memory and can conflict",
+      "wrong": ["They each have a separate address space", "They can only communicate through the network", "They are stored in different job queues"],
+      "explain": "Shared memory makes communication simple, but uncontrolled access to the same data causes conflicts."
+    },
+    {
+      "id": "thread-purpose",
+      "type": "mcq",
+      "topic": "Threads",
+      "q": "What is the main purpose of using several threads in one process?",
+      "correct": "Concurrent execution of tasks within the process",
+      "wrong": ["Complete isolation of each task's memory", "Removal of the need for a process control block", "Permanent storage of the program on disk"],
+      "explain": "Threads enable parallelism and improve performance, while sharing the resources of the process."
+    },
+    {
+      "id": "independent-process",
+      "type": "mcq",
+      "topic": "Interprocess communication",
+      "q": "Which statement describes an **independent** process?",
+      "correct": "It cannot affect or be affected by other processes",
+      "wrong": ["It exchanges data through a shared memory area", "It must synchronise with every other process", "It works with others to complete a task"],
+      "explain": "Independent processes share no data or state. The other options describe cooperating processes."
+    },
+    {
+      "id": "cooperation-reasons",
+      "type": "match",
+      "topic": "Interprocess communication",
+      "q": "Match each reason for process cooperation to its description.",
+      "pairs": [["Information sharing", "Several applications need the same data"], ["Computation speedup", "Subtasks run in parallel on several cores"], ["Modularity", "System functions are divided into separate processes"], ["Convenience", "A user edits, listens to music and compiles at once"]],
+      "explain": "These are the four reasons for providing an environment that allows cooperation."
+    },
+    {
+      "id": "speedup-condition",
+      "type": "mcq",
+      "topic": "Interprocess communication",
+      "q": "When can breaking a task into cooperating subtasks actually make it run faster?",
+      "correct": "When the computer has multiple processing cores",
+      "wrong": ["When all the subtasks are stored on the same disk", "When the subtasks use message passing only", "When the short-term scheduler is disabled"],
+      "explain": "The subtasks must execute in parallel, which needs more than one processing core."
+    },
+    {
+      "id": "shared-memory-steps",
+      "type": "match",
+      "topic": "Interprocess communication",
+      "q": "Match each position to the step in shared memory communication.",
+      "pairs": [["1st", "OS creates a shared memory area"], ["2nd", "Both processes attach to it"], ["3rd", "Processes read and write directly"], ["4th", "Synchronization prevents data corruption"]],
+      "explain": "After the set-up, the OS has little to do, so the processes must synchronise themselves with tools such as semaphores."
+    },
+    {
+      "id": "shared-memory-properties",
+      "type": "multi",
+      "topic": "Interprocess communication",
+      "q": "Which statements are true of the **shared memory** model?",
+      "correct": ["It is very fast", "It is efficient for large amounts of data", "It carries a risk of race conditions"],
+      "wrong": ["It needs a system call for every transfer", "It is the better fit for distributed systems"],
+      "explain": "Processes read and write directly after set-up, so it is fast, but access must be synchronised."
+    },
+    {
+      "id": "message-passing-properties",
+      "type": "multi",
+      "topic": "Interprocess communication",
+      "q": "Which statements are true of the **message passing** model?",
+      "correct": ["It is suitable for distributed systems", "It needs no shared memory", "It adds system-call overhead"],
+      "wrong": ["It is faster than shared memory", "The processes write directly into one common area"],
+      "explain": "The OS transfers each message, which is simple and secure but slower than shared memory."
+    },
+    {
+      "id": "choose-ipc-large-data",
+      "type": "mcq",
+      "topic": "Interprocess communication",
+      "q": "Two processes on one computer must exchange very large amounts of data as fast as possible. Which IPC model fits best?",
+      "correct": "Shared memory with synchronization",
+      "wrong": ["Message passing through the OS", "Independent processes with no IPC", "Message passing over a network"],
+      "explain": "Shared memory has minimal OS overhead after set-up. Synchronization is still needed to avoid race conditions."
+    },
+    {
+      "id": "ipc-disadvantages",
+      "type": "multi",
+      "topic": "Interprocess communication",
+      "q": "Which are possible disadvantages of IPC?",
+      "correct": ["Deadlocks if resources are managed badly", "Race conditions in shared memory", "Greater operating system complexity"],
+      "wrong": ["Processes cannot share resources", "Parallel computing becomes impossible"],
+      "explain": "IPC enables resource sharing and parallel computing. Its costs are synchronization problems, overhead and complexity."
+    },
+    {
+      "id": "race-definition",
+      "type": "mcq",
+      "topic": "Race condition",
+      "q": "What is a race condition?",
+      "correct": "The result depends on the order in which processes access shared data",
+      "wrong": ["Two processes wait for each other and neither of them can proceed", "A process waits forever because the others are always chosen first", "The CPU switches between processes too often to do useful work"],
+      "explain": "Processes waiting for each other is deadlock. Waiting forever while others are chosen is starvation."
+    },
+    {
+      "id": "race-count-values",
+      "type": "multi",
+      "topic": "Race condition",
+      "q": "`count` is 5. A producer runs `count++` while a consumer runs `count--`, each as separate load, modify and store steps with no synchronization. Which final values are possible?",
+      "correct": ["4", "5", "6"],
+      "wrong": ["3", "7"],
+      "explain": "If the steps do not interleave the result is 5. If both read 5 first, the last store wins and gives 6 or 4."
+    },
+    {
+      "id": "race-interleave-trace",
+      "type": "fill",
+      "topic": "Race condition",
+      "q": "`count` starts at 5. The steps run in this order:\n```\nR1 = count\nR1 = R1 + 1\nR2 = count\nR2 = R2 - 1\ncount = R1\ncount = R2\n```\nThe final value of `count` is ___.",
+      "blanks": [{"number": 4}],
+      "explain": "Both registers start from 5. `count` becomes 6 and is then overwritten with 4."
+    },
+    {
+      "id": "race-shared-100",
+      "type": "fill",
+      "topic": "Race condition",
+      "q": "`count` is 100. P1 adds 10 and P2 subtracts 20. Both read `count` before either writes, and P1 writes **last**. The final value is ___, but the correct value is ___.",
+      "blanks": [{"number": 110}, {"number": 90}],
+      "explain": "P1 computed 100 + 10 = 110 and overwrote P2's 80, so P2's update was lost. Serial execution gives 100 + 10 - 20 = 90."
+    },
+    {
+      "id": "race-bank",
+      "type": "mcq",
+      "topic": "Race condition",
+      "q": "An account holds ₹10,000. P1 withdraws ₹2,000 and P2 withdraws ₹3,000. Both read the old balance before either writes. Which final balance is possible?",
+      "correct": "₹7,000",
+      "wrong": ["₹5,000", "₹10,000", "₹15,000"],
+      "explain": "P1 writes ₹8,000 and P2 writes ₹7,000, so the last write decides. The correct balance would be ₹5,000."
+    },
+    {
+      "id": "critical-section-definition",
+      "type": "mcq",
+      "topic": "Critical section and mutex",
+      "q": "What is a critical section?",
+      "correct": "The part of a program that accesses shared resources",
+      "wrong": ["The part of the kernel that is loaded at start-up", "The part of memory that holds the process stack", "The part of a program that handles its errors"],
+      "explain": "Shared variables, files, printers and databases are typical shared resources."
+    },
+    {
+      "id": "cs-requirements",
+      "type": "match",
+      "topic": "Critical section and mutex",
+      "q": "Match each requirement of a critical-section solution to its meaning.",
+      "pairs": [["Mutual exclusion", "Only one process is inside at a time"], ["Progress", "If it is free, the choice of who enters next is not postponed indefinitely"], ["Bounded waiting", "There is a limit on how many times others enter first"]],
+      "extra": ["Every process gets the same amount of CPU time"],
+      "explain": "A correct solution must satisfy all three requirements."
+    },
+    {
+      "id": "progress-participants",
+      "type": "mcq",
+      "topic": "Critical section and mutex",
+      "q": "Under the progress requirement, which processes may take part in deciding who enters the critical section next?",
+      "correct": "Those not executing in their remainder sections",
+      "wrong": ["All the processes that exist in the system", "Only the process that has just left it", "Only the process with the highest priority"],
+      "explain": "A process busy in its remainder section does not want to enter, so it must not block the others."
+    },
+    {
+      "id": "cs-code-sections",
+      "type": "match",
+      "topic": "Critical section and mutex",
+      "q": "The code below protects a printer. Match each line to its section.\n```\nwait(printer);\nprint_doc();\nsignal(printer);\nother_work();\n```",
+      "pairs": [["`wait(printer)`", "Entry section"], ["`print_doc()`", "Critical section"], ["`signal(printer)`", "Exit section"], ["`other_work()`", "Remainder section"]],
+      "explain": "The entry section asks for permission, the exit section releases the printer, and the remainder does not use it."
+    },
+    {
+      "id": "strict-alternation",
+      "type": "mcq",
+      "topic": "Critical section and mutex",
+      "q": "P1 and P2 share Boolean variables S1 and S2.\n```\nP1: while (S1 == S2);     P2: while (S1 != S2);\n    critical section          critical section\n    S1 = S2;                  S2 = !S1;\n```\nWhich requirements does this satisfy?",
+      "correct": "Mutual exclusion but not progress",
+      "wrong": ["Progress but not mutual exclusion", "Both mutual exclusion and progress", "Neither mutual exclusion nor progress"],
+      "explain": "P1 enters only when S1 and S2 differ and P2 only when they are equal, so they never enter together. They must strictly alternate, so one can be blocked while the critical section is free."
+    },
+    {
+      "id": "peterson-statements",
+      "type": "multi",
+      "topic": "Critical section and mutex",
+      "q": "In Peterson's solution, process Pi (with Pj as the other process) runs this entry code:\n```\nflag[i] = true;\nturn = j;\nwhile (flag[j] && turn == j);\n```\nWhich statements are true?",
+      "correct": ["`flag[i] = true` says that Pi wants to enter", "Pi waits only if Pj wants to enter and it is Pj's turn", "It satisfies all three critical-section requirements"],
+      "wrong": ["It works for any number of processes as written", "Pi must leave `flag[i]` true when it exits"],
+      "explain": "It is a two-process solution. On exit Pi sets `flag[i] = false` so that Pj can enter."
+    },
+    {
+      "id": "mutex-operations",
+      "type": "fill",
+      "topic": "Critical section and mutex",
+      "q": "A process must ___ the mutex before entering the critical section and ___ it after leaving.",
+      "blanks": [["lock", "acquire"], ["unlock", "release"]],
+      "explain": "Lock is also called acquire, and unlock is also called release."
+    },
+    {
+      "id": "mutex-vs-semaphore",
+      "type": "multi",
+      "topic": "Critical section and mutex",
+      "q": "Which statements describe a **mutex** and not a semaphore in general?",
+      "correct": ["It is a locking mechanism", "It has two states, locked and unlocked", "The owner generally releases it"],
+      "wrong": ["It uses an integer counter", "It can admit several processes at once"],
+      "explain": "A semaphore is a signaling mechanism with a counter, and a different process may signal it."
+    },
+    {
+      "id": "semaphore-atomic",
+      "type": "fill",
+      "topic": "Semaphores",
+      "q": "A semaphore is an ___ variable that is accessed only through two ___ operations, `wait()` and `signal()`.",
+      "blanks": [["integer", "int"], ["atomic", "indivisible"]],
+      "explain": "Atomic means that no other process can modify the same semaphore while one process is changing it."
+    },
+    {
+      "id": "semaphore-wait-names",
+      "type": "multi",
+      "topic": "Semaphores",
+      "q": "Which of these describe the `wait()` operation on a semaphore?",
+      "correct": ["It is also called P", "It is also called down", "It decreases the value"],
+      "wrong": ["It is also called V", "It is also called up", "It releases the resource"],
+      "explain": "V and up are names for `signal()`, which increases the value and releases the resource."
+    },
+    {
+      "id": "semaphore-numeric-basic",
+      "type": "fill",
+      "topic": "Semaphores",
+      "q": "A semaphore starts at 10. After 6 P operations and 8 V operations its value is ___.",
+      "blanks": [{"number": 12}],
+      "explain": "Each P subtracts 1 and each V adds 1: 10 - 6 + 8 = 12."
+    },
+    {
+      "id": "semaphore-numeric-reverse",
+      "type": "fill",
+      "topic": "Semaphores",
+      "q": "After 12 `wait()` and 7 `signal()` operations have completed, a semaphore has the value 3. Its initial value was ___.",
+      "blanks": [{"number": 8}],
+      "explain": "Initial - 12 + 7 = 3, so the initial value is 8."
+    },
+    {
+      "id": "semaphore-negative",
+      "type": "fill",
+      "topic": "Semaphores",
+      "q": "In the blocking version of a counting semaphore, a value of -3 means that ___ processes are waiting.",
+      "blanks": [{"number": 3}],
+      "explain": "In this version `wait()` always decrements, so a negative value counts the waiting processes."
+    },
+    {
+      "id": "semaphore-printers",
+      "type": "mcq",
+      "topic": "Semaphores",
+      "q": "A system has 3 identical printers. Which semaphore should control them?",
+      "correct": "A counting semaphore initialised to 3",
+      "wrong": ["A binary semaphore initialised to 0", "A counting semaphore initialised to 0", "A binary semaphore initialised to 1"],
+      "explain": "A counting semaphore holds the number of available instances, so three processes can print at once."
+    },
+    {
+      "id": "binary-semaphore",
+      "type": "multi",
+      "topic": "Semaphores",
+      "q": "Which statements about a **binary** semaphore are true?",
+      "correct": ["Its value is only 0 or 1", "It is mainly used for mutual exclusion", "It admits one process to the critical section at a time"],
+      "wrong": ["Its value is the number of free instances of many resources", "Its value can be any non-negative integer"],
+      "explain": "A counting semaphore can hold any non-negative integer and tracks the free instances of a resource."
+    },
+    {
+      "id": "busy-wait-line",
+      "type": "mcq",
+      "topic": "Semaphores",
+      "q": "What does the loop do in this version of `wait()`?\n```\nwait(S) {\n  while (S <= 0);\n  S--;\n}\n```",
+      "correct": "It keeps the process checking until S is positive",
+      "wrong": ["It puts the process to sleep in a FIFO queue", "It increases S until the resource is free", "It ends the process if S is zero or less"],
+      "explain": "This is busy waiting: the process uses the CPU while it waits. A blocking version uses a queue instead."
+    },
+    {
+      "id": "bounded-buffer-initial",
+      "type": "match",
+      "topic": "Classic problems",
+      "q": "In the bounded buffer problem with `n` slots, match each semaphore to its initial value.",
+      "pairs": [["`mutex`", "1"], ["`empty`", "n"], ["`full`", "0"]],
+      "extra": ["n - 1"],
+      "explain": "At the start nobody is using the buffer, all n slots are empty and no slot is full."
+    },
+    {
+      "id": "bounded-buffer-roles",
+      "type": "match",
+      "topic": "Classic problems",
+      "q": "Match each semaphore in the bounded buffer problem to its job.",
+      "pairs": [["`empty`", "Stops the producer when the buffer is full"], ["`full`", "Stops the consumer when the buffer is empty"], ["`mutex`", "Lets one process use the buffer at a time"]],
+      "extra": ["Stops the consumer when the buffer is full"],
+      "explain": "`empty` counts free slots and `full` counts items."
+    },
+    {
+      "id": "producer-order",
+      "type": "match",
+      "topic": "Classic problems",
+      "q": "Match each position to the producer's operation after `produce_item()`.",
+      "pairs": [["1st", "`wait(empty)`"], ["2nd", "`wait(mutex)`"], ["3rd", "`insert_item()`"], ["4th", "`signal(mutex)`"], ["5th", "`signal(full)`"]],
+      "explain": "`mutex` is always the inner pair. The consumer uses the same pattern with `empty` and `full` swapped."
+    },
+    {
+      "id": "consumer-blanks",
+      "type": "fill",
+      "topic": "Classic problems",
+      "q": "In this consumer code, X is ___ and Y is ___.\n```\nwait(X);\nwait(mutex);\nremove_item();\nsignal(mutex);\nsignal(Y);\n```",
+      "blanks": [["full"], ["empty"]],
+      "explain": "The consumer needs an item, so it waits on `full`. Removing one frees a slot, so it signals `empty`."
+    },
+    {
+      "id": "producer-wrong-order",
+      "type": "mcq",
+      "topic": "Classic problems",
+      "q": "A producer calls `wait(mutex)` **before** `wait(empty)`. What can happen when the buffer is full?",
+      "correct": "Deadlock, because the consumer cannot get the mutex",
+      "wrong": ["Overflow, because the producer inserts without a free slot", "Starvation of the producer only, as the consumer keeps running", "Nothing, because the order of the two calls does not matter"],
+      "explain": "The producer blocks on `empty` while holding `mutex`, so the consumer can never remove an item to free a slot."
+    },
+    {
+      "id": "circular-buffer-index",
+      "type": "fill",
+      "topic": "Classic problems",
+      "q": "A circular buffer has `BUFFER_SIZE` = 5 and `in` = 4. After `in = (in + 1) % BUFFER_SIZE`, the value of `in` is ___.",
+      "blanks": [{"number": 0}],
+      "explain": "(4 + 1) mod 5 = 0, so the index wraps round to the first slot."
+    },
+    {
+      "id": "readers-writers-allowed",
+      "type": "mcq",
+      "topic": "Classic problems",
+      "q": "In the readers-writers problem, which pair may access the shared data at the same time?",
+      "correct": "Two readers",
+      "wrong": ["Two writers", "A reader and a writer", "None of the pairs"],
+      "explain": "Readers do not modify the data. Any combination that includes a writer is not allowed."
+    },
+    {
+      "id": "readers-writers-variables",
+      "type": "match",
+      "topic": "Classic problems",
+      "q": "Match each part of the readers-writers solution to its role.",
+      "pairs": [["`mutex`", "Protects `read_count`"], ["`rw_mutex`", "Gives a writer exclusive access"], ["`read_count`", "Number of readers currently reading"]],
+      "extra": ["Number of writers waiting"],
+      "explain": "Readers use `mutex` only while changing the count. The group of readers holds `rw_mutex` while reading."
+    },
+    {
+      "id": "first-reader",
+      "type": "mcq",
+      "topic": "Classic problems",
+      "q": "In the readers-writers solution, which reader executes `wait(rw_mutex)`?",
+      "correct": "Only the first reader to enter",
+      "wrong": ["Every reader that enters", "Only the last reader to leave", "No reader, only the writers"],
+      "explain": "The first reader (`read_count == 1`) locks writers out. The last reader (`read_count == 0`) signals `rw_mutex`."
+    },
+    {
+      "id": "writers-starve",
+      "type": "mcq",
+      "topic": "Classic problems",
+      "q": "Readers keep arriving and `read_count` never returns to 0. What is the result in the first readers-writers solution?",
+      "correct": "Writers may starve",
+      "wrong": ["Readers are deadlocked", "Data becomes inconsistent", "Writers enter with the readers"],
+      "explain": "`rw_mutex` is released only by the last reader, so a waiting writer may never get in."
+    },
+    {
+      "id": "philosophers-setup",
+      "type": "fill",
+      "topic": "Classic problems",
+      "q": "In the dining philosophers problem with 5 philosophers there are ___ forks, and each philosopher needs ___ of them to eat.",
+      "blanks": [{"number": 5}, {"number": 2}],
+      "explain": "There is one fork between every two philosophers, and eating needs both the left and the right fork."
+    },
+    {
+      "id": "philosophers-deadlock",
+      "type": "mcq",
+      "topic": "Classic problems",
+      "q": "All five philosophers pick up their left fork at the same moment. What happens?",
+      "correct": "Deadlock, as each one waits for a neighbour's fork",
+      "wrong": ["Two of them eat, because two pairs of forks are free", "A race condition, as two of them hold the same fork", "Nothing unusual, because each needs only one fork"],
+      "explain": "No right fork is left. Everyone holds one fork and waits for another, which is a circular wait."
+    },
+    {
+      "id": "philosophers-solutions",
+      "type": "multi",
+      "topic": "Classic problems",
+      "q": "Which are valid ways to prevent deadlock in the dining philosophers problem?",
+      "correct": ["Allow only four philosophers to compete at a time", "Odd philosophers take the left fork first, even ones the right", "Use a waiter who gives permission to eat"],
+      "wrong": ["Make every philosopher take the left fork first", "Let two neighbours hold the same fork together"],
+      "explain": "Each valid method breaks the circular wait. Always taking the lower-numbered fork first also works."
+    },
+    {
+      "id": "philosophers-semaphore-init",
+      "type": "mcq",
+      "topic": "Classic problems",
+      "q": "Each fork is represented by a semaphore in the array `fork[5]`. What is the initial value of every element?",
+      "correct": "1",
+      "wrong": ["0", "2", "5"],
+      "explain": "Each fork is one free resource that only one philosopher can hold, so it is a binary semaphore starting at 1."
+    },
+    {
+      "id": "starvation-vs-deadlock",
+      "type": "mcq",
+      "topic": "Classic problems",
+      "q": "One philosopher never gets both forks because the neighbours keep eating in turn. What is this called?",
+      "correct": "Starvation",
+      "wrong": ["Deadlock", "Race condition", "Busy waiting"],
+      "explain": "The others still make progress, so it is not deadlock. One process waiting indefinitely is starvation."
+    }
+  ]
+}
