@@ -1,0 +1,1486 @@
+{
+  "title": "Introduction to Web System",
+  "sources": [
+    "Module 1/Web S1 revision notes.pdf",
+    "Module 1/Web S2 revision notes.pdf",
+    "Module 1/Web S1 class slides.pdf (same topics as the notes)",
+    "Module 1/Web S2 class slides.pdf (same topics as the notes)",
+    "Module 1/Module 1 - Question Answers.docx",
+    "Modules 1-2 Combined/Modules 1-2 - Web Technology Notes.docx (Unit 1)"
+  ],
+  "questions": [
+    {
+      "id": "internet-vs-web",
+      "type": "mcq",
+      "topic": "Internet basics",
+      "q": "How are the internet and the World Wide Web related?",
+      "correct": "The web is one service that runs on the internet",
+      "wrong": [
+        "The internet is one service that runs on the web",
+        "They are two names for the same network",
+        "The web is the hardware and the internet is the software"
+      ],
+      "explain": "The internet is the network infrastructure using TCP/IP. The web is one of its services, alongside email, file transfer and video calls."
+    },
+    {
+      "id": "internet-not-web",
+      "type": "multi",
+      "topic": "Internet basics",
+      "q": "Which of these use the internet but not the web?",
+      "correct": [
+        "Sending a WhatsApp message from the phone app",
+        "Uploading a file to a server with FTP"
+      ],
+      "wrong": [
+        "Reading a Wikipedia page in Chrome",
+        "Clicking a link on a college's About Us page"
+      ],
+      "explain": "The web means pages fetched by a browser over HTTP. A messaging app and FTP use the internet with no web page involved."
+    },
+    {
+      "id": "internet-history",
+      "type": "match",
+      "topic": "Internet basics",
+      "q": "Match each event to its year.",
+      "pairs": [
+        [
+          "ARPANET links four sites",
+          "1969"
+        ],
+        [
+          "First email sent using @",
+          "1971"
+        ],
+        [
+          "ARPANET switches to TCP/IP",
+          "1983"
+        ],
+        [
+          "The World Wide Web is proposed at CERN",
+          "1989"
+        ],
+        [
+          "Mosaic, the first popular graphical browser",
+          "1993"
+        ]
+      ],
+      "extra": [
+        "1998"
+      ],
+      "explain": "The switch to TCP/IP in 1983 is called the birthday of the internet. Google followed in 1998."
+    },
+    {
+      "id": "internet-owner",
+      "type": "mcq",
+      "topic": "Internet basics",
+      "q": "Who owns the internet?",
+      "correct": "No one: many organisations each own a part",
+      "wrong": [
+        "ICANN, which controls every network that joins it",
+        "The US Department of Defense, which built ARPANET",
+        "CERN, where the World Wide Web was first proposed"
+      ],
+      "explain": "The internet is a network of networks. Each organisation runs its own part and agrees to connect to the others."
+    },
+    {
+      "id": "packet-link-fails",
+      "type": "mcq",
+      "topic": "Internet basics",
+      "q": "A cable breaks while a photo is being sent in packets. What normally happens?",
+      "correct": "Later packets take another route and lost ones are sent again",
+      "wrong": [
+        "The transfer fails and the photo must be sent again in full",
+        "All packets wait at the router until the cable is repaired",
+        "The photo arrives with the missing part left blank"
+      ],
+      "explain": "Packets of one file can travel by different routes, and TCP resends whatever was not confirmed."
+    },
+    {
+      "id": "network-kinds",
+      "type": "match",
+      "topic": "Internet basics",
+      "q": "Match each network term to its description.",
+      "pairs": [
+        [
+          "LAN",
+          "Covers a room or a campus"
+        ],
+        [
+          "WAN",
+          "Covers a city or a country"
+        ],
+        [
+          "Intranet",
+          "Private network of one organisation"
+        ],
+        [
+          "Extranet",
+          "Gives authorised outsiders limited access"
+        ]
+      ],
+      "explain": "The internet is the biggest WAN. An intranet is internal, while an extranet opens part of it to chosen outsiders."
+    },
+    {
+      "id": "access-methods",
+      "type": "match",
+      "topic": "Internet basics",
+      "q": "Match each way of connecting to its medium.",
+      "pairs": [
+        [
+          "DSL",
+          "Telephone copper line"
+        ],
+        [
+          "FTTH",
+          "Optical fibre"
+        ],
+        [
+          "Cable",
+          "TV coaxial cable"
+        ],
+        [
+          "Wi-Fi",
+          "Radio waves to a nearby router"
+        ],
+        [
+          "Mobile data",
+          "Cellular network"
+        ]
+      ],
+      "explain": "Dial-up also used the telephone line but at about 56 kbps, and satellite serves remote areas, ships and aircraft."
+    },
+    {
+      "id": "ip-address-lengths",
+      "type": "fill",
+      "topic": "Internet basics",
+      "q": "An IPv4 address has ___ bits and an IPv6 address has ___ bits.",
+      "blanks": [
+        {
+          "number": 32
+        },
+        {
+          "number": 128
+        }
+      ],
+      "explain": "IPv4 gives about 4.3 billion addresses. IPv6 was created because they ran out."
+    },
+    {
+      "id": "tcpip-layer-protocols",
+      "type": "match",
+      "topic": "TCP/IP and protocols",
+      "q": "Match each protocol to its TCP/IP layer.",
+      "pairs": [
+        [
+          "SMTP",
+          "Application"
+        ],
+        [
+          "UDP",
+          "Transport"
+        ],
+        [
+          "ICMP",
+          "Internet"
+        ],
+        [
+          "Ethernet",
+          "Network access"
+        ]
+      ],
+      "explain": "SMTP carries email for applications, UDP delivers between programs, ICMP carries error and test messages for IP, and Ethernet is the physical link."
+    },
+    {
+      "id": "tcpip-data-units",
+      "type": "match",
+      "topic": "TCP/IP and protocols",
+      "q": "Match each TCP/IP layer to the name of its data unit.",
+      "pairs": [
+        [
+          "Application",
+          "Message"
+        ],
+        [
+          "Transport",
+          "Segment"
+        ],
+        [
+          "Internet",
+          "Packet"
+        ],
+        [
+          "Network access",
+          "Frame"
+        ]
+      ],
+      "explain": "Each layer adds its own header on the way down, so a message becomes a segment, then a packet, then a frame."
+    },
+    {
+      "id": "application-layer-protocols",
+      "type": "multi",
+      "topic": "TCP/IP and protocols",
+      "q": "Which of these are application-layer protocols?",
+      "correct": [
+        "HTTP",
+        "DNS",
+        "SMTP",
+        "DHCP"
+      ],
+      "wrong": [
+        "TCP",
+        "IP",
+        "Wi-Fi"
+      ],
+      "explain": "DNS and DHCP belong to the application layer even though users rarely see them. TCP is transport, IP is internet and Wi-Fi is network access."
+    },
+    {
+      "id": "ip-job",
+      "type": "mcq",
+      "topic": "TCP/IP and protocols",
+      "q": "What does IP do with a packet?",
+      "correct": "Puts the source and destination addresses on it so routers can forward it",
+      "wrong": [
+        "Numbers it and resends it if the receiver does not confirm it",
+        "Encrypts it so that nobody on the path can read the contents",
+        "Turns the domain name inside it into a numeric address"
+      ],
+      "explain": "IP handles addressing and routing and does not promise delivery. Numbering and resending are the work of TCP."
+    },
+    {
+      "id": "tcp-properties",
+      "type": "multi",
+      "topic": "TCP/IP and protocols",
+      "q": "Which statements are true of TCP?",
+      "correct": [
+        "It connects first with a 3-way handshake",
+        "It numbers data and puts it back in order",
+        "It resends data that was not confirmed"
+      ],
+      "wrong": [
+        "It never waits for lost data",
+        "It sends without setting up a connection"
+      ],
+      "explain": "TCP is reliable and ordered, at the cost of sometimes waiting for lost data. UDP is the one that has no connection and never waits."
+    },
+    {
+      "id": "live-call-udp",
+      "type": "mcq",
+      "topic": "TCP/IP and protocols",
+      "q": "Why does a live video call usually run over UDP?",
+      "correct": "Waiting for old lost pieces would freeze the call",
+      "wrong": [
+        "UDP guarantees that packets arrive in order",
+        "UDP encrypts the audio and video by default",
+        "UDP resends lost packets faster than TCP"
+      ],
+      "explain": "UDP never resends or waits. A few lost packets do less harm to a live call than a pause."
+    },
+    {
+      "id": "tcp-or-udp",
+      "type": "match",
+      "topic": "TCP/IP and protocols",
+      "q": "Match each protocol or use to what carries it.",
+      "pairs": [
+        [
+          "HTTP/2 web page",
+          "TCP, on port 443 with HTTPS"
+        ],
+        [
+          "HTTP/3 web page",
+          "QUIC, which runs on UDP"
+        ],
+        [
+          "Email sent with SMTP",
+          "TCP, on port 25 or 587"
+        ],
+        [
+          "Typical DNS lookup",
+          "UDP, on port 53"
+        ]
+      ],
+      "explain": "Web pages over HTTP/1.1 and HTTP/2, email and file transfer use TCP. DNS lookups, live streams, games and QUIC use UDP."
+    },
+    {
+      "id": "protocol-ports",
+      "type": "match",
+      "topic": "TCP/IP and protocols",
+      "q": "Match each protocol to its default port.",
+      "pairs": [
+        [
+          "FTP",
+          "21"
+        ],
+        [
+          "SSH",
+          "22"
+        ],
+        [
+          "DNS",
+          "53"
+        ],
+        [
+          "HTTP",
+          "80"
+        ],
+        [
+          "POP3",
+          "110"
+        ],
+        [
+          "HTTPS",
+          "443"
+        ]
+      ],
+      "extra": [
+        "143"
+      ],
+      "explain": "Port 143 is IMAP. SMTP uses 25 and 587."
+    },
+    {
+      "id": "pop3-vs-imap",
+      "type": "mcq",
+      "topic": "TCP/IP and protocols",
+      "q": "You want the same mailbox on your phone and laptop, with mail kept on the server. Which protocol fits?",
+      "correct": "IMAP",
+      "wrong": [
+        "POP3",
+        "SMTP",
+        "FTP"
+      ],
+      "explain": "IMAP reads mail on the server and stays the same on every device. POP3 downloads it to one device, often deleting it from the server, and SMTP only sends."
+    },
+    {
+      "id": "dhcp-role",
+      "type": "fill",
+      "topic": "TCP/IP and protocols",
+      "q": "The protocol that automatically gives a device its IP address is ___, and the one that turns a name into an IP address is ___.",
+      "blanks": [
+        [
+          "DHCP",
+          "Dynamic Host Configuration Protocol"
+        ],
+        [
+          "DNS",
+          "Domain Name System"
+        ]
+      ],
+      "explain": "DHCP assigns network settings on ports 67 and 68. DNS resolves names on port 53."
+    },
+    {
+      "id": "hostel-router-layer",
+      "type": "mcq",
+      "topic": "TCP/IP and protocols",
+      "q": "Laptops in a hostel can reach each other, but the router passes no packet to other networks. Which TCP/IP layer is failing at its job?",
+      "correct": "Internet",
+      "wrong": [
+        "Application",
+        "Transport",
+        "Network access"
+      ],
+      "explain": "Routing between networks is the job of the internet layer. The local link still works, so network access is fine."
+    },
+    {
+      "id": "web-building-blocks",
+      "type": "match",
+      "topic": "World Wide Web",
+      "q": "Match each building block of the web to its role.",
+      "pairs": [
+        [
+          "HTML",
+          "Writes the page"
+        ],
+        [
+          "HTTP",
+          "Carries the page"
+        ],
+        [
+          "URL",
+          "Says where the page lives"
+        ]
+      ],
+      "extra": [
+        "Finds the IP address"
+      ],
+      "explain": "Tim Berners-Lee built all three. DNS is a separate system that finds the IP address of a host."
+    },
+    {
+      "id": "web-inventor",
+      "type": "fill",
+      "topic": "World Wide Web",
+      "q": "The World Wide Web was proposed in 1989 by ___ at ___.",
+      "blanks": [
+        [
+          "Tim Berners-Lee",
+          "Berners-Lee",
+          "Sir Tim Berners-Lee"
+        ],
+        [
+          "CERN"
+        ]
+      ],
+      "explain": "He proposed it to help scientists share papers, and wrote the first browser and web server in 1990."
+    },
+    {
+      "id": "web-vocabulary",
+      "type": "match",
+      "topic": "World Wide Web",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "Hypertext",
+          "Text that contains links to other documents"
+        ],
+        [
+          "Web page",
+          "A single document such as `about.html`"
+        ],
+        [
+          "Website",
+          "Related pages under one domain"
+        ],
+        [
+          "Home page",
+          "The first page of a site, usually `index.html`"
+        ],
+        [
+          "Web application",
+          "A site that works like software, such as Gmail"
+        ]
+      ],
+      "explain": "A web portal is a further kind: a site that gathers information from many sources in one place."
+    },
+    {
+      "id": "dynamic-page",
+      "type": "mcq",
+      "topic": "World Wide Web",
+      "q": "Which of these is a dynamic page?",
+      "correct": "Your exam result shown after you log in",
+      "wrong": [
+        "A college's About Us page stored as one file",
+        "A portfolio of HTML files served from a CDN",
+        "A printed timetable saved as `timetable.html`"
+      ],
+      "explain": "A dynamic page is built by a program at the moment you ask. A static page is one stored file that everyone gets."
+    },
+    {
+      "id": "web-generations",
+      "type": "match",
+      "topic": "World Wide Web",
+      "q": "Match each generation of the web to what users can do.",
+      "pairs": [
+        [
+          "Web 1.0",
+          "Read only"
+        ],
+        [
+          "Web 2.0",
+          "Read and write"
+        ],
+        [
+          "Web 3.0",
+          "Read, write and own"
+        ]
+      ],
+      "explain": "Web 1.0 was static HTML by a few publishers, Web 2.0 brought user content with AJAX and APIs, and Web 3.0 is the emerging decentralised idea."
+    },
+    {
+      "id": "request-line",
+      "type": "mcq",
+      "topic": "HTTP and HTTPS",
+      "q": "Which request line correctly asks `www.example.com` for `/contact.html`?",
+      "correct": "`GET /contact.html HTTP/1.1`",
+      "wrong": [
+        "`GET www.example.com/contact.html`",
+        "`HTTP/1.1 GET /contact.html`",
+        "`GET HTTP/1.1 /contact.html`"
+      ],
+      "explain": "The order is method, path, version. The host goes in the separate `Host` header."
+    },
+    {
+      "id": "http-message-parts",
+      "type": "fill",
+      "topic": "HTTP and HTTPS",
+      "q": "In an HTTP/1.1 response the first line is called the ___ line, and the headers end with a ___ line before the body.",
+      "blanks": [
+        [
+          "status"
+        ],
+        [
+          "blank",
+          "empty"
+        ]
+      ],
+      "explain": "A request starts with a request line and a response with a status line. In both, a blank line separates headers from the body."
+    },
+    {
+      "id": "http-methods",
+      "type": "match",
+      "topic": "HTTP and HTTPS",
+      "q": "Match each HTTP method to its action.",
+      "pairs": [
+        [
+          "GET",
+          "Reads a resource"
+        ],
+        [
+          "POST",
+          "Sends data to create something"
+        ],
+        [
+          "PUT",
+          "Replaces a resource"
+        ],
+        [
+          "PATCH",
+          "Changes part of a resource"
+        ],
+        [
+          "DELETE",
+          "Removes a resource"
+        ],
+        [
+          "HEAD",
+          "Returns only the headers"
+        ]
+      ],
+      "explain": "PUT replaces the whole resource while PATCH changes only part of it. HEAD is GET without the body."
+    },
+    {
+      "id": "get-password-leak",
+      "type": "multi",
+      "topic": "HTTP and HTTPS",
+      "q": "A login form sends the password with GET. Where can the password end up?",
+      "correct": [
+        "In the address bar",
+        "In the browser history",
+        "In the server logs"
+      ],
+      "wrong": [
+        "In the DNS record of the site",
+        "In the TLS certificate of the site"
+      ],
+      "explain": "GET puts form data in the URL, which is shown, saved and logged. POST puts it in the request body."
+    },
+    {
+      "id": "status-families",
+      "type": "match",
+      "topic": "HTTP and HTTPS",
+      "q": "Match each status code family to its meaning.",
+      "pairs": [
+        [
+          "1xx",
+          "Information"
+        ],
+        [
+          "2xx",
+          "Success"
+        ],
+        [
+          "3xx",
+          "Redirect or use your cached copy"
+        ],
+        [
+          "4xx",
+          "Client error"
+        ],
+        [
+          "5xx",
+          "Server error"
+        ]
+      ],
+      "explain": "The first digit gives the family. 4xx means the request cannot be served as sent, while 5xx means the server failed on a valid request."
+    },
+    {
+      "id": "status-codes",
+      "type": "match",
+      "topic": "HTTP and HTTPS",
+      "q": "Match each status code to its meaning.",
+      "pairs": [
+        [
+          "201",
+          "Created"
+        ],
+        [
+          "301",
+          "Moved Permanently"
+        ],
+        [
+          "304",
+          "Not Modified"
+        ],
+        [
+          "403",
+          "Forbidden"
+        ],
+        [
+          "404",
+          "Not Found"
+        ],
+        [
+          "503",
+          "Service Unavailable"
+        ]
+      ],
+      "extra": [
+        "Found"
+      ],
+      "explain": "302 is a temporary move, shown as Found. 304 tells the browser to use its cached copy."
+    },
+    {
+      "id": "server-crash-code",
+      "type": "mcq",
+      "topic": "HTTP and HTTPS",
+      "q": "A valid request arrives but the server's own program crashes while building the page. Which code fits?",
+      "correct": "500",
+      "wrong": [
+        "400",
+        "404",
+        "301"
+      ],
+      "explain": "The request was fine and the server failed, so the reply is in the 5xx family."
+    },
+    {
+      "id": "http-headers",
+      "type": "match",
+      "topic": "HTTP and HTTPS",
+      "q": "Match each header to what it says.",
+      "pairs": [
+        [
+          "`Host`",
+          "Which site is wanted"
+        ],
+        [
+          "`User-Agent`",
+          "Which browser is asking"
+        ],
+        [
+          "`Accept`",
+          "What types the client can read"
+        ],
+        [
+          "`Content-Type`",
+          "What kind of data the body is"
+        ],
+        [
+          "`Cache-Control`",
+          "How long a copy may be kept"
+        ]
+      ],
+      "explain": "`Host`, `User-Agent` and `Accept` are sent in requests. `Content-Type` and `Cache-Control` are typical response headers."
+    },
+    {
+      "id": "why-host-header",
+      "type": "mcq",
+      "topic": "HTTP and HTTPS",
+      "q": "Why does a request carry a `Host` header?",
+      "correct": "One server can host many sites",
+      "wrong": [
+        "The server must look up its own IP address",
+        "The browser needs it to draw the page",
+        "TLS uses it to encrypt the body"
+      ],
+      "explain": "With virtual hosts, several sites share one machine, so the server needs to know which one is wanted."
+    },
+    {
+      "id": "http-stateless",
+      "type": "mcq",
+      "topic": "HTTP and HTTPS",
+      "q": "What does it mean that HTTP is stateless?",
+      "correct": "Each request is independent of the earlier ones",
+      "wrong": [
+        "The server closes after sending each response",
+        "The browser cannot store any data for a site",
+        "Every response must carry the same status code"
+      ],
+      "explain": "HTTP does not link a request to the last one. Apps add memory with cookies, sessions or tokens."
+    },
+    {
+      "id": "cookie-headers",
+      "type": "fill",
+      "topic": "HTTP and HTTPS",
+      "q": "A server gives the browser a cookie with the ___ header, and the browser returns it in later requests with the ___ header.",
+      "blanks": [
+        [
+          "Set-Cookie"
+        ],
+        [
+          "Cookie"
+        ]
+      ],
+      "explain": "The server then looks up the ID from the cookie in its session store to find your login or cart."
+    },
+    {
+      "id": "tls-gives",
+      "type": "multi",
+      "topic": "HTTP and HTTPS",
+      "q": "What does TLS give a site that uses HTTPS?",
+      "correct": [
+        "Data encrypted on the way",
+        "Changes on the way are detected",
+        "Proof that the server matches the domain"
+      ],
+      "wrong": [
+        "Proof that the business is honest",
+        "Hiding of the server IP address you connect to"
+      ],
+      "explain": "TLS gives encryption, integrity and authentication. A scammer can also get a certificate for a domain they own."
+    },
+    {
+      "id": "http-versions",
+      "type": "match",
+      "topic": "HTTP and HTTPS",
+      "q": "Match each HTTP version to its feature.",
+      "pairs": [
+        [
+          "HTTP/1.1",
+          "Persistent connections, text messages"
+        ],
+        [
+          "HTTP/2",
+          "Multiplexing and header compression"
+        ],
+        [
+          "HTTP/3",
+          "Runs over QUIC on UDP"
+        ]
+      ],
+      "explain": "Later versions send binary frames, though DevTools still shows them in the readable HTTP/1.1 style."
+    },
+    {
+      "id": "firewall-443",
+      "type": "mcq",
+      "topic": "HTTP and HTTPS",
+      "q": "A firewall blocks port 443 but allows port 80. What happens?",
+      "correct": "Every `https://` address on the default port fails",
+      "wrong": [
+        "Every `http://` address on the default port fails",
+        "DNS lookups fail, so no site opens at all",
+        "Sites open, but without their images"
+      ],
+      "explain": "HTTPS uses port 443 by default and plain HTTP uses port 80."
+    },
+    {
+      "id": "enter-url-order",
+      "type": "mcq",
+      "topic": "Browsers",
+      "q": "After you press Enter on a URL, which order is correct?",
+      "correct": "DNS, connect, HTTP request, parse, render",
+      "wrong": [
+        "Connect, DNS, HTTP request, render, parse",
+        "HTTP request, DNS, connect, parse, render",
+        "DNS, HTTP request, connect, parse, render"
+      ],
+      "explain": "The browser needs the IP address before it can connect, and needs a connection before it can send the request."
+    },
+    {
+      "id": "browser-parts",
+      "type": "match",
+      "topic": "Browsers",
+      "q": "Match each part of a browser to its job.",
+      "pairs": [
+        [
+          "User interface",
+          "Address bar, tabs and bookmarks"
+        ],
+        [
+          "Browser engine",
+          "Connects the interface to the rendering engine"
+        ],
+        [
+          "Rendering engine",
+          "Reads HTML and CSS and draws the page"
+        ],
+        [
+          "Networking",
+          "HTTP requests and DNS lookups"
+        ],
+        [
+          "Data storage",
+          "Cookies, cache and localStorage"
+        ]
+      ],
+      "explain": "The sixth part is the JavaScript engine, which runs the scripts of the page."
+    },
+    {
+      "id": "browser-rendering-engines",
+      "type": "match",
+      "topic": "Browsers",
+      "q": "Match each browser to its rendering engine.",
+      "pairs": [
+        [
+          "Chrome",
+          "Blink"
+        ],
+        [
+          "Firefox",
+          "Gecko"
+        ],
+        [
+          "Safari",
+          "WebKit"
+        ]
+      ],
+      "extra": [
+        "V8"
+      ],
+      "explain": "V8 is the JavaScript engine of Chrome, not a rendering engine."
+    },
+    {
+      "id": "browser-js-engines",
+      "type": "match",
+      "topic": "Browsers",
+      "q": "Match each browser to its JavaScript engine.",
+      "pairs": [
+        [
+          "Chrome",
+          "V8"
+        ],
+        [
+          "Firefox",
+          "SpiderMonkey"
+        ],
+        [
+          "Safari",
+          "JavaScriptCore"
+        ]
+      ],
+      "extra": [
+        "Gecko"
+      ],
+      "explain": "Gecko is the rendering engine of Firefox."
+    },
+    {
+      "id": "edge-engine",
+      "type": "mcq",
+      "topic": "Browsers",
+      "q": "Which rendering engine does Microsoft Edge use today?",
+      "correct": "Blink",
+      "wrong": [
+        "Gecko",
+        "WebKit",
+        "SpiderMonkey"
+      ],
+      "explain": "Edge has been built on Chromium since 2020, so it draws pages with the same engine as Chrome."
+    },
+    {
+      "id": "render-tree",
+      "type": "fill",
+      "topic": "Browsers",
+      "q": "HTML becomes the ___ and CSS becomes the ___. Together they make the render tree.",
+      "blanks": [
+        [
+          "DOM",
+          "Document Object Model"
+        ],
+        [
+          "CSSOM",
+          "CSS Object Model"
+        ]
+      ],
+      "explain": "After the render tree, layout works out sizes and positions, and paint puts pixels on the screen."
+    },
+    {
+      "id": "layout-step",
+      "type": "mcq",
+      "topic": "Browsers",
+      "q": "In the rendering pipeline, what does the layout step do?",
+      "correct": "Works out sizes and positions",
+      "wrong": [
+        "Puts the final pixels on the screen",
+        "Turns the HTML text into the DOM",
+        "Downloads the CSS and the images"
+      ],
+      "explain": "Layout comes after the render tree and before paint."
+    },
+    {
+      "id": "devtools-tabs",
+      "type": "match",
+      "topic": "Browsers",
+      "q": "Match each DevTools tab to what it shows.",
+      "pairs": [
+        [
+          "Elements",
+          "The HTML of the page"
+        ],
+        [
+          "Console",
+          "A place to run JavaScript"
+        ],
+        [
+          "Network",
+          "Every request with its status code"
+        ],
+        [
+          "Application",
+          "Cookies and storage for the site"
+        ]
+      ],
+      "extra": [
+        "The page's files"
+      ],
+      "explain": "The Sources tab shows the page's files."
+    },
+    {
+      "id": "web-server-functions",
+      "type": "multi",
+      "topic": "Servers and architecture",
+      "q": "Which of these does a web server do?",
+      "correct": [
+        "Listens for HTTP requests and answers them",
+        "Serves static files as they are",
+        "Hosts several sites on one machine"
+      ],
+      "wrong": [
+        "Builds the DOM and paints the page",
+        "Assigns top-level domains to owners"
+      ],
+      "explain": "It also handles HTTPS, logging, compression and caching. Building the DOM is the work of the browser."
+    },
+    {
+      "id": "web-servers",
+      "type": "match",
+      "topic": "Servers and architecture",
+      "q": "Match each server software to its description.",
+      "pairs": [
+        [
+          "Apache HTTP Server",
+          "Modules and `.htaccess` files, common on shared hosting"
+        ],
+        [
+          "Nginx",
+          "Handles many connections, reverse proxy and load balancing"
+        ],
+        [
+          "Microsoft IIS",
+          "Runs on Windows Server with ASP.NET"
+        ],
+        [
+          "Tomcat",
+          "Runs Java servlets and JSP"
+        ],
+        [
+          "Node.js with Express",
+          "Runs JavaScript on the server"
+        ]
+      ],
+      "explain": "Apache is the server inside XAMPP, together with MariaDB, PHP and Perl."
+    },
+    {
+      "id": "xampp-contents",
+      "type": "mcq",
+      "topic": "Servers and architecture",
+      "q": "What does installing XAMPP give you?",
+      "correct": "A web server on your own laptop",
+      "wrong": [
+        "A domain name for your website",
+        "A browser with extra developer tools",
+        "A dedicated server at a hosting company"
+      ],
+      "explain": "XAMPP bundles Apache, MariaDB, PHP and Perl. Files saved in its `htdocs` folder open at `http://localhost`."
+    },
+    {
+      "id": "php-source-hidden",
+      "type": "mcq",
+      "topic": "Servers and architecture",
+      "q": "You use View Source on `result.php` and see only HTML. Why?",
+      "correct": "The server runs the PHP and sends only its output",
+      "wrong": [
+        "The browser runs the PHP and then deletes it",
+        "The browser hides PHP because it is not trusted",
+        "HTTPS encrypts the PHP so it cannot be shown"
+      ],
+      "explain": "PHP runs on the server, which returns the HTML the program prints."
+    },
+    {
+      "id": "hosting-types",
+      "type": "match",
+      "topic": "Servers and architecture",
+      "q": "Match each kind of hosting to its description.",
+      "pairs": [
+        [
+          "Shared",
+          "Many sites on one server"
+        ],
+        [
+          "VPS",
+          "Your own virtual slice of a server"
+        ],
+        [
+          "Dedicated",
+          "A whole physical server for one site"
+        ],
+        [
+          "Cloud",
+          "Grows and shrinks with traffic"
+        ],
+        [
+          "Static",
+          "Files served from a CDN"
+        ]
+      ],
+      "explain": "Shared hosting suits small sites, while cloud hosting suits apps whose load changes."
+    },
+    {
+      "id": "tier-examples",
+      "type": "match",
+      "topic": "Servers and architecture",
+      "q": "Match each architecture to its typical example.",
+      "pairs": [
+        [
+          "1-tier",
+          "An offline desktop app"
+        ],
+        [
+          "2-tier",
+          "Old billing software talking straight to a database"
+        ],
+        [
+          "3-tier",
+          "A banking site with browser, app server and database"
+        ],
+        [
+          "n-tier",
+          "Amazon, with caches, load balancers and API gateways"
+        ]
+      ],
+      "explain": "Each step adds separation. The drawback of 2-tier is heavy clients and an exposed database."
+    },
+    {
+      "id": "db-error-machine",
+      "type": "mcq",
+      "topic": "Servers and architecture",
+      "q": "In a 3-tier site a page says \"Could not connect to the database\". Which machine failed to connect?",
+      "correct": "The application server",
+      "wrong": [
+        "Your laptop",
+        "The DNS resolver",
+        "The database server"
+      ],
+      "explain": "Only the application tier talks to the data tier. The browser just received an HTML page containing the error."
+    },
+    {
+      "id": "three-tier-benefits",
+      "type": "multi",
+      "topic": "Servers and architecture",
+      "q": "Which are advantages of 3-tier architecture?",
+      "correct": [
+        "The look can change without touching the data",
+        "More application servers can be added",
+        "The database is hidden from the internet"
+      ],
+      "wrong": [
+        "There are fewer parts to manage",
+        "The browser can query the database directly"
+      ],
+      "explain": "The gains are separation, scale, security and independent teams. The cost is that there are more parts to manage."
+    },
+    {
+      "id": "mvc-parts",
+      "type": "match",
+      "topic": "Servers and architecture",
+      "q": "Match each part of MVC to its example.",
+      "pairs": [
+        [
+          "Model",
+          "A Student class and its SQL queries"
+        ],
+        [
+          "View",
+          "`student_list.html`"
+        ],
+        [
+          "Controller",
+          "`StudentController.list()`"
+        ]
+      ],
+      "explain": "The Model holds data and rules, the View is what the user sees, and the Controller takes the request and picks the View."
+    },
+    {
+      "id": "mvc-new-look",
+      "type": "mcq",
+      "topic": "Servers and architecture",
+      "q": "A result page needs a new look with the same data and rules. Which part of MVC changes?",
+      "correct": "Only the View",
+      "wrong": [
+        "Only the Model",
+        "Only the Controller",
+        "The Model and the Controller"
+      ],
+      "explain": "Appearance lives in the View, which is why the three jobs are kept apart."
+    },
+    {
+      "id": "system-components",
+      "type": "match",
+      "topic": "Servers and architecture",
+      "q": "Match each component to its job.",
+      "pairs": [
+        [
+          "Reverse proxy",
+          "Sits in front of servers for security and caching"
+        ],
+        [
+          "Load balancer",
+          "Spreads traffic over many servers"
+        ],
+        [
+          "CDN",
+          "Keeps copies of static files near users"
+        ],
+        [
+          "API",
+          "Lets components exchange data"
+        ]
+      ],
+      "explain": "These extra layers are what turn a 3-tier design into n-tier."
+    },
+    {
+      "id": "url-parts",
+      "type": "match",
+      "topic": "URLs",
+      "q": "Match each part of `https://www.example.com:8443/search?q=html#results` to its name.",
+      "pairs": [
+        [
+          "`https`",
+          "Scheme"
+        ],
+        [
+          "`www.example.com`",
+          "Host"
+        ],
+        [
+          "`8443`",
+          "Port"
+        ],
+        [
+          "`/search`",
+          "Path"
+        ],
+        [
+          "`q=html`",
+          "Query"
+        ],
+        [
+          "`results`",
+          "Fragment"
+        ]
+      ],
+      "explain": "The symbols `://`, `:`, `/`, `?` and `#` mark where each new part starts."
+    },
+    {
+      "id": "fragment-not-sent",
+      "type": "mcq",
+      "topic": "URLs",
+      "q": "Which part of a URL is never sent to the server?",
+      "correct": "The fragment",
+      "wrong": [
+        "The path",
+        "The query string",
+        "The host"
+      ],
+      "explain": "The browser uses the fragment itself to jump to a section of the page."
+    },
+    {
+      "id": "query-separators",
+      "type": "fill",
+      "topic": "URLs",
+      "q": "In a URL the query string starts after the character ___ and its key=value pairs are joined by the character ___.",
+      "blanks": [
+        [
+          "?",
+          "question mark"
+        ],
+        [
+          "&",
+          "ampersand"
+        ]
+      ],
+      "explain": "For example, `/search?q=web&hl=en` carries two parameters."
+    },
+    {
+      "id": "url-encoding",
+      "type": "match",
+      "topic": "URLs",
+      "q": "Match each character to its URL-encoded form.",
+      "pairs": [
+        [
+          "space",
+          "`%20`"
+        ],
+        [
+          "`#`",
+          "`%23`"
+        ],
+        [
+          "`&`",
+          "`%26`"
+        ],
+        [
+          "`/`",
+          "`%2F`"
+        ]
+      ],
+      "extra": [
+        "`%3F`"
+      ],
+      "explain": "An encoded character is a percent sign and two hex digits. `%3F` is the question mark."
+    },
+    {
+      "id": "relative-link-resolve",
+      "type": "mcq",
+      "topic": "URLs",
+      "q": "On the page `/labs/week2.html`, where does the link `pics/form.png` point?",
+      "correct": "`/labs/pics/form.png`",
+      "wrong": [
+        "`/pics/form.png`",
+        "`/labs/week2/pics/form.png`",
+        "`/labs/week2.html/pics/form.png`"
+      ],
+      "explain": "A relative URL starts from the current page's folder, which is `/labs/`."
+    },
+    {
+      "id": "parent-folder-link",
+      "type": "mcq",
+      "topic": "URLs",
+      "q": "On the page `/notes/unit1.html`, where does `../css/style.css` point?",
+      "correct": "`/css/style.css`",
+      "wrong": [
+        "`/notes/css/style.css`",
+        "`/notes/unit1/css/style.css`",
+        "`/style.css`"
+      ],
+      "explain": "The page is in `/notes/`, and `..` goes up one folder to the top of the site."
+    },
+    {
+      "id": "uri-url-urn",
+      "type": "match",
+      "topic": "URLs",
+      "q": "Match each term to its meaning.",
+      "pairs": [
+        [
+          "URI",
+          "The general name for any identifier of a resource"
+        ],
+        [
+          "URL",
+          "Says where the resource is and how to get it"
+        ],
+        [
+          "URN",
+          "Names a resource without a location"
+        ]
+      ],
+      "explain": "Every URL is a URI, but not every URI is a URL. `urn:isbn:` followed by a book number is a URN."
+    },
+    {
+      "id": "domain-parts",
+      "type": "match",
+      "topic": "Domain names and DNS",
+      "q": "Match each part of `mail.google.com` to its level.",
+      "pairs": [
+        [
+          "`com`",
+          "Top-level domain"
+        ],
+        [
+          "`google`",
+          "Second-level domain"
+        ],
+        [
+          "`mail`",
+          "Subdomain"
+        ],
+        [
+          "The hidden final dot",
+          "Root"
+        ]
+      ],
+      "explain": "Domain names are read from right to left, starting at the root."
+    },
+    {
+      "id": "ac-in-registered",
+      "type": "mcq",
+      "topic": "Domain names and DNS",
+      "q": "In `results.example.ac.in`, which label is the name the institution registered?",
+      "correct": "`example`",
+      "wrong": [
+        "`results`",
+        "`ac`",
+        "`in`"
+      ],
+      "explain": "Here `in` is the TLD, `ac` is the second level for academic institutions, `example` is registered under it, and `results` is a subdomain."
+    },
+    {
+      "id": "tld-kinds",
+      "type": "match",
+      "topic": "Domain names and DNS",
+      "q": "Match each kind of TLD to an example.",
+      "pairs": [
+        [
+          "Generic",
+          "`.org`"
+        ],
+        [
+          "Sponsored, restricted",
+          "`.gov`"
+        ],
+        [
+          "Country code",
+          "`.jp`"
+        ],
+        [
+          "New generic",
+          "`.tech`"
+        ]
+      ],
+      "explain": "Sponsored TLDs such as `.edu`, `.gov` and `.mil` are open only to eligible institutions."
+    },
+    {
+      "id": "dns-server-order",
+      "type": "mcq",
+      "topic": "Domain names and DNS",
+      "q": "With empty caches, in which order does the resolver ask the servers for `www.example.com`?",
+      "correct": "Root, TLD, authoritative",
+      "wrong": [
+        "TLD, root, authoritative",
+        "Authoritative, TLD, root",
+        "Root, authoritative, TLD"
+      ],
+      "explain": "The root points to the `.com` servers, which point to the authoritative name server that holds the address."
+    },
+    {
+      "id": "dns-ttl",
+      "type": "fill",
+      "topic": "Domain names and DNS",
+      "q": "A DNS answer is kept in a cache for the time given by its ___.",
+      "blanks": [
+        [
+          "TTL",
+          "time to live",
+          "TTL (time to live)"
+        ]
+      ],
+      "explain": "When the TTL runs out, the name must be looked up again."
+    },
+    {
+      "id": "dns-records",
+      "type": "match",
+      "topic": "Domain names and DNS",
+      "q": "Match each DNS record to what it maps.",
+      "pairs": [
+        [
+          "A",
+          "A name to an IPv4 address"
+        ],
+        [
+          "AAAA",
+          "A name to an IPv6 address"
+        ],
+        [
+          "CNAME",
+          "A name to another name"
+        ],
+        [
+          "MX",
+          "A domain to its mail server"
+        ],
+        [
+          "NS",
+          "A domain to its name servers"
+        ]
+      ],
+      "extra": [
+        "A domain to free text"
+      ],
+      "explain": "A TXT record holds free text, such as a domain verification code."
+    },
+    {
+      "id": "nslookup-top-block",
+      "type": "mcq",
+      "topic": "Domain names and DNS",
+      "q": "You run `nslookup dns.google`. What is the `Server` / `Address` block at the top?",
+      "correct": "The resolver your laptop asked",
+      "wrong": [
+        "The address of dns.google",
+        "The authoritative server for dns.google",
+        "The root server that was used"
+      ],
+      "explain": "The answer for the name comes below it. \"Non-authoritative answer\" means the reply came through your resolver."
+    },
+    {
+      "id": "icann-registrar",
+      "type": "mcq",
+      "topic": "Domain names and DNS",
+      "q": "What does a domain registrar do?",
+      "correct": "Registers a free name for you for a yearly fee",
+      "wrong": [
+        "Stores the files of your website on its servers",
+        "Oversees the whole domain name system",
+        "Answers every DNS query for the root"
+      ],
+      "explain": "ICANN oversees the system, and hosting provides the server space. Domain name and hosting are separate things."
+    },
+    {
+      "id": "must-run-on-server",
+      "type": "multi",
+      "topic": "Client and server scripting",
+      "q": "Which of these jobs must run on the server?",
+      "correct": [
+        "Checking a password",
+        "Saving marks",
+        "Sending an OTP email"
+      ],
+      "wrong": [
+        "Opening a dropdown menu",
+        "Changing a colour on hover",
+        "Hinting that the email box is empty"
+      ],
+      "explain": "Anything that must be trusted or needs the database belongs on the server. Quick interface effects can run in the browser."
+    },
+    {
+      "id": "client-vs-server",
+      "type": "match",
+      "topic": "Client and server scripting",
+      "q": "Match each statement to the right kind of scripting.",
+      "pairs": [
+        [
+          "Runs on the user device and its code is visible",
+          "Client-side JavaScript"
+        ],
+        [
+          "Runs on the web server and can query MySQL",
+          "Server-side PHP"
+        ],
+        [
+          "Runs JavaScript outside the browser on the server",
+          "Node.js"
+        ]
+      ],
+      "explain": "Client-side code reacts without a network trip. Server-side code stays hidden and is the trusted place for checks."
+    },
+    {
+      "id": "bypass-js-check",
+      "type": "mcq",
+      "topic": "Client and server scripting",
+      "q": "A shop page checks in JavaScript that you order 1 to 10 items. A student edits the page and sends 500. What can still refuse it?",
+      "correct": "The PHP code on the server that saves the order",
+      "wrong": [
+        "The same JavaScript check, which runs again",
+        "The HTTPS connection, which detects the change",
+        "The browser, which blocks edited pages"
+      ],
+      "explain": "Users control their own browser and can remove its checks with DevTools, so the server must validate again."
+    },
+    {
+      "id": "whose-clock",
+      "type": "mcq",
+      "topic": "Client and server scripting",
+      "q": "A greeting is printed by PHP using `date(\"G\")`. Whose clock decides between morning and afternoon?",
+      "correct": "The server's clock",
+      "wrong": [
+        "The laptop's clock",
+        "The DNS resolver's clock",
+        "The database's clock"
+      ],
+      "explain": "PHP runs on the server. The JavaScript version, using `new Date()`, would use the clock of the laptop."
+    }
+  ]
+}

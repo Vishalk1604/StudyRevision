@@ -1,0 +1,2465 @@
+{
+  "title": "HTML and CSS",
+  "sources": [
+    "Module 2/Web S3 revision notes.pdf",
+    "Module 2/Web S4 revision notes.pdf",
+    "Module 2/Web S5 revision notes.pdf",
+    "Module 2/Web S6 revision notes.pdf",
+    "Module 2/Web S7 revision notes.pdf",
+    "Module 2/Web S8 revision notes.pdf",
+    "Module 2/Web S9 revision notes.pdf",
+    "Module 2/Web S10 revision notes.pdf",
+    "Module 2/Web S3 class slides.pdf (same topics as the notes)",
+    "Module 2/Web S4 class slides.pdf (same topics as the notes)",
+    "Module 2/Web S5 class slides.pdf (same topics as the notes)",
+    "Module 2/Web S6 class slides.pdf (same topics as the notes)",
+    "Module 2/Module 2 - Form Example.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Full Notes.pdf (sections 2.9 to 2.17)"
+  ],
+  "questions": [
+    {
+      "id": "html-is-markup",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "Why is HTML not called a programming language?",
+      "correct": "It describes content and has no variables, conditions or loops",
+      "wrong": [
+        "It can only be run by a server, never by a browser",
+        "It needs a compiler before a browser can read it",
+        "It controls only colours and spacing, not content"
+      ],
+      "explain": "HTML is a markup language: tags say what each piece of content is. JavaScript is the programming language of the browser."
+    },
+    {
+      "id": "missing-doctype",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "What happens if a page has no `<!DOCTYPE html>`?",
+      "correct": "The browser uses quirks mode, so sizes and spacing can differ",
+      "wrong": [
+        "The browser refuses to draw the page and shows an error",
+        "The page is drawn as plain text with every tag visible",
+        "The browser adds the line and stays in standards mode"
+      ],
+      "explain": "The DOCTYPE selects standards mode. Quirks mode copies the bugs of 1990s browsers."
+    },
+    {
+      "id": "void-elements",
+      "type": "multi",
+      "topic": "HTML basics and text",
+      "q": "Which of these are empty (void) elements?",
+      "correct": [
+        "`<br>`",
+        "`<img>`",
+        "`<meta>`",
+        "`<input>`"
+      ],
+      "wrong": [
+        "`<p>`",
+        "`<textarea>`",
+        "`<title>`"
+      ],
+      "explain": "Empty elements have no content and no closing tag. `<hr>` and `<link>` are others, while `<textarea>` does need a closing tag."
+    },
+    {
+      "id": "title-vs-h1",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "Where does the text of `<title>` appear?",
+      "correct": "On the browser tab, in bookmarks and in search results",
+      "wrong": [
+        "As the biggest heading at the top of the page",
+        "As a tooltip when the mouse is over the page",
+        "In the footer, beside the copyright line"
+      ],
+      "explain": "`<title>` belongs to the head and is not drawn on the page. The big heading inside the page is `<h1>`."
+    },
+    {
+      "id": "meta-lines",
+      "type": "match",
+      "topic": "HTML basics and text",
+      "q": "Match each line in the head to its effect.",
+      "pairs": [
+        [
+          "`<meta charset=\"UTF-8\">`",
+          "Every language and symbol shows correctly"
+        ],
+        [
+          "`<meta name=\"viewport\" ...>`",
+          "The page fits a phone's screen"
+        ],
+        [
+          "`<meta name=\"description\" ...>`",
+          "A summary a search engine may show"
+        ],
+        [
+          "`<link rel=\"stylesheet\" ...>`",
+          "Loads an external CSS file"
+        ]
+      ],
+      "explain": "The charset line comes first in the head. Without the viewport line a phone shrinks a desktop-wide page."
+    },
+    {
+      "id": "global-attributes",
+      "type": "match",
+      "topic": "HTML basics and text",
+      "q": "Match each attribute to its use.",
+      "pairs": [
+        [
+          "`id`",
+          "A unique name for one element"
+        ],
+        [
+          "`class`",
+          "A group name that many elements can share"
+        ],
+        [
+          "`style`",
+          "CSS for this one element"
+        ],
+        [
+          "`title`",
+          "Extra text shown on hover"
+        ],
+        [
+          "`lang`",
+          "The language of the text"
+        ]
+      ],
+      "explain": "These work on almost any tag. An `id` may be used only once on a page."
+    },
+    {
+      "id": "space-collapse",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "Inside one `<p>` you type Hello, five spaces, two Enters and World. What does the browser show?",
+      "correct": "Hello World on one line with one space",
+      "wrong": [
+        "Hello and World on two separate lines",
+        "Hello and World with five spaces between them",
+        "Hello and World in two separate paragraphs"
+      ],
+      "explain": "Spaces, tabs and Enters in a row collapse into one space. Use `<br>` for a new line or `<pre>` to keep everything as typed."
+    },
+    {
+      "id": "correct-nesting",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "Which line is nested correctly?",
+      "correct": "`<b><i>Hi</i></b>`",
+      "wrong": [
+        "`<b><i>Hi</b></i>`",
+        "`<b><i>Hi</b>`",
+        "`<i><b>Hi</i></b>`"
+      ],
+      "explain": "The last tag opened must close first."
+    },
+    {
+      "id": "heading-inside-p",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "You write an `<h2>` inside a `<p>`. What does the browser do?",
+      "correct": "Closes the paragraph where the heading starts",
+      "wrong": [
+        "Shows an error message in place of the heading",
+        "Draws the heading as normal text in the paragraph",
+        "Moves the heading above the paragraph"
+      ],
+      "explain": "A `<p>` may hold only text and inline elements. The browser quietly repairs the page and shows no error."
+    },
+    {
+      "id": "block-elements",
+      "type": "multi",
+      "topic": "HTML basics and text",
+      "q": "Which of these are block elements by default?",
+      "correct": [
+        "`<p>`",
+        "`<h2>`",
+        "`<div>`",
+        "`<pre>`"
+      ],
+      "wrong": [
+        "`<span>`",
+        "`<strong>`",
+        "`<em>`"
+      ],
+      "explain": "Block elements start on a new line and take the full width. Inline elements flow in the line and are only as wide as their content."
+    },
+    {
+      "id": "strong-vs-b",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "How does `<strong>` differ from `<b>`?",
+      "correct": "`<strong>` means the text is important; `<b>` only draws attention",
+      "wrong": [
+        "`<strong>` is drawn bold; `<b>` is drawn in italics",
+        "`<strong>` is a block element; `<b>` is an inline element",
+        "`<strong>` is old HTML; `<b>` was added in HTML5"
+      ],
+      "explain": "Both look bold, but screen readers and search engines can use the meaning of `<strong>`."
+    },
+    {
+      "id": "formatting-tags",
+      "type": "match",
+      "topic": "HTML basics and text",
+      "q": "Match each tag to its meaning.",
+      "pairs": [
+        [
+          "`<em>`",
+          "Stress emphasis"
+        ],
+        [
+          "`<mark>`",
+          "Highlighted, relevant text"
+        ],
+        [
+          "`<small>`",
+          "Side note or fine print"
+        ],
+        [
+          "`<del>`",
+          "Removed text"
+        ],
+        [
+          "`<ins>`",
+          "Added text"
+        ],
+        [
+          "`<sub>`",
+          "Subscript, as in H₂O"
+        ]
+      ],
+      "extra": [
+        "Superscript, as in r²"
+      ],
+      "explain": "`<sup>` is the superscript tag, as in r²."
+    },
+    {
+      "id": "quote-code-tags",
+      "type": "match",
+      "topic": "HTML basics and text",
+      "q": "Match each tag to its use.",
+      "pairs": [
+        [
+          "`<blockquote>`",
+          "A long quotation as its own block"
+        ],
+        [
+          "`<q>`",
+          "A short quotation inside a line"
+        ],
+        [
+          "`<code>`",
+          "A word of code in a sentence"
+        ],
+        [
+          "`<pre>`",
+          "A block that keeps every space and line break"
+        ],
+        [
+          "`<abbr>`",
+          "A short form whose full form shows on hover"
+        ]
+      ],
+      "explain": "`<q>` adds quotation marks. `<abbr>` takes the full form from its `title` attribute."
+    },
+    {
+      "id": "html-entities",
+      "type": "match",
+      "topic": "HTML basics and text",
+      "q": "Match each character to its entity.",
+      "pairs": [
+        [
+          "<",
+          "`&lt;`"
+        ],
+        [
+          "&",
+          "`&amp;`"
+        ],
+        [
+          "©",
+          "`&copy;`"
+        ],
+        [
+          "A space that never breaks",
+          "`&nbsp;`"
+        ]
+      ],
+      "extra": [
+        "`&gt;`"
+      ],
+      "explain": "An entity starts with an ampersand and ends with a semicolon. In text you must always escape < and &."
+    },
+    {
+      "id": "html5-removed",
+      "type": "multi",
+      "topic": "HTML basics and text",
+      "q": "Which tags did HTML5 remove because looks are the job of CSS?",
+      "correct": [
+        "`<font>`",
+        "`<center>`",
+        "`<marquee>`"
+      ],
+      "wrong": [
+        "`<nav>`",
+        "`<small>`",
+        "`<canvas>`"
+      ],
+      "explain": "`<frame>` was removed too. `<nav>` and `<canvas>` are new in HTML5."
+    },
+    {
+      "id": "comment-secret",
+      "type": "mcq",
+      "topic": "HTML basics and text",
+      "q": "Why must a password never be placed in an HTML comment?",
+      "correct": "Anyone can read comments with View page source",
+      "wrong": [
+        "The browser draws comments at the end of the page",
+        "A comment stops the rest of the page from loading",
+        "The server deletes any page that contains one"
+      ],
+      "explain": "A comment is not drawn, but it is still sent to every visitor."
+    },
+    {
+      "id": "colour-forms",
+      "type": "match",
+      "topic": "Colours, images and links",
+      "q": "Match each way of writing a colour to a value.",
+      "pairs": [
+        [
+          "HEX",
+          "`#0000FF`"
+        ],
+        [
+          "RGB",
+          "`rgb(0, 0, 255)`"
+        ],
+        [
+          "HSL",
+          "`hsl(240, 100%, 50%)`"
+        ],
+        [
+          "RGBA",
+          "`rgba(0, 0, 255, 0.5)`"
+        ]
+      ],
+      "explain": "All four describe the same pure blue. The RGBA value is also half see-through."
+    },
+    {
+      "id": "hex-green",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "Which HEX value is pure green light at full strength?",
+      "correct": "`#00FF00`",
+      "wrong": [
+        "`#FF0000`",
+        "`#0000FF`",
+        "`#008000`"
+      ],
+      "explain": "The three pairs are red, green and blue, each from 00 to FF. `#008000` has the green light at only about half."
+    },
+    {
+      "id": "hex-short",
+      "type": "fill",
+      "topic": "Colours, images and links",
+      "q": "The short HEX colour `#F00` means the same as the six-digit value ___, and FF in decimal is ___.",
+      "blanks": [
+        [
+          "#FF0000",
+          "FF0000"
+        ],
+        {
+          "number": 255
+        }
+      ],
+      "explain": "Each digit of a three-digit HEX value is doubled."
+    },
+    {
+      "id": "alpha-range",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "What does the last number in `rgba(0, 0, 255, 0.5)` set?",
+      "correct": "Transparency, from 0 (clear) to 1 (solid)",
+      "wrong": [
+        "Lightness, from 0 (black) to 1 (white)",
+        "Saturation, from 0 (grey) to 1 (full)",
+        "Contrast, from 0 (low) to 1 (high)"
+      ],
+      "explain": "Alpha 0.5 is half see-through, so whatever is behind the element shows through."
+    },
+    {
+      "id": "hsl-angles",
+      "type": "fill",
+      "topic": "Colours, images and links",
+      "q": "In HSL, hue 0 is red, hue ___ is green and hue ___ is blue.",
+      "blanks": [
+        {
+          "number": 120
+        },
+        {
+          "number": 240
+        }
+      ],
+      "explain": "Hue is an angle on the colour wheel, and 360 is red again."
+    },
+    {
+      "id": "colour-misspelt",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "What does `style=\"colour: teal;\"` do to a heading?",
+      "correct": "Nothing: the unknown property is ignored",
+      "wrong": [
+        "It colours the heading teal as expected",
+        "It hides the heading and logs an error",
+        "It colours only the background of the heading"
+      ],
+      "explain": "CSS uses the American spelling `color`. An unknown property is skipped without any error."
+    },
+    {
+      "id": "contrast-ratio",
+      "type": "fill",
+      "topic": "Colours, images and links",
+      "q": "WCAG asks for a contrast ratio of at least ___ to 1 for normal text and ___ to 1 for large text.",
+      "blanks": [
+        {
+          "number": 4.5
+        },
+        {
+          "number": 3
+        }
+      ],
+      "explain": "Low contrast is hard to read. Colour alone should also never carry a meaning."
+    },
+    {
+      "id": "alt-jobs",
+      "type": "multi",
+      "topic": "Colours, images and links",
+      "q": "What is the `alt` text of an image used for?",
+      "correct": [
+        "Screen readers read it aloud",
+        "It is shown if the file does not load",
+        "Search engines read it to understand the picture"
+      ],
+      "wrong": [
+        "It sets the size of the picture",
+        "It becomes the caption under the picture"
+      ],
+      "explain": "A visible caption is the job of `<figcaption>`. A purely decorative image gets `alt=\"\"`."
+    },
+    {
+      "id": "srcset-use",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "What does `srcset` on an image do?",
+      "correct": "Lists the picture in several sizes so the browser can pick one",
+      "wrong": [
+        "Lists several pictures that are shown one after another",
+        "Sets the folder where the browser looks for the picture",
+        "Gives the text shown when the picture does not load"
+      ],
+      "explain": "A phone can then download a small file. `<picture>` goes further and offers different formats or screen sizes."
+    },
+    {
+      "id": "image-path-up",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "The page is `labs/week2.html` and the logo is `images/logo.png`, both folders at the top of the site. Which `src` works?",
+      "correct": "`../images/logo.png`",
+      "wrong": [
+        "`images/logo.png`",
+        "`./images/logo.png`",
+        "`../logo.png`"
+      ],
+      "explain": "A relative path starts in `labs`, so `../` climbs out first. `/images/logo.png` from the site root also works."
+    },
+    {
+      "id": "img-width-height",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "Why set both `width` and `height` on an image?",
+      "correct": "The browser reserves the space, so the text below does not jump",
+      "wrong": [
+        "The browser downloads a smaller version of the same file",
+        "The image stays sharp when it is made bigger",
+        "The picture is loaded only when it is near the screen"
+      ],
+      "explain": "Delaying the download is done by `loading=\"lazy\"`. If the two values change the shape, the picture is stretched."
+    },
+    {
+      "id": "image-formats",
+      "type": "match",
+      "topic": "Colours, images and links",
+      "q": "Match each image format to its description.",
+      "pairs": [
+        [
+          "JPG",
+          "Photos: small lossy files, no transparency"
+        ],
+        [
+          "PNG",
+          "Screenshots and logos: lossless, keeps transparency"
+        ],
+        [
+          "GIF",
+          "Short animations, only 256 colours"
+        ],
+        [
+          "SVG",
+          "Logos and icons: vector, sharp at any size"
+        ],
+        [
+          "WebP",
+          "Photos and graphics, smaller than JPG and PNG"
+        ]
+      ],
+      "explain": "JPG, PNG, GIF and WebP are raster formats made of pixels. SVG is a list of shapes."
+    },
+    {
+      "id": "figure-caption",
+      "type": "fill",
+      "topic": "Colours, images and links",
+      "q": "The tag for the caption inside a `<figure>` is ___, while the title of a table uses ___.",
+      "blanks": [
+        [
+          "<figcaption>",
+          "figcaption"
+        ],
+        [
+          "<caption>",
+          "caption"
+        ]
+      ],
+      "explain": "`<figcaption>` goes first or last inside the figure. `<caption>` is the first thing inside a table."
+    },
+    {
+      "id": "image-map-shapes",
+      "type": "match",
+      "topic": "Colours, images and links",
+      "q": "Match each `<area>` shape to the `coords` it needs.",
+      "pairs": [
+        [
+          "`rect`",
+          "Left, top, right and bottom"
+        ],
+        [
+          "`circle`",
+          "Centre and radius"
+        ],
+        [
+          "`poly`",
+          "Every corner in turn"
+        ]
+      ],
+      "explain": "Coordinates are in pixels from the picture's top-left corner. The image names its map with `usemap`."
+    },
+    {
+      "id": "link-types",
+      "type": "match",
+      "topic": "Colours, images and links",
+      "q": "Match each `href` to what the link does.",
+      "pairs": [
+        [
+          "`#contact`",
+          "Jumps to an element on the same page"
+        ],
+        [
+          "`clubs.html#music`",
+          "Opens another page at a certain place"
+        ],
+        [
+          "`mailto:office@example.com`",
+          "Opens the email app"
+        ],
+        [
+          "`tel:+15550100`",
+          "Lets a phone call the number"
+        ],
+        [
+          "`https://www.wikipedia.org/`",
+          "Opens another website"
+        ]
+      ],
+      "explain": "To save a file instead of opening it, add the `download` attribute to the link."
+    },
+    {
+      "id": "bookmark-missing-hash",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "A link should jump to `<h2 id=\"fees\">` on the same page. Which one is right?",
+      "correct": "`<a href=\"#fees\">Fees</a>`",
+      "wrong": [
+        "`<a href=\"fees\">Fees</a>`",
+        "`<a id=\"fees\">Fees</a>`",
+        "`<a href=\".fees\">Fees</a>`"
+      ],
+      "explain": "Without the hash the browser looks for a file called fees. The id belongs on the target, not on the link."
+    },
+    {
+      "id": "noopener",
+      "type": "mcq",
+      "topic": "Colours, images and links",
+      "q": "Why add `rel=\"noopener\"` to a link with `target=\"_blank\"`?",
+      "correct": "It stops the new page from changing your tab through `window.opener`",
+      "wrong": [
+        "It makes the new page open in a tab instead of a window",
+        "It hides from the new site which page the visitor came from",
+        "It lets the new page load faster by skipping its scripts"
+      ],
+      "explain": "The new page could otherwise swap your tab for a fake login page. Hiding the referring page is what `noreferrer` adds."
+    },
+    {
+      "id": "table-tags",
+      "type": "match",
+      "topic": "Tables and lists",
+      "q": "Match each table tag to its job.",
+      "pairs": [
+        [
+          "`<tr>`",
+          "One row"
+        ],
+        [
+          "`<th>`",
+          "A header cell, bold and centred"
+        ],
+        [
+          "`<td>`",
+          "A data cell"
+        ],
+        [
+          "`<caption>`",
+          "The title of the table"
+        ],
+        [
+          "`<tfoot>`",
+          "A total or summary row"
+        ]
+      ],
+      "explain": "`<thead>` holds the header rows and `<tbody>` the data rows. No tag makes a column on its own."
+    },
+    {
+      "id": "caption-position",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "Where must `<caption>` be written?",
+      "correct": "As the first thing inside `<table>`",
+      "wrong": [
+        "Just before the `<table>` tag",
+        "Inside the first `<tr>`",
+        "As the last thing inside `<tfoot>`"
+      ],
+      "explain": "The browser draws it above the table by default."
+    },
+    {
+      "id": "rowspan-count",
+      "type": "fill",
+      "topic": "Tables and lists",
+      "q": "A table has 3 columns and one cell in row 2 has `rowspan=\"2\"`. You write ___ cells in row 3.",
+      "blanks": [
+        {
+          "number": 2
+        }
+      ],
+      "explain": "The spanning cell from row 2 already fills one of the three slots in row 3."
+    },
+    {
+      "id": "colspan-row",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "A timetable has the columns Day, 9 am and 10 am. Which row makes Web Lab cover both hours on Monday?",
+      "correct": "`<tr><td>Mon</td><td colspan=\"2\">Web Lab</td></tr>`",
+      "wrong": [
+        "`<tr><td>Mon</td><td rowspan=\"2\">Web Lab</td></tr>`",
+        "`<tr><td colspan=\"2\">Mon</td><td>Web Lab</td></tr>`",
+        "`<tr><td>Mon</td><td colspan=\"2\">Web Lab</td><td></td></tr>`"
+      ],
+      "explain": "`colspan` stretches a cell across columns, and one cell plus a span of two makes three. The extra empty cell would make the row four columns wide."
+    },
+    {
+      "id": "span-both",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "A table has 3 columns. A row holds a Day cell and `<td colspan=\"2\" rowspan=\"2\">Project</td>`. How many cells does the next row need?",
+      "correct": "1",
+      "wrong": [
+        "2",
+        "3",
+        "0"
+      ],
+      "explain": "The Project cell fills a block of four slots, so only the Day slot of the next row is left."
+    },
+    {
+      "id": "scope-values",
+      "type": "match",
+      "topic": "Tables and lists",
+      "q": "Match each `scope` value on a `<th>` to the cells it labels.",
+      "pairs": [
+        [
+          "`col`",
+          "The cells below it"
+        ],
+        [
+          "`row`",
+          "The cells to its right"
+        ],
+        [
+          "`rowgroup`",
+          "A whole group of rows"
+        ]
+      ],
+      "explain": "With `scope`, a screen reader can say \"Aditi, Lab, 9\" instead of just \"9\"."
+    },
+    {
+      "id": "table-not-layout",
+      "type": "multi",
+      "topic": "Tables and lists",
+      "q": "Why should a table not be used to lay out a whole page?",
+      "correct": [
+        "A screen reader reads the layout as data",
+        "The layout is fixed in the HTML rows, so a redesign is harder"
+      ],
+      "wrong": [
+        "Browsers no longer draw tables without a border",
+        "A table cannot contain links or pictures"
+      ],
+      "explain": "Tables are for data only. CSS does the layout, so it can be changed in one place."
+    },
+    {
+      "id": "list-kinds",
+      "type": "match",
+      "topic": "Tables and lists",
+      "q": "Match each tag to its use.",
+      "pairs": [
+        [
+          "`<ul>`",
+          "Items whose order does not matter"
+        ],
+        [
+          "`<ol>`",
+          "Steps or ranks in order"
+        ],
+        [
+          "`<dl>`",
+          "Terms paired with descriptions"
+        ],
+        [
+          "`<dt>`",
+          "A term"
+        ],
+        [
+          "`<dd>`",
+          "The description of a term"
+        ]
+      ],
+      "explain": "If shuffling the items changes nothing, use `<ul>`. A `<dl>` has no `<li>` in it."
+    },
+    {
+      "id": "ol-roman",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "Which tag starts a list numbered iii, iv, v?",
+      "correct": "`<ol type=\"i\" start=\"3\">`",
+      "wrong": [
+        "`<ol type=\"I\" start=\"3\">`",
+        "`<ol type=\"i\" start=\"iii\">`",
+        "`<ul type=\"i\" start=\"3\">`"
+      ],
+      "explain": "`type=\"i\"` gives small Roman numerals and `start` takes a plain number. `type=\"I\"` gives capitals."
+    },
+    {
+      "id": "nested-list-place",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "Where does the inner list of a nested list go?",
+      "correct": "Inside an `<li>` of the outer list",
+      "wrong": [
+        "Between two `<li>` items of the outer list",
+        "After the closing tag of the outer list",
+        "Inside the outer list, before the first `<li>`"
+      ],
+      "explain": "The only children a `<ul>` or `<ol>` may have are `<li>` items, so the inner list must sit inside one of them."
+    },
+    {
+      "id": "mismatched-list-tags",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "A list opens with `<ul>` but is closed with `</ol>`. What happens to the paragraph after it?",
+      "correct": "It is taken into the list, which stays open",
+      "wrong": [
+        "It is hidden, because the page has an error",
+        "It is drawn normally, because the tags match",
+        "It becomes the next numbered item of the list"
+      ],
+      "explain": "A closing tag that does not match is ignored, so the `<ul>` never closes."
+    },
+    {
+      "id": "colgroup-use",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "How can one style reach every cell of a table column?",
+      "correct": "Put it on a `<col>` inside `<colgroup>`",
+      "wrong": [
+        "Put it on the first `<tr>` of the table",
+        "Put it on the `<caption>` of the table",
+        "Put it on a `<column>` inside `<thead>`"
+      ],
+      "explain": "HTML has no tag that holds a column, so `<col>` stands in for one. Only a few properties work on it, such as background and width."
+    },
+    {
+      "id": "menu-as-list",
+      "type": "mcq",
+      "topic": "Tables and lists",
+      "q": "How is the menu of a website most often written in HTML?",
+      "correct": "As a `<ul>` of links inside `<nav>`",
+      "wrong": [
+        "As a `<table>` with one link per cell",
+        "As a `<dl>` with a link in each `<dt>`",
+        "As a `<select>` with one link per option"
+      ],
+      "explain": "CSS removes the bullets and puts the items in a row. The HTML stays a list, so a screen reader can announce how many items it has."
+    },
+    {
+      "id": "semantic-tags",
+      "type": "match",
+      "topic": "Layout and forms",
+      "q": "Match each tag to what it holds.",
+      "pairs": [
+        [
+          "`<header>`",
+          "Logo, site title, search box"
+        ],
+        [
+          "`<nav>`",
+          "The main links"
+        ],
+        [
+          "`<main>`",
+          "The page's own content, once per page"
+        ],
+        [
+          "`<aside>`",
+          "Related links in a sidebar"
+        ],
+        [
+          "`<footer>`",
+          "Contact and copyright"
+        ]
+      ],
+      "explain": "`<header>` is a visible part of the body. Do not confuse it with `<head>`, which is not drawn."
+    },
+    {
+      "id": "article-vs-section",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "A news story would still make sense if copied alone onto another site. Which tag fits it best?",
+      "correct": "`<article>`",
+      "wrong": [
+        "`<section>`",
+        "`<aside>`",
+        "`<div>`"
+      ],
+      "explain": "An article is complete on its own. A section is a themed part of the page's topic with its own heading."
+    },
+    {
+      "id": "why-semantic",
+      "type": "multi",
+      "topic": "Layout and forms",
+      "q": "Why are semantic tags better than plain divs?",
+      "correct": [
+        "Screen readers can jump between landmarks",
+        "Search engines can tell content from menus",
+        "The structure is clear to people reading the code"
+      ],
+      "wrong": [
+        "The browser places them side by side by itself",
+        "They hide the page source from visitors"
+      ],
+      "explain": "On screen each semantic tag is a plain block like a div. CSS still has to place it."
+    },
+    {
+      "id": "div-vs-span",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "What is the difference between `<div>` and `<span>`?",
+      "correct": "`<div>` is a block box and `<span>` is an inline box",
+      "wrong": [
+        "`<div>` holds text and `<span>` holds only images",
+        "`<div>` is semantic and `<span>` has no meaning",
+        "`<div>` needs a class and `<span>` needs an id"
+      ],
+      "explain": "Neither says what its content is. Both exist so CSS can style a part of the page."
+    },
+    {
+      "id": "iframe-use",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "What does `<iframe>` do?",
+      "correct": "Shows another whole page inside yours",
+      "wrong": [
+        "Draws a border around a group of inputs",
+        "Plays a sound file without a plug-in",
+        "Loads a script before the page is drawn"
+      ],
+      "explain": "It is used for maps, videos and other pages. Give it a `title` for screen readers."
+    },
+    {
+      "id": "form-attributes",
+      "type": "fill",
+      "topic": "Layout and forms",
+      "q": "In a `<form>`, the attribute ___ gives the address that receives the data and ___ says how it is sent.",
+      "blanks": [
+        [
+          "action"
+        ],
+        [
+          "method"
+        ]
+      ],
+      "explain": "For example, `<form action=\"/join\" method=\"post\">`."
+    },
+    {
+      "id": "form-get-url",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "A search form with no `method` is submitted. How is the data sent?",
+      "correct": "In the URL, because GET is the default",
+      "wrong": [
+        "In the body, because POST is the default",
+        "In a cookie, because no method was named",
+        "It is not sent until a method is added"
+      ],
+      "explain": "GET puts the data after a `?`, so the search can be bookmarked and shared."
+    },
+    {
+      "id": "get-vs-post-true",
+      "type": "multi",
+      "topic": "Layout and forms",
+      "q": "Which statements about form methods are true?",
+      "correct": [
+        "A GET result can be bookmarked",
+        "A login form should use POST",
+        "POST carries the data in the request body"
+      ],
+      "wrong": [
+        "POST encrypts the data by itself",
+        "GET suits a file upload better than POST"
+      ],
+      "explain": "Only HTTPS encrypts the data. File uploads need POST with `enctype=\"multipart/form-data\"`."
+    },
+    {
+      "id": "input-no-name",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "A text box has an `id` but no `name`. What reaches the server?",
+      "correct": "Nothing from that box",
+      "wrong": [
+        "The value, with the `id` as its key",
+        "The value, with an empty key",
+        "Only the `id`, without a value"
+      ],
+      "explain": "The `name` is the key the server sees. The `id` is used by the label and by CSS."
+    },
+    {
+      "id": "label-for",
+      "type": "fill",
+      "topic": "Layout and forms",
+      "q": "A label's `for` attribute must match the ___ attribute of the input, while the server uses the ___ attribute.",
+      "blanks": [
+        [
+          "id"
+        ],
+        [
+          "name"
+        ]
+      ],
+      "explain": "Clicking the label then puts the cursor in the box, and a screen reader reads the label."
+    },
+    {
+      "id": "input-types",
+      "type": "match",
+      "topic": "Layout and forms",
+      "q": "Match each input type to its control.",
+      "pairs": [
+        [
+          "`password`",
+          "Shows a dot for each character"
+        ],
+        [
+          "`email`",
+          "Must contain an @"
+        ],
+        [
+          "`range`",
+          "A slider"
+        ],
+        [
+          "`date`",
+          "A calendar"
+        ],
+        [
+          "`file`",
+          "Chooses a file to upload"
+        ],
+        [
+          "`hidden`",
+          "Sends a value the user does not see"
+        ]
+      ],
+      "explain": "A hidden value is not secret, because View page source shows it."
+    },
+    {
+      "id": "radio-all-selected",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "Three radio buttons let a user pick all three. What is wrong?",
+      "correct": "They do not share the same `name`",
+      "wrong": [
+        "They do not share the same `id`",
+        "They are missing the `checked` attribute",
+        "They are missing the `required` attribute"
+      ],
+      "explain": "Radio buttons form one group only when their `name` is the same. Ids must stay different."
+    },
+    {
+      "id": "validation-attributes",
+      "type": "match",
+      "topic": "Layout and forms",
+      "q": "Match each attribute to its check.",
+      "pairs": [
+        [
+          "`required`",
+          "The box must not be empty"
+        ],
+        [
+          "`min` and `max`",
+          "Limits for a number or date"
+        ],
+        [
+          "`maxlength`",
+          "The most characters the box takes"
+        ],
+        [
+          "`pattern`",
+          "The text must match an expression"
+        ]
+      ],
+      "explain": "If a check fails, the browser does not send the form and shows a message, with no JavaScript."
+    },
+    {
+      "id": "pattern-mobile",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "Which value passes `pattern=\"[6-9][0-9]{9}\"`?",
+      "correct": "`9876543210`",
+      "wrong": [
+        "`5876543210`",
+        "`987654321`",
+        "`98765432101`"
+      ],
+      "explain": "The pattern needs a first digit from 6 to 9 and then exactly nine more digits, ten in total."
+    },
+    {
+      "id": "server-recheck",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "A form uses `required` on every box. Why must the server still check the data?",
+      "correct": "Anyone can remove `required` in DevTools and send an empty form",
+      "wrong": [
+        "`required` works only when the form uses GET",
+        "`required` is checked only after the data is saved",
+        "The browser sends the form first and checks it later"
+      ],
+      "explain": "Checks in the browser help honest users. The user controls the browser, so only the server check can be trusted."
+    },
+    {
+      "id": "form-elements",
+      "type": "match",
+      "topic": "Layout and forms",
+      "q": "Match each form element to its purpose.",
+      "pairs": [
+        [
+          "`<select>`",
+          "A drop-down list"
+        ],
+        [
+          "`<textarea>`",
+          "A box for many lines"
+        ],
+        [
+          "`<fieldset>`",
+          "Groups related boxes with a border"
+        ],
+        [
+          "`<legend>`",
+          "The caption of a group"
+        ],
+        [
+          "`<datalist>`",
+          "Suggestions for a text box"
+        ]
+      ],
+      "explain": "With a `<datalist>` the user may still type something that is not on the list, unlike a `<select>`."
+    },
+    {
+      "id": "button-choice-types",
+      "type": "match",
+      "topic": "Layout and forms",
+      "q": "Match each input type to what it does.",
+      "pairs": [
+        [
+          "`submit`",
+          "Sends the form"
+        ],
+        [
+          "`reset`",
+          "Puts every box back to its starting value"
+        ],
+        [
+          "`checkbox`",
+          "Ticks any number of options, or none"
+        ],
+        [
+          "`radio`",
+          "Picks at most one option from a group"
+        ]
+      ],
+      "explain": "Checkboxes and radio buttons each need a `value`, which is what gets sent."
+    },
+    {
+      "id": "placeholder-not-label",
+      "type": "mcq",
+      "topic": "Layout and forms",
+      "q": "Why should `placeholder` not replace a label?",
+      "correct": "It disappears as soon as the user types",
+      "wrong": [
+        "It is sent to the server with the value",
+        "It stops the browser from checking the box",
+        "It works only on password boxes"
+      ],
+      "explain": "A placeholder is a grey example inside an empty box, so it is a hint and not a name."
+    },
+    {
+      "id": "canvas-default-size",
+      "type": "fill",
+      "topic": "Canvas and media",
+      "q": "Without `width` and `height` attributes, a canvas is ___ pixels wide and ___ pixels high.",
+      "blanks": [
+        {
+          "number": 300
+        },
+        {
+          "number": 150
+        }
+      ],
+      "explain": "Set the size with the attributes. CSS only stretches the drawing, so it looks blurred."
+    },
+    {
+      "id": "canvas-origin",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "On a 300 by 150 canvas, where is the point (280, 130)?",
+      "correct": "Near the bottom right",
+      "wrong": [
+        "Near the top right",
+        "Near the bottom left",
+        "Near the top left"
+      ],
+      "explain": "The origin is the top-left corner and y grows downward, the opposite of a maths graph."
+    },
+    {
+      "id": "canvas-fillstyle-order",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "What colour is this rectangle on a new canvas?\n```js\nctx.fillRect(20, 20, 100, 50);\nctx.fillStyle = \"red\";\n```",
+      "correct": "Black",
+      "wrong": [
+        "Red",
+        "White",
+        "Transparent"
+      ],
+      "explain": "`fillStyle` changes only what is drawn after it, and the default is black. A canvas keeps pixels, so nothing is recoloured later."
+    },
+    {
+      "id": "canvas-methods",
+      "type": "match",
+      "topic": "Canvas and media",
+      "q": "Match each canvas method to what it does.",
+      "pairs": [
+        [
+          "`fillRect()`",
+          "Paints a filled rectangle"
+        ],
+        [
+          "`strokeRect()`",
+          "Paints the outline of a rectangle"
+        ],
+        [
+          "`clearRect()`",
+          "Wipes an area clean"
+        ],
+        [
+          "`moveTo()`",
+          "Moves the pen without drawing"
+        ],
+        [
+          "`lineTo()`",
+          "Adds a line to the path"
+        ]
+      ],
+      "explain": "A path shows nothing until `stroke()` or `fill()` is called."
+    },
+    {
+      "id": "canvas-full-circle",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "Which call adds a whole circle of radius 40 centred at (100, 75)?",
+      "correct": "`ctx.arc(100, 75, 40, 0, 2 * Math.PI)`",
+      "wrong": [
+        "`ctx.arc(40, 100, 75, 0, 2 * Math.PI)`",
+        "`ctx.arc(100, 75, 40, 0, Math.PI)`",
+        "`ctx.arc(100, 75, 80, 0, 360)`"
+      ],
+      "explain": "The order is centre x, centre y, radius, start and end, in radians. `Math.PI` alone gives half a circle."
+    },
+    {
+      "id": "canvas-context",
+      "type": "fill",
+      "topic": "Canvas and media",
+      "q": "To draw on a canvas, JavaScript calls the method ___ on it with the argument `\"2d\"`.",
+      "blanks": [
+        [
+          "getContext",
+          "getContext()",
+          "getContext(\"2d\")"
+        ]
+      ],
+      "explain": "The object it returns is usually called `ctx`, and every drawing command is a method on it."
+    },
+    {
+      "id": "animation-no-clear",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "An animation moves a square but never calls `clearRect`. What do you see?",
+      "correct": "A smear, because every old square stays",
+      "wrong": [
+        "Nothing, because the frames cancel out",
+        "One square that jumps back to the start",
+        "A still square, because the canvas is locked"
+      ],
+      "explain": "Each frame must clear the canvas and draw again. `requestAnimationFrame` runs a frame about 60 times a second."
+    },
+    {
+      "id": "canvas-vs-svg",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "You zoom in on a page with one drawing on a canvas and the same drawing in SVG. What do you see?",
+      "correct": "The canvas is blurry and the SVG stays sharp",
+      "wrong": [
+        "The SVG is blurry and the canvas stays sharp",
+        "Both stay sharp at any size",
+        "Both turn blurry in the same way"
+      ],
+      "explain": "A canvas holds only pixels. SVG keeps each shape as a tag, so the browser redraws it sharp at any size."
+    },
+    {
+      "id": "svg-suits",
+      "type": "multi",
+      "topic": "Canvas and media",
+      "q": "For which jobs is SVG a better choice than canvas?",
+      "correct": [
+        "A logo that must stay sharp when zoomed",
+        "An icon that changes colour on hover"
+      ],
+      "wrong": [
+        "A game that redraws 2,000 dots 60 times a second",
+        "A photo editor that changes single pixels"
+      ],
+      "explain": "SVG keeps each shape as an element that CSS and clicks can reach. Canvas is better for many moving objects and pixel work."
+    },
+    {
+      "id": "audio-no-controls",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "What does `<audio src=\"song.mp3\"></audio>` show on the page?",
+      "correct": "Nothing at all",
+      "wrong": [
+        "A play button only",
+        "A full player with a time bar",
+        "The name of the file as a link"
+      ],
+      "explain": "Without `controls`, an audio element is invisible. A video without it shows the picture but no buttons."
+    },
+    {
+      "id": "media-attributes",
+      "type": "match",
+      "topic": "Canvas and media",
+      "q": "Match each media attribute to its effect.",
+      "pairs": [
+        [
+          "`controls`",
+          "Shows the browser's own player"
+        ],
+        [
+          "`loop`",
+          "Starts again at the end"
+        ],
+        [
+          "`muted`",
+          "Starts with the sound off"
+        ],
+        [
+          "`poster`",
+          "A picture shown until the video starts"
+        ],
+        [
+          "`preload`",
+          "Hints how much to fetch before play"
+        ]
+      ],
+      "explain": "`preload` takes `none`, `metadata` or `auto`, and the browser may ignore it."
+    },
+    {
+      "id": "autoplay-blocked",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "A video with sound has `autoplay`, but Chrome does not start it on a first visit. What fixes this?",
+      "correct": "Adding `muted`",
+      "wrong": [
+        "Adding `loop`",
+        "Adding `preload=\"auto\"`",
+        "Adding `controls`"
+      ],
+      "explain": "Chrome blocks autoplay with sound until the user has interacted with the site. A muted video may start."
+    },
+    {
+      "id": "boolean-false",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "What does `loop=\"false\"` do on a video?",
+      "correct": "It makes the video loop",
+      "wrong": [
+        "It stops the video from looping",
+        "It is an error that hides the video",
+        "It loops exactly once and then stops"
+      ],
+      "explain": "`loop`, `muted`, `autoplay` and `controls` are boolean attributes. Leave the attribute out to switch it off."
+    },
+    {
+      "id": "source-order",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "A video lists a WebM `<source>` and then an MP4 `<source>`. A browser can play both. Which one plays?",
+      "correct": "The WebM, because it is listed first",
+      "wrong": [
+        "The MP4, because more browsers support it",
+        "The smaller file, after comparing both",
+        "The one with the higher quality"
+      ],
+      "explain": "The browser goes down the list and takes the first format it can play. It does not compare the files."
+    },
+    {
+      "id": "mime-types",
+      "type": "match",
+      "topic": "Canvas and media",
+      "q": "Match each media format to its MIME type.",
+      "pairs": [
+        [
+          "MP3",
+          "`audio/mpeg`"
+        ],
+        [
+          "OGG audio",
+          "`audio/ogg`"
+        ],
+        [
+          "MP4",
+          "`video/mp4`"
+        ],
+        [
+          "WebM",
+          "`video/webm`"
+        ]
+      ],
+      "explain": "The `type` lets the browser skip a format it cannot play without downloading it."
+    },
+    {
+      "id": "track-webvtt",
+      "type": "fill",
+      "topic": "Canvas and media",
+      "q": "Subtitles are added to a video with the ___ element, whose file must be in the ___ format.",
+      "blanks": [
+        [
+          "<track>",
+          "track"
+        ],
+        [
+          "WebVTT",
+          "vtt",
+          ".vtt"
+        ]
+      ],
+      "explain": "An `.srt` file must first be converted. Captions also describe sounds, for viewers who cannot hear."
+    },
+    {
+      "id": "youtube-embed",
+      "type": "mcq",
+      "topic": "Canvas and media",
+      "q": "Which YouTube address works inside an `<iframe>`?",
+      "correct": "The one with `/embed/` and the video ID",
+      "wrong": [
+        "The one with `/watch?v=` and the video ID",
+        "The one with `/embed/watch?v=` and the video ID",
+        "The home page with the video ID as a fragment"
+      ],
+      "explain": "YouTube refuses its watch address in a frame. Share, then Embed gives the right form."
+    },
+    {
+      "id": "css-rule-parts",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each part of `h1 { color: navy; }` to its name.",
+      "pairs": [
+        [
+          "`h1`",
+          "Selector"
+        ],
+        [
+          "`color`",
+          "Property"
+        ],
+        [
+          "`navy`",
+          "Value"
+        ],
+        [
+          "`color: navy`",
+          "Declaration"
+        ]
+      ],
+      "extra": [
+        "Declaration block"
+      ],
+      "explain": "The declaration block is everything inside the braces."
+    },
+    {
+      "id": "missing-semicolon",
+      "type": "mcq",
+      "topic": "CSS basics and selectors",
+      "q": "What does the browser do with this rule?\n```css\np { color: navy\n    font-size: 20px; }\n```",
+      "correct": "Skips both declarations",
+      "wrong": [
+        "Applies both declarations",
+        "Applies only the colour",
+        "Applies only the font size"
+      ],
+      "explain": "Without the semicolon the second line is read as part of the value of `color`, so the whole thing is invalid."
+    },
+    {
+      "id": "css-places",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each way of adding CSS to its description.",
+      "pairs": [
+        [
+          "Inline",
+          "A `style` attribute on one element"
+        ],
+        [
+          "Internal",
+          "A `<style>` element in the head"
+        ],
+        [
+          "External",
+          "A `.css` file linked with `<link>`"
+        ]
+      ],
+      "explain": "External CSS suits a site with many pages: one file styles all of them, and the browser keeps a copy."
+    },
+    {
+      "id": "cascade-order",
+      "type": "fill",
+      "topic": "CSS basics and selectors",
+      "q": "When two ordinary rules conflict, the browser compares importance, then ___, then ___.",
+      "blanks": [
+        [
+          "specificity"
+        ],
+        [
+          "order",
+          "source order",
+          "the order",
+          "order of appearance"
+        ]
+      ],
+      "explain": "Order decides only when importance and specificity are tied, and then the later rule wins."
+    },
+    {
+      "id": "class-beats-element",
+      "type": "mcq",
+      "topic": "CSS basics and selectors",
+      "q": "What colour is `<p class=\"note\">`?\n```css\n.note { color: green; }\np { color: red; }\n```",
+      "correct": "Green",
+      "wrong": [
+        "Red",
+        "Black",
+        "A mix of both"
+      ],
+      "explain": "A class is more specific than an element, so `.note` wins although `p` comes later."
+    },
+    {
+      "id": "id-beats-classes",
+      "type": "mcq",
+      "topic": "CSS basics and selectors",
+      "q": "Four rules use these selectors to set the colour of the same link. Which one wins?",
+      "correct": "`#menu a`",
+      "wrong": [
+        "`.nav .item a`",
+        "`nav ul li a`",
+        "`.nav a:hover`"
+      ],
+      "explain": "Its specificity is (1, 0, 1). One id beats any number of classes, which beat any number of elements."
+    },
+    {
+      "id": "specificity-values",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each selector to its specificity (ids, classes, elements).",
+      "pairs": [
+        [
+          "`p.note`",
+          "(0, 1, 1)"
+        ],
+        [
+          "`.nav a:hover`",
+          "(0, 2, 1)"
+        ],
+        [
+          "`#menu a`",
+          "(1, 0, 1)"
+        ],
+        [
+          "`nav ul li a`",
+          "(0, 0, 4)"
+        ],
+        [
+          "`*`",
+          "(0, 0, 0)"
+        ]
+      ],
+      "explain": "Pseudo-classes and attributes count as classes. The universal selector and combinators count nothing."
+    },
+    {
+      "id": "inherited-properties",
+      "type": "multi",
+      "topic": "CSS basics and selectors",
+      "q": "Which properties pass from a parent to its children?",
+      "correct": [
+        "`color`",
+        "`font-family`",
+        "`line-height`"
+      ],
+      "wrong": [
+        "`border`",
+        "`margin`",
+        "`padding`"
+      ],
+      "explain": "Text properties are inherited and box properties are not. A rule on the element itself always beats an inherited value."
+    },
+    {
+      "id": "em-vs-rem",
+      "type": "fill",
+      "topic": "CSS basics and selectors",
+      "q": "The root font size is 16px and a div's is 20px. On a `<p>` inside the div, `font-size: 1.5em` is ___ px and `1.5rem` is ___ px.",
+      "blanks": [
+        {
+          "number": 30
+        },
+        {
+          "number": 24
+        }
+      ],
+      "explain": "For `font-size`, em multiplies the parent's font size and rem multiplies the root's."
+    },
+    {
+      "id": "css-units",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each unit to its meaning.",
+      "pairs": [
+        [
+          "`px`",
+          "A fixed size"
+        ],
+        [
+          "`em`",
+          "A multiple of the parent's font size, for `font-size`"
+        ],
+        [
+          "`rem`",
+          "A multiple of the root font size"
+        ],
+        [
+          "`vh`",
+          "1% of the window height"
+        ],
+        [
+          "`vw`",
+          "1% of the window width"
+        ]
+      ],
+      "explain": "Font sizes in rem grow when a reader sets a larger default font. Sizes in px do not."
+    },
+    {
+      "id": "selector-types",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each selector to its type.",
+      "pairs": [
+        [
+          "`p`",
+          "Element"
+        ],
+        [
+          "`.note`",
+          "Class"
+        ],
+        [
+          "`#menu`",
+          "ID"
+        ],
+        [
+          "`*`",
+          "Universal"
+        ],
+        [
+          "`h1, h2, h3`",
+          "Grouping"
+        ],
+        [
+          "`[type=\"email\"]`",
+          "Attribute"
+        ]
+      ],
+      "explain": "These are the six basic types. A comma groups selectors that share one rule."
+    },
+    {
+      "id": "note-with-space",
+      "type": "mcq",
+      "topic": "CSS basics and selectors",
+      "q": "What does `p .note` (with a space) select?",
+      "correct": "Elements with class `note` inside a `<p>`",
+      "wrong": [
+        "`<p>` elements that have class `note`",
+        "Every `<p>` and every `.note`",
+        "A `.note` placed right after a `<p>`"
+      ],
+      "explain": "A space is the descendant combinator. Without the space, `p.note` is a paragraph that has the class itself."
+    },
+    {
+      "id": "combinators",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each selector to what it picks.",
+      "pairs": [
+        [
+          "`nav a`",
+          "Links anywhere inside a nav"
+        ],
+        [
+          "`nav > a`",
+          "Links whose parent is the nav"
+        ],
+        [
+          "`h2 + p`",
+          "The p right after an h2"
+        ],
+        [
+          "`h2 ~ p`",
+          "Every later p with the same parent as an h2"
+        ]
+      ],
+      "explain": "The sibling combinators never look backwards."
+    },
+    {
+      "id": "child-combinator-miss",
+      "type": "mcq",
+      "topic": "CSS basics and selectors",
+      "q": "Which rule does **not** reach the link in `<ul><li><a href=\"/\">Home</a></li></ul>`?",
+      "correct": "`ul > a`",
+      "wrong": [
+        "`ul a`",
+        "`li > a`",
+        "`ul li a`"
+      ],
+      "explain": "The link's parent is the `<li>`, so it is a descendant of the `<ul>` but not its child."
+    },
+    {
+      "id": "attribute-selectors",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each attribute selector to its test.",
+      "pairs": [
+        [
+          "`[required]`",
+          "The attribute is there"
+        ],
+        [
+          "`[type=\"email\"]`",
+          "The value is exactly this"
+        ],
+        [
+          "`[href^=\"https\"]`",
+          "The value starts with this"
+        ],
+        [
+          "`[href$=\".pdf\"]`",
+          "The value ends with this"
+        ],
+        [
+          "`[class*=\"btn\"]`",
+          "The value contains this"
+        ]
+      ],
+      "explain": "They are useful for styling form inputs and links by type."
+    },
+    {
+      "id": "pseudo-classes",
+      "type": "match",
+      "topic": "CSS basics and selectors",
+      "q": "Match each pseudo-class to when it applies.",
+      "pairs": [
+        [
+          "`:hover`",
+          "The mouse is over the element"
+        ],
+        [
+          "`:focus`",
+          "The box is being typed in"
+        ],
+        [
+          "`:active`",
+          "The element is being pressed"
+        ],
+        [
+          "`:visited`",
+          "The link was opened before"
+        ],
+        [
+          "`:nth-child(even)`",
+          "Every second child"
+        ]
+      ],
+      "explain": "For links, keep the order `:link`, `:visited`, `:hover`, `:active` so that later rules do not hide earlier ones."
+    },
+    {
+      "id": "pseudo-elements",
+      "type": "multi",
+      "topic": "CSS basics and selectors",
+      "q": "Which of these are pseudo-elements?",
+      "correct": [
+        "`::before`",
+        "`::first-letter`",
+        "`::placeholder`"
+      ],
+      "wrong": [
+        "`:hover`",
+        "`:first-child`",
+        "`:not(.done)`"
+      ],
+      "explain": "A pseudo-element styles part of an element and takes two colons. A pseudo-class picks a state or position with one colon."
+    },
+    {
+      "id": "hover-two-colons",
+      "type": "mcq",
+      "topic": "CSS basics and selectors",
+      "q": "What does the rule `a::hover { color: tomato; }` do?",
+      "correct": "Nothing: the browser skips the whole rule",
+      "wrong": [
+        "It turns links tomato on hover",
+        "It turns every link tomato at once",
+        "It adds tomato text before each link"
+      ],
+      "explain": "`:hover` is a pseudo-class and takes one colon, so `a::hover` is not a valid selector."
+    },
+    {
+      "id": "box-order",
+      "type": "mcq",
+      "topic": "Box model",
+      "q": "Which is the order of the box model from the inside out?",
+      "correct": "Content, padding, border, margin",
+      "wrong": [
+        "Content, margin, border, padding",
+        "Content, border, padding, margin",
+        "Padding, content, border, margin"
+      ],
+      "explain": "Padding is inside the border and shows the background colour. Margin is outside it and is always clear."
+    },
+    {
+      "id": "content-box-width",
+      "type": "fill",
+      "topic": "Box model",
+      "q": "A box has `width: 200px; padding: 20px; border: 5px solid teal;`. On screen it is ___ px wide with `content-box` and ___ px wide with `border-box`.",
+      "blanks": [
+        {
+          "number": 250
+        },
+        {
+          "number": 200
+        }
+      ],
+      "explain": "With content-box: 5 + 20 + 200 + 20 + 5 = 250. With border-box the width already includes padding and border."
+    },
+    {
+      "id": "total-space",
+      "type": "fill",
+      "topic": "Box model",
+      "q": "With the default `box-sizing`, a box has `width: 220px; padding: 20px; border: 5px solid; margin: 15px 30px;`. Including its margins it takes ___ px across.",
+      "blanks": [
+        {
+          "number": 330
+        }
+      ],
+      "explain": "The visible width is 220 + 40 + 10 = 270, and the left and right margins add 60."
+    },
+    {
+      "id": "margin-shorthand",
+      "type": "match",
+      "topic": "Box model",
+      "q": "Match each side to its value in `margin: 10px 20px 30px 40px`.",
+      "pairs": [
+        [
+          "Top",
+          "10px"
+        ],
+        [
+          "Right",
+          "20px"
+        ],
+        [
+          "Bottom",
+          "30px"
+        ],
+        [
+          "Left",
+          "40px"
+        ]
+      ],
+      "explain": "Four values go clockwise from the top. With two values, the first is top and bottom and the second is left and right."
+    },
+    {
+      "id": "margin-auto",
+      "type": "mcq",
+      "topic": "Box model",
+      "q": "What does `margin: 0 auto` do to a block that has a width?",
+      "correct": "Centres it horizontally in its parent",
+      "wrong": [
+        "Centres it vertically in its parent",
+        "Removes its margins on all four sides",
+        "Centres the text inside it"
+      ],
+      "explain": "The leftover space is shared equally between the left and right margins."
+    },
+    {
+      "id": "margin-collapse",
+      "type": "fill",
+      "topic": "Box model",
+      "q": "An `<h2>` has `margin-bottom: 30px` and the `<p>` right after it has `margin-top: 20px`. In normal block layout the gap is ___ px.",
+      "blanks": [
+        {
+          "number": 30
+        }
+      ],
+      "explain": "Two positive vertical margins that meet collapse into the larger one."
+    },
+    {
+      "id": "no-collapse",
+      "type": "multi",
+      "topic": "Box model",
+      "q": "Which of these never collapse?",
+      "correct": [
+        "Left and right margins",
+        "Padding",
+        "Margins of flex items"
+      ],
+      "wrong": [
+        "The bottom margin of one block with the top margin of the next"
+      ],
+      "explain": "Only vertical margins of blocks in normal flow collapse. A border or padding between them also prevents it."
+    },
+    {
+      "id": "display-values",
+      "type": "match",
+      "topic": "Box model",
+      "q": "Match each `display` value to its behaviour.",
+      "pairs": [
+        [
+          "`block`",
+          "Starts on a new line and fills the width"
+        ],
+        [
+          "`inline`",
+          "Sits in a line and ignores width and height"
+        ],
+        [
+          "`inline-block`",
+          "Sits in a line but keeps width and height"
+        ],
+        [
+          "`none`",
+          "Gets no box at all"
+        ]
+      ],
+      "explain": "A `<span>` is inline, so `width` does nothing on it until its display changes."
+    },
+    {
+      "id": "display-vs-visibility",
+      "type": "mcq",
+      "topic": "Box model",
+      "q": "How does `visibility: hidden` differ from `display: none`?",
+      "correct": "It hides the element but keeps its space",
+      "wrong": [
+        "It hides the element and closes the gap",
+        "It deletes the element from the HTML",
+        "It hides only the text, not the border"
+      ],
+      "explain": "With `display: none` the space closes up as if the element were not there, though it stays in the HTML."
+    },
+    {
+      "id": "overflow-values",
+      "type": "match",
+      "topic": "Box model",
+      "q": "Match each `overflow` value to its effect.",
+      "pairs": [
+        [
+          "`visible`",
+          "Content spills out of the box"
+        ],
+        [
+          "`hidden`",
+          "Extra content is cut off"
+        ],
+        [
+          "`scroll`",
+          "Scrollable even when the content fits"
+        ],
+        [
+          "`auto`",
+          "Scrollable only when needed"
+        ]
+      ],
+      "explain": "`visible` is the default."
+    },
+    {
+      "id": "bg-cover",
+      "type": "mcq",
+      "topic": "Backgrounds and borders",
+      "q": "A banner picture must fill its whole box, even if edges are cut off. Which value fits?",
+      "correct": "`background-size: cover`",
+      "wrong": [
+        "`background-size: contain`",
+        "`background-repeat: repeat`",
+        "`background-attachment: fixed`"
+      ],
+      "explain": "`contain` shows the whole picture instead, which can leave gaps."
+    },
+    {
+      "id": "background-properties",
+      "type": "match",
+      "topic": "Backgrounds and borders",
+      "q": "Match each property to its job.",
+      "pairs": [
+        [
+          "`background-image`",
+          "Puts a picture or gradient behind the content"
+        ],
+        [
+          "`background-repeat`",
+          "Sets whether the picture tiles"
+        ],
+        [
+          "`background-position`",
+          "Places the picture in the box"
+        ],
+        [
+          "`background-size`",
+          "Scales the picture"
+        ],
+        [
+          "`background-attachment`",
+          "Can keep the picture still while scrolling"
+        ]
+      ],
+      "explain": "By default a background picture repeats across the box like floor tiles."
+    },
+    {
+      "id": "gradient-property",
+      "type": "mcq",
+      "topic": "Backgrounds and borders",
+      "q": "Which declaration shows a gradient?",
+      "correct": "`background-image: linear-gradient(to right, gold, tomato);`",
+      "wrong": [
+        "`background-color: linear-gradient(to right, gold, tomato);`",
+        "`color: linear-gradient(to right, gold, tomato);`",
+        "`border-color: linear-gradient(to right, gold, tomato);`"
+      ],
+      "explain": "A gradient is a picture painted by the browser, so it goes in `background-image` or `background`, not in a colour property."
+    },
+    {
+      "id": "border-no-style",
+      "type": "mcq",
+      "topic": "Backgrounds and borders",
+      "q": "Why does `border: 3px teal;` draw no border?",
+      "correct": "The style is missing, and its default is none",
+      "wrong": [
+        "The width must be written after the colour",
+        "Teal is not a valid colour for borders",
+        "A border needs all four sides written out"
+      ],
+      "explain": "`border: 3px solid teal;` works. Other styles are dashed, dotted and double."
+    },
+    {
+      "id": "round-image",
+      "type": "fill",
+      "topic": "Backgrounds and borders",
+      "q": "To show a square picture as a circle, set the property ___ to ___.",
+      "blanks": [
+        [
+          "border-radius"
+        ],
+        [
+          "50%",
+          "50 %",
+          "50 percent"
+        ]
+      ],
+      "explain": "A length such as `12px` gives soft corners instead."
+    },
+    {
+      "id": "box-shadow-values",
+      "type": "match",
+      "topic": "Backgrounds and borders",
+      "q": "Match each value in `box-shadow: 4px 6px 12px grey` to its meaning.",
+      "pairs": [
+        [
+          "`4px`",
+          "x offset"
+        ],
+        [
+          "`6px`",
+          "y offset"
+        ],
+        [
+          "`12px`",
+          "Blur"
+        ],
+        [
+          "`grey`",
+          "Colour"
+        ]
+      ],
+      "explain": "A bigger blur gives a softer shadow, and `inset` puts it inside the box."
+    },
+    {
+      "id": "outline-facts",
+      "type": "multi",
+      "topic": "Backgrounds and borders",
+      "q": "Which statements about `outline` are true?",
+      "correct": [
+        "It is drawn outside the border",
+        "It takes no space, so nothing moves",
+        "It shows keyboard users where the focus is"
+      ],
+      "wrong": [
+        "It is counted in the width of the box",
+        "It replaces the margin of the box"
+      ],
+      "explain": "Never remove a focus outline without giving another sign of focus."
+    },
+    {
+      "id": "font-fallback",
+      "type": "mcq",
+      "topic": "Text, position and flexbox",
+      "q": "With `font-family: \"Poppins\", Arial, sans-serif;` on a laptop that has Arial but not Poppins, which font is used?",
+      "correct": "Arial",
+      "wrong": [
+        "Poppins",
+        "The default serif font",
+        "No text is shown"
+      ],
+      "explain": "The browser uses the first available font on the list. The generic family at the end is the last fallback."
+    },
+    {
+      "id": "text-properties",
+      "type": "match",
+      "topic": "Text, position and flexbox",
+      "q": "Match each declaration to its effect.",
+      "pairs": [
+        [
+          "`text-align: justify`",
+          "Stretches wrapped lines to both edges"
+        ],
+        [
+          "`text-decoration: none`",
+          "Removes a link's underline"
+        ],
+        [
+          "`text-transform: uppercase`",
+          "Shows all letters as capitals"
+        ],
+        [
+          "`text-indent: 30px`",
+          "Moves in the first line of a paragraph"
+        ],
+        [
+          "`letter-spacing: 2px`",
+          "Adds space between letters"
+        ]
+      ],
+      "explain": "`text-transform` changes only what is shown, not the text in the HTML."
+    },
+    {
+      "id": "line-height-number",
+      "type": "fill",
+      "topic": "Text, position and flexbox",
+      "q": "A paragraph has `font-size: 20px; line-height: 1.5;`. Its lines are ___ px apart.",
+      "blanks": [
+        {
+          "number": 30
+        }
+      ],
+      "explain": "A plain number multiplies the font size."
+    },
+    {
+      "id": "ellipsis-recipe",
+      "type": "multi",
+      "topic": "Text, position and flexbox",
+      "q": "Which declarations together end a single long line with three dots?",
+      "correct": [
+        "`text-overflow: ellipsis`",
+        "`white-space: nowrap`",
+        "`overflow: hidden`"
+      ],
+      "wrong": [
+        "`overflow-wrap: break-word`",
+        "`text-align: justify`"
+      ],
+      "explain": "The line must be kept on one line and cut off before the ellipsis can show."
+    },
+    {
+      "id": "font-face",
+      "type": "fill",
+      "topic": "Text, position and flexbox",
+      "q": "The CSS rule that loads a font file you host yourself is ___.",
+      "blanks": [
+        [
+          "@font-face",
+          "font-face"
+        ]
+      ],
+      "explain": "It names the font and gives its file in `src`. Google Fonts instead gives a `<link>` for the head."
+    },
+    {
+      "id": "position-values",
+      "type": "match",
+      "topic": "Text, position and flexbox",
+      "q": "Match each `position` value to its behaviour.",
+      "pairs": [
+        [
+          "`static`",
+          "Stays in the normal flow and ignores `top` and `left`"
+        ],
+        [
+          "`relative`",
+          "Moves from its own place while others stay put"
+        ],
+        [
+          "`absolute`",
+          "Leaves the flow, placed from a positioned ancestor"
+        ],
+        [
+          "`fixed`",
+          "Stays in the window while the page scrolls"
+        ],
+        [
+          "`sticky`",
+          "Scrolls until it reaches an edge, then stays"
+        ]
+      ],
+      "explain": "Sticky needs a `top` or `bottom` value, and it sticks only while its parent is on screen."
+    },
+    {
+      "id": "badge-corner",
+      "type": "mcq",
+      "topic": "Text, position and flexbox",
+      "q": "A badge with `position: absolute; top: 0; right: 0;` appears in the page's corner instead of its card's. What is the fix?",
+      "correct": "Give the card `position: relative`",
+      "wrong": [
+        "Give the badge `position: relative`",
+        "Give the card `position: static`",
+        "Give the badge a higher `z-index`"
+      ],
+      "explain": "An absolute element is placed from its nearest positioned ancestor. A static card does not count as one."
+    },
+    {
+      "id": "z-index-static",
+      "type": "mcq",
+      "topic": "Text, position and flexbox",
+      "q": "You set `z-index: 10` on an ordinary element with no `position`, outside any flex or grid container. What happens?",
+      "correct": "Nothing, because the element is not positioned",
+      "wrong": [
+        "It moves in front of all other elements",
+        "It moves behind all other elements",
+        "It becomes `position: absolute`"
+      ],
+      "explain": "`z-index` works only on positioned elements and on flex and grid items."
+    },
+    {
+      "id": "flex-start",
+      "type": "fill",
+      "topic": "Text, position and flexbox",
+      "q": "To line up the children of a box as flex items, set `display` to ___ on the ___ element.",
+      "blanks": [
+        [
+          "flex"
+        ],
+        [
+          "parent",
+          "container",
+          "flex container"
+        ]
+      ],
+      "explain": "`flexbox` is not a value of `display`. The property goes on the element whose children you want to arrange."
+    },
+    {
+      "id": "flex-properties",
+      "type": "match",
+      "topic": "Text, position and flexbox",
+      "q": "Match each flex property to its job.",
+      "pairs": [
+        [
+          "`justify-content`",
+          "Spreads items along the main axis"
+        ],
+        [
+          "`align-items`",
+          "Places items on the cross axis"
+        ],
+        [
+          "`gap`",
+          "Sets the space between items"
+        ],
+        [
+          "`flex-wrap`",
+          "Lets items move onto new lines"
+        ],
+        [
+          "`flex-direction`",
+          "Chooses the main axis"
+        ]
+      ],
+      "explain": "These all go on the container."
+    },
+    {
+      "id": "flex-column-centre",
+      "type": "mcq",
+      "topic": "Text, position and flexbox",
+      "q": "In a container with `flex-direction: column`, what centres the items from left to right?",
+      "correct": "`align-items: center`",
+      "wrong": [
+        "`justify-content: center`",
+        "`align-content: center`",
+        "`flex-wrap: center`"
+      ],
+      "explain": "In a column the main axis runs down, so left to right is the cross axis."
+    },
+    {
+      "id": "justify-content-values",
+      "type": "match",
+      "topic": "Text, position and flexbox",
+      "q": "Match each `justify-content` value to the spacing it gives.",
+      "pairs": [
+        [
+          "`space-between`",
+          "First and last items at the edges"
+        ],
+        [
+          "`space-evenly`",
+          "Every gap equal, the edges too"
+        ],
+        [
+          "`space-around`",
+          "Half a gap at each edge"
+        ],
+        [
+          "`flex-start`",
+          "Items packed at the start"
+        ]
+      ],
+      "explain": "`flex-start` is where the items sit by default."
+    },
+    {
+      "id": "flex-order",
+      "type": "mcq",
+      "topic": "Text, position and flexbox",
+      "q": "What does the `order` property of a flex item change?",
+      "correct": "Its place on screen, but not the HTML order",
+      "wrong": [
+        "Its place in the HTML and on screen",
+        "Which item is drawn in front",
+        "The order in which files are loaded"
+      ],
+      "explain": "A lower number comes first. Screen readers and the Tab key still follow the HTML order."
+    },
+    {
+      "id": "transition-meaning",
+      "type": "mcq",
+      "topic": "Advanced CSS",
+      "q": "What does `transition: background 0.4s ease` do for a button with a hover colour?",
+      "correct": "Changes the background smoothly over 0.4 seconds",
+      "wrong": [
+        "Waits 0.4 seconds and then snaps to the new colour",
+        "Repeats the colour change every 0.4 seconds",
+        "Changes the background without any hover"
+      ],
+      "explain": "A transition is a smooth change between two states. Without it the colour snaps at once."
+    },
+    {
+      "id": "transform-functions",
+      "type": "match",
+      "topic": "Advanced CSS",
+      "q": "Match each transform function to its effect.",
+      "pairs": [
+        [
+          "`rotate(30deg)`",
+          "Turns the element"
+        ],
+        [
+          "`scale(1.3)`",
+          "Makes it bigger"
+        ],
+        [
+          "`skewX(20deg)`",
+          "Slants it"
+        ],
+        [
+          "`translate(15px, 10px)`",
+          "Moves it"
+        ]
+      ],
+      "explain": "Functions can be combined, as in `rotate(10deg) scale(1.2)`."
+    },
+    {
+      "id": "keyframes-rule",
+      "type": "fill",
+      "topic": "Advanced CSS",
+      "q": "The stages of a CSS animation are written in a ___ rule, and an animation repeats for ever when its iteration count is ___.",
+      "blanks": [
+        [
+          "@keyframes",
+          "keyframes"
+        ],
+        [
+          "infinite"
+        ]
+      ],
+      "explain": "For example, `animation: bounce 1.5s ease-in-out infinite;` runs the keyframes named bounce."
+    },
+    {
+      "id": "animation-properties",
+      "type": "match",
+      "topic": "Advanced CSS",
+      "q": "Match each animation property to its meaning.",
+      "pairs": [
+        [
+          "`animation-duration`",
+          "How long one cycle takes"
+        ],
+        [
+          "`animation-delay`",
+          "The wait before starting"
+        ],
+        [
+          "`animation-iteration-count`",
+          "The number of repeats"
+        ],
+        [
+          "`animation-direction`",
+          "Normal, reverse or alternate"
+        ],
+        [
+          "`animation-fill-mode`",
+          "Can keep the end state"
+        ]
+      ],
+      "explain": "`animation-timing-function` sets the speed curve, such as ease or linear."
+    },
+    {
+      "id": "flexbox-vs-grid",
+      "type": "mcq",
+      "topic": "Advanced CSS",
+      "q": "What is the main difference between flexbox and grid?",
+      "correct": "Flexbox works in one dimension, grid in two",
+      "wrong": [
+        "Flexbox works in two dimensions, grid in one",
+        "Flexbox is for text, grid is for images",
+        "Flexbox needs JavaScript, grid needs only CSS"
+      ],
+      "explain": "Flexbox suits menus and toolbars. Grid handles rows and columns together, so it suits whole-page layouts."
+    },
+    {
+      "id": "grid-fr",
+      "type": "mcq",
+      "topic": "Advanced CSS",
+      "q": "With `grid-template-columns: 1fr 2fr 1fr`, how wide is the middle column?",
+      "correct": "Twice as wide as each side column",
+      "wrong": [
+        "The same width as each side column",
+        "Exactly 2% of the page width",
+        "As wide as both side columns plus the gaps"
+      ],
+      "explain": "An fr is a share of the free space, so the shares here are 1, 2 and 1."
+    },
+    {
+      "id": "media-query-min",
+      "type": "mcq",
+      "topic": "Advanced CSS",
+      "q": "What does this rule do?\n```css\n@media (min-width: 600px) {\n  .cards { grid-template-columns: 1fr 1fr; }\n}\n```",
+      "correct": "Gives two columns when the window is 600px or wider",
+      "wrong": [
+        "Gives two columns when the window is under 600px",
+        "Makes each of the two columns 600px wide",
+        "Gives two columns only when the page is printed"
+      ],
+      "explain": "In a mobile-first design the default is one column and `min-width` queries add more. Printing uses `@media print`."
+    },
+    {
+      "id": "css3-extras",
+      "type": "match",
+      "topic": "Advanced CSS",
+      "q": "Match each feature to its use.",
+      "pairs": [
+        [
+          "`var(--main)`",
+          "Uses a CSS variable"
+        ],
+        [
+          "`calc(100% - 200px)`",
+          "Arithmetic with mixed units"
+        ],
+        [
+          "`column-count: 3`",
+          "Newspaper-style text"
+        ],
+        [
+          "`filter: blur(3px)`",
+          "Image effect"
+        ],
+        [
+          "`opacity: 0.6`",
+          "Makes the whole element see-through"
+        ]
+      ],
+      "explain": "Variables are usually set on `:root`, so a theme can be changed in one place."
+    }
+  ]
+}
