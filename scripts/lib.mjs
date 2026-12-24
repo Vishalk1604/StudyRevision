@@ -1,9 +1,12 @@
 // Shared by check.mjs and build.mjs: reads content/ and validates it.
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
+import { CODE, MATH } from '../site/text.js';
 
 export const ROOT = join(import.meta.dirname, '..');
 export const CONTENT = join(ROOT, 'content');
+const katex = createRequire(import.meta.url)('../site/vendor/katex/katex.min.js');
 export const TYPES = ['mcq', 'multi', 'match', 'fill'];
 
 const FIELDS = {
@@ -30,6 +33,26 @@ function readJson(path, where, errors) {
     errors.push(`${where}: ${e.message}`);
     return null;
   }
+}
+
+/** Every string inside a question, however deeply nested. */
+const strings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+
+function checkMath(q) {
+  const out = [];
+  for (const text of strings(q)) {
+    const plain = text.replace(CODE, '');
+    for (const [, source] of plain.matchAll(MATH)) {
+      if (/_{3,}/.test(source)) out.push('a ___ blank cannot be inside $math$');
+      try {
+        katex.renderToString(source, { throwOnError: true, strict: false });
+      } catch (e) {
+        out.push(`math "${source}": ${e.message}`);
+      }
+    }
+    if (/(?<!\\)\$/.test(plain.replace(MATH, ''))) out.push(`unpaired $ in "${text.slice(0, 50)}" (write \\\\$ for a dollar sign)`);
+  }
+  return out;
 }
 
 function checkQuestion(q, subjectDir) {
@@ -82,7 +105,7 @@ function checkQuestion(q, subjectDir) {
       }
     }
   }
-  return out;
+  return [...out, ...checkMath(q)];
 }
 
 /** Load content/. `only` limits it to "sem-7" or "sem-7/subject". */

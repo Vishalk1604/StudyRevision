@@ -1,0 +1,207 @@
+/* Looks like an OMR answer sheet: pale printed form, lettered bubbles, graphite fills, timing marks. */
+@font-face {
+  font-family: Archivo;
+  src: url(vendor/archivo.woff2) format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --desk: #d9eaf2;
+  --sheet: #ffffff;
+  --band: #ebf6fb;
+  --form: #0a6c9b;
+  --line: #8fc3da;
+  --graphite: #25272c;
+  --on-graphite: #ffffff;
+  --quiet: #50606a;
+  --right: #1a7440;
+  --right-tint: #e3f4e9;
+  --wrong: #bf2419;
+  --wrong-tint: #fdeae7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --desk: #0c1a22;
+    --sheet: #13252f;
+    --band: #1a303c;
+    --form: #7cc6e6;
+    --line: #3f6a7e;
+    --graphite: #eef3f5;
+    --on-graphite: #13252f;
+    --quiet: #a7bac4;
+    --right: #7fd6a0;
+    --right-tint: #173a2b;
+    --wrong: #ff9d92;
+    --wrong-tint: #43231f;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--graphite); font: 1.0625rem/1.5 Archivo, Arial, sans-serif; }
+.sheet { max-width: 50rem; min-height: 100vh; min-height: 100dvh; margin: 0 auto;
+  padding: 2rem max(clamp(1rem, 5vw, 3.5rem), env(safe-area-inset-right)) 4rem max(clamp(1rem, 5vw, 3.5rem), env(safe-area-inset-left)); background: var(--sheet); outline: none; }
+h1 { margin: 1.5rem 0 1.25rem; font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; font-weight: 750; font-stretch: 75%; text-wrap: balance; outline: none; }
+h2 { margin: 2.5rem 0 1rem; font-size: 1.5rem; line-height: 1.2; font-weight: 700; font-stretch: 80%; }
+p { margin: 0 0 .75rem; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; margin: 1rem 0; background: #fff; }
+.quiet { color: var(--quiet); }
+:focus-visible { outline: 3px solid var(--form); outline-offset: 2px; }
+
+/* Buttons and links */
+button, select, input { font: inherit; color: inherit; }
+button { touch-action: manipulation; min-height: 2.75rem; padding: .5rem 1.1rem; border: 1.5px solid var(--form); border-radius: 1.4rem; background: transparent; color: var(--form); font-weight: 600; cursor: pointer; }
+button.main { background: var(--graphite); border-color: var(--graphite); color: var(--on-graphite); }
+button:disabled { cursor: default; }
+button.main:disabled { background: transparent; border-color: var(--line); color: var(--quiet); }
+.link, button.link { min-height: 2.75rem; padding: 0; border: 0; border-radius: 0; background: none; color: var(--form); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-align: left; }
+a.link { display: inline-flex; align-items: center; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
+
+/* Bubbles */
+.bubble { flex: none; display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1.5px solid var(--form); border-radius: 50%; color: var(--form); font-size: .9rem; font-weight: 600; line-height: 1; text-decoration: none; }
+.bubble.checkbox { border-radius: .45rem; }
+.bubble.big { width: 100%; max-width: 3.5rem; height: auto; aspect-ratio: 1; font-size: 1.25rem; }
+.bubble.empty { border-color: var(--line); color: var(--quiet); border-style: dashed; font-weight: 400; }
+.bubble.filled, input:checked + .bubble { background: var(--graphite); border-color: var(--graphite); color: var(--on-graphite); }
+.semesters { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(.3rem, 1.5vw, .9rem); max-width: 34rem; }
+label:has(> .bubble) { position: relative; cursor: pointer; }
+label:has(> .bubble) > input { position: absolute; opacity: 0; width: 1.9rem; height: 1.9rem; margin: 0; }
+input:focus-visible + .bubble { outline: 3px solid var(--form); outline-offset: 2px; }
+
+/* Rows, each with the black timing mark an OMR reader lines up on */
+.rows > li { border-left: .5rem solid var(--graphite); margin-bottom: .5rem; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .9rem; min-height: 4rem; padding: .75rem 1rem; background: var(--band); color: inherit; text-decoration: none; }
+a.row:hover .name { text-decoration: underline; text-underline-offset: .2em; }
+.row .name { font-size: 1.3rem; line-height: 1.2; font-weight: 650; font-stretch: 85%; }
+.row .bubble + .name { flex: 1 1 12rem; }
+.row .side { display: flex; align-items: center; gap: .75rem; margin-left: auto; color: var(--quiet); font-size: .95rem; font-variant-numeric: tabular-nums; }
+.meter { flex: none; width: 5rem; height: .6rem; border: 1px solid var(--form); border-radius: .3rem; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--graphite); }
+
+/* Subject setup */
+fieldset { margin: 0 0 1.5rem; padding: 0; border: 0; min-width: 0; }
+legend { margin-bottom: .5rem; padding: 0; font-weight: 650; }
+.types { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.type { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; }
+.type .bubble { width: 1.5rem; height: 1.5rem; }
+.type input:checked + .bubble::after { content: '✓'; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem; }
+.field { display: grid; gap: .35rem; font-weight: 650; min-width: 0; }
+select { width: 100%; min-height: 2.75rem; padding: .4rem .6rem; border: 1.5px solid var(--form); border-radius: .45rem; background: var(--sheet); font-weight: 400; }
+
+/* Progress through a set */
+.track { display: flex; align-items: flex-end; gap: clamp(1px, .4vw, 4px); height: 1.75rem; margin: .5rem 0 2rem; border-bottom: 1.5px solid var(--line); }
+.track i { flex: 1 1 0; min-width: 1px; height: 30%; background: var(--line); }
+.track .wrong { height: 50%; background: var(--wrong); }
+.track .right { height: 75%; background: var(--right); }
+.track .here { height: 100%; }
+.track .here:not(.right, .wrong) { background: var(--graphite); }
+
+/* Question */
+.topic { margin: 0 0 .4rem; color: var(--form); font-weight: 600; }
+.ask { max-width: 38rem; font-size: clamp(1.2rem, 3.5vw, 1.45rem); line-height: 1.4; font-weight: 550; outline: none; overflow-wrap: anywhere; }
+.ask:has(.blank) { line-height: 2.1; }
+.hint { margin: .6rem 0 0; }
+.options { margin-top: 1rem; }
+.option { display: flex; align-items: center; gap: .9rem; min-height: 3.25rem; padding: .6rem .9rem; }
+.options li:nth-child(odd) .option { background: var(--band); }
+.option-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.option:has(:disabled) { cursor: default; }
+.option .note { flex: none; max-width: 40%; font-size: .9rem; font-weight: 600; text-align: right; }
+.options li .option.is-right { background: var(--right-tint); }
+.options li .option.is-wrong { background: var(--wrong-tint); }
+.is-right .note { color: var(--right); }
+.is-wrong .note { color: var(--wrong); }
+
+.pairs { margin-top: 1rem; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem .9rem; align-items: center; padding: .5rem .9rem; border-left: .5rem solid transparent; }
+.pair:nth-child(odd) { background: var(--band); }
+.pair.is-active { border-left-color: var(--graphite); }
+.pair .left { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.slot, .chip { padding: .45rem .8rem; border-radius: .45rem; font-weight: 400; line-height: 1.35; text-align: left; overflow-wrap: anywhere; min-width: 0; color: var(--graphite); background: var(--sheet); }
+.slot { border-style: dashed; }
+.is-right .slot { border: 1.5px solid var(--right); background: var(--right-tint); }
+.is-wrong .slot { border: 1.5px solid var(--wrong); background: var(--wrong-tint); }
+.pair .fix { grid-column: 2; }
+.pool { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1.5px solid var(--line); }
+.pool .now { position: sticky; top: 0; flex: 1 0 100%; margin: 0; padding: .4rem 0; background: var(--sheet); }
+.chip:disabled { opacity: .35; text-decoration: line-through; }
+.fix { color: var(--right); font-weight: 600; }
+
+.blank { max-width: 100%; padding: .1rem .4rem; border: 0; border-bottom: 2.5px solid var(--form); border-radius: .3rem .3rem 0 0; background: var(--band); font-weight: 600; line-height: 1.4; }
+.blank.is-right { border-color: var(--right); background: var(--right-tint); }
+.blank.is-wrong { border-color: var(--wrong); background: var(--wrong-tint); text-decoration: line-through; opacity: 1; }
+.blank + .fix { margin-left: .4rem; }
+.gap { display: inline-block; min-width: 4rem; border-bottom: 2px solid var(--form); }
+
+.verdict { margin-top: 1.25rem; padding: .9rem 1.1rem; background: var(--right-tint); max-width: 44rem; }
+.verdict.wrong { background: var(--wrong-tint); }
+.verdict p:last-of-type { margin-bottom: 0; }
+.verdict .line { margin-bottom: .25rem; color: var(--right); font-size: 1.2rem; font-weight: 700; }
+.verdict.wrong .line { color: var(--wrong); }
+
+/* Results */
+.review > li { padding: 1.1rem 1.1rem 1.1rem; margin-bottom: .5rem; border-left: .5rem solid var(--wrong); background: var(--band); }
+.review .ask { font-size: 1.1rem; }
+.review .answer { margin: .6rem 0; color: var(--right); font-weight: 600; }
+.review .answer ul { padding-left: 1.2rem; list-style: disc; }
+.review .answer th, .review .answer td { padding: .15rem 1rem .15rem 0; text-align: left; vertical-align: top; }
+.review .answer th { color: var(--graphite); font-weight: 500; }
+.review p:last-child { margin: 0; }
+
+code { padding: .1em .3em; border-radius: .25rem; background: var(--desk); font: .92em/1.4 ui-monospace, Consolas, Menlo, monospace; }
+pre { margin: .75rem 0; padding: .8rem 1rem; overflow-x: auto; background: var(--desk); font-weight: 400; }
+pre code { padding: 0; background: none; font-size: .95rem; }
+
+@media (max-width: 34rem) {
+  .sheet { padding-top: 1.25rem; }
+  .row .side { margin-left: 0; flex-basis: 100%; }
+  .option { padding-inline: .6rem; flex-wrap: wrap; }
+  .option-text { flex: 1 1 60%; }
+  .option .note { max-width: none; flex-basis: 100%; padding-left: 2.8rem; text-align: left; }
+  .question .actions { flex-wrap: nowrap; gap: .5rem; }
+  .question .actions button { padding-inline: .8rem; }
+  .actions .main { flex: 1 1 auto; }
+}
+
+/* Touch screens: the buttons stay within thumb reach while the question scrolls. */
+@media (pointer: coarse), (max-width: 34rem) {
+  .question .actions, .setup .actions {
+    position: sticky; bottom: 0; z-index: 1; margin-top: 1rem;
+    padding: .75rem 0 max(.75rem, env(safe-area-inset-bottom));
+    background: var(--sheet); border-top: 1.5px solid var(--line);
+  }
+  .verdict { scroll-margin-bottom: 9rem; }
+}
+
+/* Wide but short (phones and tablets held sideways): question beside its answers. */
+@media (orientation: landscape) and (min-width: 40rem) and (max-height: 54rem) {
+  .sheet { max-width: 76rem; padding-top: 1rem; padding-bottom: 1rem; }
+  h1 { margin: .75rem 0 1rem; }
+  .track { height: 1.1rem; margin-bottom: 1.25rem; }
+  .question { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(1.25rem, 3vw, 3rem); align-items: start; }
+  .question.match, .question.fill { grid-template-columns: minmax(0, 1fr); }
+  .question .actions { grid-column: 1 / -1; margin-top: .75rem; padding-block: .5rem max(.5rem, env(safe-area-inset-bottom)); }
+  .question .options { margin-top: 0; }
+  .match .reply:has(.pool) { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 1.5rem; align-items: start; }
+  .match .pool { position: sticky; top: .75rem; border-top: 0; padding-top: 0; }
+  .rows:not(fieldset .rows) { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .rows:not(fieldset .rows) > li { margin: 0; }
+  .rows:not(fieldset .rows) .row { height: 100%; }
+  .rows:not(fieldset .rows) .side { margin-left: 0; flex-basis: 100%; }
+  .actions .main { flex: 0 1 auto; }
+  .verdict { scroll-margin-bottom: 5rem; }
+}
+
+/* Phones held sideways have very little height. */
+@media (orientation: landscape) and (max-height: 30rem) {
+  h1 { font-size: 2rem; }
+  .bubble.big { max-width: 2.75rem; }
+  .semesters { max-width: 27rem; }
+  .track { height: .8rem; margin: 0 0 .75rem; }
+  .ask { font-size: 1.15rem; }
+  .option { min-height: 2.75rem; padding-block: .4rem; }
+}
