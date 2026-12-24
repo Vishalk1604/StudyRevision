@@ -1,0 +1,875 @@
+{
+  "title": "Introduction to Computer Architecture",
+  "sources": [
+    "Module 1/Module 1 - Slides.pdf",
+    "Module 1/Module 1 - Slides (slot 2).pdf",
+    "Module 1/Computer Instructions - Slides (slot 2).pptx",
+    "Module 1/Tutorial - Assembly Language 02-12-2026.pdf",
+    "Module 1/Module 1 - My Notes.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Notes.pdf (Module 1)"
+  ],
+  "questions": [
+    {
+      "id": "multiply-unit-decision",
+      "type": "mcq",
+      "topic": "Architecture and organization",
+      "q": "A design team decides whether the multiply instruction will use a special multiply unit or repeated addition. What kind of decision is this?",
+      "correct": "Organizational",
+      "wrong": ["Architectural", "Instruction set", "Programming"],
+      "explain": "Having a multiply instruction is an architectural decision. How it is built is an organizational one, based on cost, speed and how often it is used."
+    },
+    {
+      "id": "abstraction-levels",
+      "type": "match",
+      "topic": "Architecture and organization",
+      "q": "Match each level of abstraction to what is found there.",
+      "pairs": [["Application", "Browsers and games"], ["Assembly language", "Mnemonics such as `MOV` and `ADD`"], ["Microarchitecture", "Datapath, control unit and registers"], ["Digital logic", "Gates, flip-flops and multiplexers"]],
+      "explain": "Each level uses only the interface of the level below, so a programmer does not need to know about gates or transistors."
+    },
+    {
+      "id": "architecture-attributes",
+      "type": "multi",
+      "topic": "Architecture and organization",
+      "q": "Which of these are **architectural** attributes, visible to the programmer?",
+      "correct": ["Instruction set", "Addressing modes", "Number of bits used for data types"],
+      "wrong": ["Control signals", "Memory technology used (SRAM or DRAM)", "Interfaces between computer and peripherals"],
+      "explain": "Architecture covers attributes that affect the logical execution of a program. Control signals, interfaces and memory technology are organizational."
+    },
+    {
+      "id": "family-same-architecture",
+      "type": "mcq",
+      "topic": "Architecture and organization",
+      "q": "A manufacturer sells a family of computers at different prices and speeds, and all of them run the same programs. What do the models share?",
+      "correct": "The architecture, while the organization differs",
+      "wrong": ["The organization, while the architecture differs", "Both the architecture and the organization", "The clock rate, while the instruction set differs"],
+      "explain": "One architecture can have many organizations, so old programs keep running on new hardware."
+    },
+    {
+      "id": "arch-org-what-how",
+      "type": "fill",
+      "topic": "Architecture and organization",
+      "q": "Computer ___ describes what the computer does, and computer ___ describes how it does it.",
+      "blanks": [["architecture"], ["organization", "organisation"]],
+      "explain": "Architecture is the functional view seen by programmers. Organization is the hardware implementation."
+    },
+    {
+      "id": "house-analogy",
+      "type": "mcq",
+      "topic": "Architecture and organization",
+      "q": "If the design, number of rooms and layout of a house stand for computer architecture, what stands for computer organization?",
+      "correct": "The wiring, plumbing and construction methods",
+      "wrong": ["The address and name of the house", "The people who live in the house", "The list of rooms and what each is for"],
+      "explain": "Organization is the implementation of the design: materials, wiring and building methods."
+    },
+    {
+      "id": "levels-isa-boundary",
+      "type": "mcq",
+      "topic": "Architecture and organization",
+      "q": "In the levels of abstraction of a computer, which level is the boundary between software and hardware?",
+      "correct": "Instruction set architecture",
+      "wrong": ["Operating system", "Microarchitecture", "High-level language"],
+      "explain": "Software is written for the ISA, and any hardware that implements the ISA can run it."
+    },
+    {
+      "id": "four-basic-functions",
+      "type": "multi",
+      "topic": "Architecture and organization",
+      "q": "Which of these are among the four basic functions of a computer?",
+      "correct": ["Data processing", "Data storage", "Data movement", "Control"],
+      "wrong": ["Data encryption", "Program compilation"],
+      "explain": "Every computer processes, stores and moves data, and controls these three activities."
+    },
+    {
+      "id": "functional-units",
+      "type": "match",
+      "topic": "Components, memory and buses",
+      "q": "Match each functional unit to its job.",
+      "pairs": [["Input unit", "Converts data into machine-readable form"], ["Memory unit", "Stores programs, data and intermediate results"], ["ALU", "Performs calculations and comparisons"], ["Control unit", "Decodes instructions and sends timing signals"], ["Output unit", "Converts results into human-readable form"]],
+      "explain": "The CPU is made up of the ALU, the control unit and the registers. The control unit directs the work but does no arithmetic itself."
+    },
+    {
+      "id": "cpu-parts",
+      "type": "multi",
+      "topic": "Components, memory and buses",
+      "q": "Which of these are parts of the CPU?",
+      "correct": ["Arithmetic and logic unit", "Control unit", "Registers"],
+      "wrong": ["Main memory", "Output unit", "Secondary storage"],
+      "explain": "CPU = ALU + control unit + registers. Memory and I/O connect to it through buses."
+    },
+    {
+      "id": "cu-no-arithmetic",
+      "type": "mcq",
+      "topic": "Components, memory and buses",
+      "q": "Which statement about the control unit is correct?",
+      "correct": "It directs other units but does no arithmetic itself",
+      "wrong": ["It performs arithmetic when the ALU is busy", "It stores the results of every calculation", "It holds programs after the power is off"],
+      "explain": "The control unit fetches and decodes instructions and sends control signals. The ALU does the arithmetic."
+    },
+    {
+      "id": "main-vs-secondary",
+      "type": "multi",
+      "topic": "Components, memory and buses",
+      "q": "Which statements describe **main memory (RAM)** rather than secondary memory?",
+      "correct": ["It loses its contents when power is off", "The processor works with it directly", "It is faster and more expensive per bit"],
+      "wrong": ["It is used for long-term storage", "It has a larger capacity at a lower cost", "Its data must be copied elsewhere before the CPU can use it"],
+      "explain": "RAM is volatile, fast and small. Secondary memory is non-volatile, slow and large, and its contents are copied to main memory before use."
+    },
+    {
+      "id": "rom-types",
+      "type": "match",
+      "topic": "Components, memory and buses",
+      "q": "Match each type of ROM to how its data is written or erased.",
+      "pairs": [["Mask ROM", "Written during manufacture of the chip"], ["PROM", "Written once, after the chip has been made"], ["EPROM", "Erased with high-intensity UV light"], ["EEPROM", "Erased electrically"]],
+      "explain": "All four are non-volatile. They differ in when they are programmed and how they are erased."
+    },
+    {
+      "id": "hierarchy-order",
+      "type": "mcq",
+      "topic": "Components, memory and buses",
+      "q": "Which order runs from the fastest and smallest to the slowest and largest?",
+      "correct": "Registers, cache, main memory, disk",
+      "wrong": ["Cache, registers, main memory, disk", "Registers, main memory, cache, disk", "Main memory, cache, registers, disk"],
+      "explain": "Going down the memory hierarchy, capacity and access time grow and cost per bit falls."
+    },
+    {
+      "id": "three-buses",
+      "type": "match",
+      "topic": "Components, memory and buses",
+      "q": "Match each bus to what it carries and in which direction.",
+      "pairs": [["Data bus", "Data and instructions, both directions"], ["Address bus", "Memory or I/O locations, from the CPU"], ["Control bus", "Read, write, clock and interrupt signals"]],
+      "extra": ["Electrical power, to every device"],
+      "explain": "The data bus is bidirectional and the address bus is generally unidirectional. Each control line has its own direction."
+    },
+    {
+      "id": "bus-width-meaning",
+      "type": "mcq",
+      "topic": "Components, memory and buses",
+      "q": "What does the width of the address bus determine?",
+      "correct": "How many memory locations can be addressed",
+      "wrong": ["How many bits move in one transfer", "How many instructions run per second", "How many registers the CPU can hold"],
+      "explain": "With $n$ address lines there are $2^n$ locations. The data bus width sets how many bits move at once."
+    },
+    {
+      "id": "address-lines-1mb",
+      "type": "fill",
+      "topic": "Components, memory and buses",
+      "q": "A processor with 20 address lines can address ___ MB of byte-addressable memory. Addressing 64K locations needs ___ address lines.",
+      "blanks": [{"number": 1}, {"number": 16}],
+      "explain": "$2^{20}$ bytes = 1 MB, and $64K = 2^6 \\times 2^{10} = 2^{16}$."
+    },
+    {
+      "id": "memory-size-128k",
+      "type": "fill",
+      "topic": "Components, memory and buses",
+      "q": "A memory of 128K words, each 32 bits long, has a capacity of ___ KB.",
+      "blanks": [{"number": 512}],
+      "explain": "128K words × 4 bytes = 512 KB."
+    },
+    {
+      "id": "memory-read-signals",
+      "type": "match",
+      "topic": "Components, memory and buses",
+      "q": "Match each step of a memory **read** to the hardware that carries it out.",
+      "pairs": [["Holds the address of the word to read", "MAR"], ["Receives the word from memory", "MDR"], ["Tells memory to read", "Control bus"], ["Tells the CPU the word is ready", "MFC signal"]],
+      "extra": ["Program counter"],
+      "explain": "MAR drives the address bus, Read is asserted on the control bus, memory signals MFC (memory function complete), and the word arrives in MDR."
+    },
+    {
+      "id": "bus-multiplexed",
+      "type": "mcq",
+      "topic": "Components, memory and buses",
+      "q": "What is the advantage of multiplexed bus lines, where the same lines carry an address and then data?",
+      "correct": "Fewer pins and wires are needed",
+      "wrong": ["Transfers become faster", "No control signals are needed", "Address and data travel together"],
+      "explain": "Sharing lines saves pins, as in the 8086 (AD0 to AD15), but it is slower because address and data take turns."
+    },
+    {
+      "id": "register-roles",
+      "type": "match",
+      "topic": "Registers",
+      "q": "Match each register to what it holds.",
+      "pairs": [["PC", "Address of the next instruction"], ["IR", "Instruction being decoded or executed"], ["MAR", "Address of the memory location being accessed"], ["MDR / MBR", "Word moving to or from memory"], ["AC", "Intermediate arithmetic and logic results"], ["SP", "Address of the top of the stack"]],
+      "explain": "PC, IR, MAR and MDR drive the fetch of every instruction. AC serves the ALU and SP serves the stack."
+    },
+    {
+      "id": "register-file-def",
+      "type": "mcq",
+      "topic": "Registers",
+      "q": "What is a register file?",
+      "correct": "An array of registers with read and write ports",
+      "wrong": ["A file on disk that stores register values", "A single register that is wider than a word", "A table in memory that lists register names"],
+      "explain": "A register file groups many registers in the CPU. Each one is selected by a register number through the ports."
+    },
+    {
+      "id": "register-vs-file",
+      "type": "multi",
+      "topic": "Registers",
+      "q": "Which statements about a register and a register file are correct?",
+      "correct": ["A register holds one value and a register file holds many", "A register file needs ports and select lines", "R0 to R15 together form a register file"],
+      "wrong": ["A register file is part of main memory", "A register file can only be read, not written", "PC is an example of a register file"],
+      "explain": "PC is a single register. A register file such as R0 to R15 is an array inside the CPU, usually with two read ports and one write port."
+    },
+    {
+      "id": "register-file-ports",
+      "type": "fill",
+      "topic": "Registers",
+      "q": "For `ADD R1, R2, R3` to finish in one cycle, the register file needs ___ read ports and ___ write port.",
+      "blanks": [{"number": 2}, {"number": 1}],
+      "explain": "R2 and R3 are read together and R1 is written, which is why two read ports and one write port are typical."
+    },
+    {
+      "id": "register-file-address",
+      "type": "fill",
+      "topic": "Registers",
+      "q": "A register file with 2 address lines per port can select one of ___ registers.",
+      "blanks": [{"number": 4}],
+      "explain": "$2^2 = 4$ registers."
+    },
+    {
+      "id": "flags-8086",
+      "type": "match",
+      "topic": "Registers",
+      "q": "Match each 8086 flag to its meaning.",
+      "pairs": [["ZF", "Result was zero"], ["CF", "Carry out of the leftmost bit"], ["SF", "Sign of the result"], ["OF", "Signed result did not fit"], ["AF", "Carry from bit 3 to bit 4"], ["TF", "Runs the processor in single-step mode"]],
+      "explain": "ZF, CF, SF, OF and AF are set by arithmetic. TF is a control flag that debuggers use to step through a program."
+    },
+    {
+      "id": "8086-registers",
+      "type": "match",
+      "topic": "Registers",
+      "q": "Match each 8086 register to its usual use.",
+      "pairs": [["AX", "Accumulator for arithmetic and I/O"], ["BX", "Base address in indexed addressing"], ["CX", "Loop count"], ["BP", "Reaching parameters passed to a subroutine"], ["SI", "Source of a string operation"], ["IP", "Offset of the next instruction"]],
+      "explain": "The names hint at the roles: accumulator, base, count, base pointer, source index and instruction pointer."
+    },
+    {
+      "id": "control-status-registers",
+      "type": "multi",
+      "topic": "Registers",
+      "q": "Which of these are control and status registers rather than user-visible ones?",
+      "correct": ["Program counter", "Instruction register", "Memory address register"],
+      "wrong": ["General-purpose register R1", "Index register", "Accumulator"],
+      "explain": "PC, IR, MAR and MBR are used by the control unit to run instructions. Programs work with data, address and general-purpose registers."
+    },
+    {
+      "id": "why-registers-fast",
+      "type": "mcq",
+      "topic": "Registers",
+      "q": "Why does holding operands in registers speed up a program?",
+      "correct": "It reduces the number of trips to main memory",
+      "wrong": ["It raises the clock rate of the processor", "It increases the size of main memory", "It removes the need to decode instructions"],
+      "explain": "Registers sit inside the CPU and are faster than cache and RAM, so each avoided memory access saves time."
+    },
+    {
+      "id": "stored-program",
+      "type": "fill",
+      "topic": "Von Neumann and Harvard",
+      "q": "Keeping both instructions and data as binary numbers in memory is called the ___ concept.",
+      "blanks": [["stored program", "stored-program"]],
+      "explain": "John von Neumann introduced it in the 1940s, and the IAS computer was built on it."
+    },
+    {
+      "id": "vn-vs-harvard",
+      "type": "match",
+      "topic": "Von Neumann and Harvard",
+      "q": "Match each description to the architecture or term.",
+      "pairs": [["One memory and one set of buses for instructions and data", "Von Neumann"], ["Separate memories and separate buses", "Harvard"], ["Separate L1 caches in front of one main memory", "Modified Harvard"], ["A machine such as a calculator that cannot be reprogrammed", "Fixed-program computer"]],
+      "explain": "Modern CPUs combine Harvard-style split caches with a von Neumann main memory."
+    },
+    {
+      "id": "vn-bottleneck",
+      "type": "mcq",
+      "topic": "Von Neumann and Harvard",
+      "q": "What causes the von Neumann bottleneck?",
+      "correct": "Instructions and data share one path to memory",
+      "wrong": ["The ALU can add only two numbers at a time", "The program counter holds only one address", "Secondary storage is slower than main memory"],
+      "explain": "Only one item can move over the shared path at a time, so a fast CPU spends time waiting for it."
+    },
+    {
+      "id": "bottleneck-cures",
+      "type": "multi",
+      "topic": "Von Neumann and Harvard",
+      "q": "Which of these reduce the effect of the von Neumann bottleneck?",
+      "correct": ["Cache memory", "Separate instruction and data caches", "More registers in the CPU", "Wider buses"],
+      "wrong": ["Moving programs to secondary storage", "Using a longer clock period"],
+      "explain": "Caches and registers cut trips to memory, split caches let fetch and data access overlap, and wider buses move more per trip."
+    },
+    {
+      "id": "harvard-properties",
+      "type": "multi",
+      "topic": "Von Neumann and Harvard",
+      "q": "Which statements are true of the Harvard architecture?",
+      "correct": ["An instruction fetch and a data access can overlap", "Instruction and data words can have different sizes", "Its hardware is more complex and usually costs more"],
+      "wrong": ["Free program memory can be used for data at any time", "It uses one shared bus for everything", "It always needs less hardware than von Neumann"],
+      "explain": "Two memories with their own buses give parallel access but cost more. The memory split is fixed, so unused space on one side is wasted."
+    },
+    {
+      "id": "harvard-use",
+      "type": "mcq",
+      "topic": "Von Neumann and Harvard",
+      "q": "Which system is the most typical use of the Harvard architecture?",
+      "correct": "A digital signal processor",
+      "wrong": ["A general-purpose desktop PC", "A cloud server", "A mainframe running many programs"],
+      "explain": "DSPs and microcontrollers need fast, predictable access to code and data. PCs and servers use a shared main memory."
+    },
+    {
+      "id": "harvard-buses",
+      "type": "fill",
+      "topic": "Von Neumann and Harvard",
+      "q": "In a Harvard machine, addresses and contents travel separately for instructions and for data, which gives ___ buses in total.",
+      "blanks": [{"number": 4}],
+      "explain": "They are the instruction bus, instruction address bus, data bus and data address bus."
+    },
+    {
+      "id": "ias-word",
+      "type": "fill",
+      "topic": "Von Neumann and Harvard",
+      "q": "In the IAS computer a memory word has ___ bits and can hold ___ instructions, each with an 8-bit opcode and a ___-bit address.",
+      "blanks": [{"number": 40}, {"number": 2}, {"number": 12}],
+      "explain": "Two 20-bit instructions (8 + 12 bits each) fit in a 40-bit word. A word can also hold one number, with a sign bit and 39 value bits."
+    },
+    {
+      "id": "ias-registers",
+      "type": "match",
+      "topic": "Von Neumann and Harvard",
+      "q": "Match each IAS register to its job.",
+      "pairs": [["MBR", "Holds the word going to or coming from memory"], ["IBR", "Keeps the right-hand instruction of a word for later"], ["IR", "Holds the 8-bit opcode being executed"], ["PC", "Holds the address of the next instruction pair"], ["MQ", "Holds the multiplier or the quotient"]],
+      "explain": "A word brings in two instructions, so IBR saves the second one and avoids another fetch."
+    },
+    {
+      "id": "ias-instruction-groups",
+      "type": "match",
+      "topic": "Von Neumann and Harvard",
+      "q": "Match each group of IAS instructions to what it does.",
+      "pairs": [["Data transfer", "Moves data between memory and ALU registers"], ["Unconditional branch", "Always changes the execution sequence"], ["Conditional branch", "Changes the sequence only if a test succeeds"], ["Address modify", "Inserts a computed address into a stored instruction"]],
+      "explain": "The fifth group is arithmetic. The IAS computer had 21 instructions in total."
+    },
+    {
+      "id": "isa-definition",
+      "type": "mcq",
+      "topic": "ISA, RISC and CISC",
+      "q": "What is an instruction set architecture (ISA)?",
+      "correct": "The interface between software and the processor",
+      "wrong": ["The circuit diagram of the processor", "The program that translates source code", "The bus that links the CPU to memory"],
+      "explain": "The ISA defines the instructions, registers, data types and addressing modes that software may use."
+    },
+    {
+      "id": "isa-specifies",
+      "type": "multi",
+      "topic": "ISA, RISC and CISC",
+      "q": "Which of these does an ISA specify?",
+      "correct": ["Supported data types", "Available registers", "Instruction formats"],
+      "wrong": ["Clock rate of a given chip", "Size of the cache", "Number of transistors"],
+      "explain": "Clock rate, cache size and transistor count belong to a particular implementation, so they can change without changing the ISA."
+    },
+    {
+      "id": "isa-types-code",
+      "type": "match",
+      "topic": "ISA, RISC and CISC",
+      "q": "Match each code for `C = A + B` to the type of ISA.",
+      "pairs": [["`PUSH A; PUSH B; ADD; POP C`", "Stack"], ["`LOAD A; ADD B; STORE C`", "Accumulator"], ["`LOAD R1, A; ADD R1, B; STORE C, R1`", "Register-memory"], ["`LOAD R1, A; LOAD R2, B; ADD R3, R1, R2; STORE C, R3`", "Load-store"]],
+      "explain": "Look at where `ADD` finds its operands: the stack, the accumulator, a register and memory, or registers only."
+    },
+    {
+      "id": "risc-cisc-features",
+      "type": "match",
+      "topic": "ISA, RISC and CISC",
+      "q": "Match each term to the example that fits it.",
+      "pairs": [["RISC processor", "ARM"], ["CISC processor", "Intel x86"], ["Hard-wired control", "Usual control unit of a RISC design"], ["Microprogrammed control", "Usual control unit of a CISC design"]],
+      "explain": "RISC keeps instructions simple enough for hard-wired control. CISC uses microcode for its complex instructions."
+    },
+    {
+      "id": "risc-features",
+      "type": "multi",
+      "topic": "ISA, RISC and CISC",
+      "q": "Which features are typical of a RISC processor?",
+      "correct": ["Fixed-length instructions", "Only load and store access memory", "Many registers", "Easy pipelining"],
+      "wrong": ["Many complex addressing modes", "Extensive use of microprogramming"],
+      "explain": "RISC uses few, simple, uniform instructions that work on registers, which makes pipelining easy."
+    },
+    {
+      "id": "cisc-features",
+      "type": "multi",
+      "topic": "ISA, RISC and CISC",
+      "q": "Which statements describe a CISC processor?",
+      "correct": ["Instructions can have different lengths", "Arithmetic instructions can use memory operands", "A program may need fewer instructions"],
+      "wrong": ["Every instruction takes one clock cycle", "Complexity is moved into the compiler", "It has more registers than a RISC processor"],
+      "explain": "CISC puts complexity in the hardware. Its instructions vary in length and time, and each one can do more work."
+    },
+    {
+      "id": "risc-code-size",
+      "type": "mcq",
+      "topic": "ISA, RISC and CISC",
+      "q": "The same task is compiled for a RISC and a CISC machine. What is the usual result?",
+      "correct": "The RISC program has more instructions",
+      "wrong": ["The CISC program has more instructions", "Both have the same number of instructions", "The RISC program needs no load instructions"],
+      "explain": "RISC splits work into simple steps. `C = A + B` takes four instructions in RISC and three in x86."
+    },
+    {
+      "id": "x86-add-memory",
+      "type": "mcq",
+      "topic": "ISA, RISC and CISC",
+      "q": "Why can `ADD AX, [B]` exist on x86 but not on a load-store machine?",
+      "correct": "It reads an operand from memory during arithmetic",
+      "wrong": ["It names two operands in one instruction", "It stores its result in a register", "It uses a register as the destination"],
+      "explain": "On a load-store machine only `LOAD` and `STORE` touch memory, so `B` must first be loaded into a register."
+    },
+    {
+      "id": "risc-v-what",
+      "type": "mcq",
+      "topic": "ISA, RISC and CISC",
+      "q": "What is RISC-V?",
+      "correct": "An open standard instruction set architecture",
+      "wrong": ["A processor model made by Intel", "The fifth version of the ARM chip", "A compiler for RISC processors"],
+      "explain": "RISC-V is a standard, not a chip. Different companies build processors that implement it."
+    },
+    {
+      "id": "address-formats",
+      "type": "match",
+      "topic": "Instruction formats and types",
+      "q": "Match each instruction to its format.",
+      "pairs": [["`ADD`", "Zero-address"], ["`ADD X`", "One-address"], ["`ADD R1, R2`", "Two-address"], ["`ADD R1, R2, R3`", "Three-address"]],
+      "explain": "Count the explicit operands. With fewer addresses the rest are implied: the stack, the accumulator, or a source that is also the destination."
+    },
+    {
+      "id": "address-formats-meaning",
+      "type": "match",
+      "topic": "Instruction formats and types",
+      "q": "Match each format to the operation an `ADD` performs.",
+      "pairs": [["Zero-address", "Pop two values and push their sum"], ["One-address", "AC ← AC + M[X]"], ["Two-address", "R1 ← R1 + R2"], ["Three-address", "R1 ← R2 + R3"]],
+      "explain": "A zero-address `ADD` works on a stack, and a one-address `ADD` uses the accumulator."
+    },
+    {
+      "id": "expression-instruction-count",
+      "type": "match",
+      "topic": "Instruction formats and types",
+      "q": "`X = (A + B) * (C + D)` is evaluated on four machines. Three-address `ADD` and `MUL` may use memory operands, and two-address code must leave `A` to `D` unchanged. Match each format to the number of instructions.",
+      "pairs": [["Three-address", "3"], ["Two-address", "6"], ["One-address", "7"], ["Zero-address", "8"]],
+      "extra": ["4"],
+      "explain": "Fewer addresses make each instruction shorter but the program longer."
+    },
+    {
+      "id": "postfix-stack",
+      "type": "mcq",
+      "topic": "Instruction formats and types",
+      "q": "A stack machine runs `PUSH A, PUSH B, DIV, PUSH A, PUSH C, PUSH B, MUL, SUB, SUB, POP Y`. What does it compute?",
+      "correct": "$Y = A/B - (A - C \\times B)$",
+      "wrong": ["$Y = (A/B - A) - C \\times B$", "$Y = A/B - (C \\times B - A)$", "$Y = B/A - (A - C \\times B)$"],
+      "explain": "Each operation computes second-from-top OP top. The first `SUB` gives $A - C \\times B$ and the second subtracts that from $A/B$."
+    },
+    {
+      "id": "stack-value",
+      "type": "fill",
+      "topic": "Instruction formats and types",
+      "q": "With A = 40, B = 8 and C = 5, a stack machine runs `PUSH A, PUSH B, DIV, PUSH A, PUSH C, PUSH B, MUL, SUB, SUB, POP Y`. The final value of Y is ___.",
+      "blanks": [{"number": 5}],
+      "explain": "$40/8 - (40 - 5 \\times 8) = 5 - 0 = 5$."
+    },
+    {
+      "id": "accumulator-order",
+      "type": "mcq",
+      "topic": "Instruction formats and types",
+      "q": "An accumulator machine must compute `X = (A*(B+C) - D) / (E+F-G)` with only one temporary location. What should it compute first?",
+      "correct": "The denominator, and store it in the temporary",
+      "wrong": ["The numerator, and store it in the temporary", "The product `A*B`, and keep it in AC", "The value of `D`, and subtract it at the end"],
+      "explain": "`DIV T` divides AC by memory, so the numerator must be in AC at the end. Computing `E+F-G` first and storing it makes this possible."
+    },
+    {
+      "id": "basic-computer-format",
+      "type": "fill",
+      "topic": "Instruction formats and types",
+      "q": "In the 16-bit basic computer, a memory-reference instruction has ___ mode bit, ___ opcode bits and ___ address bits.",
+      "blanks": [{"number": 1}, {"number": 3}, {"number": 12}],
+      "explain": "Bit 15 is the mode bit I, bits 14 to 12 are the opcode, and bits 11 to 0 are the address of one of 4096 words."
+    },
+    {
+      "id": "basic-computer-types",
+      "type": "match",
+      "topic": "Instruction formats and types",
+      "q": "In the basic computer, the first hexadecimal digit of an instruction shows its type. Match each digit to the type.",
+      "pairs": [["2", "Memory-reference, direct address"], ["A", "Memory-reference, indirect address"], ["7", "Register-reference"], ["F", "Input-output"]],
+      "explain": "Opcode 111 is reserved: with I = 0 it is register-reference (0111 = 7) and with I = 1 it is input-output (1111 = F). Other opcodes refer to memory, and I selects direct or indirect."
+    },
+    {
+      "id": "basic-computer-symbols",
+      "type": "match",
+      "topic": "Instruction formats and types",
+      "q": "Match each basic computer instruction to its action.",
+      "pairs": [["LDA", "Load a memory word into AC"], ["STA", "Store AC in memory"], ["BUN", "Branch unconditionally"], ["BSA", "Branch and save the return address"], ["ISZ", "Increment a word and skip if it becomes zero"], ["CMA", "Complement AC"]],
+      "explain": "CMA is a register-reference instruction (7200). The others are memory-reference instructions."
+    },
+    {
+      "id": "basic-computer-hex",
+      "type": "fill",
+      "topic": "Instruction formats and types",
+      "q": "`LDA` has the code 2xxx with a direct address. With an indirect address its first hexadecimal digit becomes ___.",
+      "blanks": [["A"]],
+      "explain": "Setting the mode bit I to 1 adds 8 to the first digit: 0010 becomes 1010, which is A."
+    },
+    {
+      "id": "instruction-types",
+      "type": "match",
+      "topic": "Instruction formats and types",
+      "q": "Match each instruction to its type.",
+      "pairs": [["`MOV`", "Data transfer"], ["`DEC`", "Arithmetic"], ["`XOR`", "Logical"], ["`CALL`", "Program control"], ["`IN`", "Input/output"]],
+      "explain": "The type depends on what the instruction does: move data, calculate, work on bits, change the sequence, or talk to a device."
+    },
+    {
+      "id": "format-design-opcode",
+      "type": "fill",
+      "topic": "Instruction formats and types",
+      "q": "A 32-bit instruction has an opcode, a mode field (7 modes), a register field (60 registers) and an address field for a byte-addressable memory of 128K × 32 bits. The address needs ___ bits, the mode ___ bits and the register ___ bits, which leaves ___ bits for the opcode.",
+      "blanks": [{"number": 19}, {"number": 3}, {"number": 6}, {"number": 4}],
+      "explain": "128K × 4 bytes = $2^{19}$ bytes. $\\lceil\\log_2 7\\rceil = 3$ and $\\lceil\\log_2 60\\rceil = 6$, so the opcode has 32 − 19 − 3 − 6 = 4 bits, enough for 16 operations."
+    },
+    {
+      "id": "fixed-length-advantages",
+      "type": "multi",
+      "topic": "Instruction formats and types",
+      "q": "What are the advantages of fixed-length instructions over variable-length ones?",
+      "correct": ["Simpler decoding", "Simpler fetching", "More efficient pipelining"],
+      "wrong": ["Better code density", "Room for complex instructions of any size"],
+      "explain": "When all instructions have the same size, the next one is easy to find and decode. Variable length gives more compact code."
+    },
+    {
+      "id": "modes-location",
+      "type": "match",
+      "topic": "Addressing modes",
+      "q": "Match each addressing mode to where the operand is found.",
+      "pairs": [["Immediate", "Inside the instruction"], ["Direct", "At the memory address given in the instruction"], ["Indirect", "At an address read from another memory location"], ["Register", "In a CPU register"], ["Register indirect", "At the memory address held in a register"], ["Relative", "At PC + offset"]],
+      "explain": "Ask how many steps lead to the data: none for immediate and register, one memory access for direct and register indirect, and two for indirect."
+    },
+    {
+      "id": "modes-syntax",
+      "type": "match",
+      "topic": "Addressing modes",
+      "q": "Match each instruction to the addressing mode of its source operand.",
+      "pairs": [["`MOV R1, #25`", "Immediate"], ["`LOAD R1, 500`", "Direct"], ["`LOAD R1, (R2)`", "Register indirect"], ["`MOV R1, R2`", "Register"], ["`LOAD R1, 500(X)`", "Indexed"], ["`CLC`", "Implied"]],
+      "explain": "`#` marks a constant, a plain number is an address, and brackets around a register mean the register holds the address."
+    },
+    {
+      "id": "ea-direct-indirect-reg",
+      "type": "fill",
+      "topic": "Addressing modes",
+      "q": "A two-word instruction is stored at addresses 300 and 301. Its address field, at 301, contains 400. Register R1 contains 200. The effective address is ___ in direct mode and ___ in register indirect mode with R1.",
+      "blanks": [{"number": 400}, {"number": 200}],
+      "explain": "Direct mode uses the address field itself. Register indirect mode uses the contents of R1."
+    },
+    {
+      "id": "ea-relative",
+      "type": "mcq",
+      "topic": "Addressing modes",
+      "q": "A two-word instruction is stored at addresses 300 and 301. Its address field, at 301, contains 400. Register R1 contains 200. What is the effective address in relative mode?",
+      "correct": "702",
+      "wrong": ["700", "701", "600"],
+      "explain": "After the two-word instruction is fetched, PC = 302, so EA = 302 + 400 = 702."
+    },
+    {
+      "id": "ea-indexed-immediate",
+      "type": "fill",
+      "topic": "Addressing modes",
+      "q": "A two-word instruction is stored at addresses 300 and 301. Its address field, at 301, contains 400. Register R1 contains 200. The effective address is ___ in indexed mode with R1 as the index register. In immediate mode the operand itself is ___.",
+      "blanks": [{"number": 600}, {"number": 400}],
+      "explain": "Indexed: 400 + 200 = 600. In immediate mode the address field holds the operand, which is stored at address 301."
+    },
+    {
+      "id": "indirect-value",
+      "type": "fill",
+      "topic": "Addressing modes",
+      "q": "M[500] = 1000 and M[1000] = 50. After `LOAD R1, @500` with memory indirect addressing, R1 = ___. After `LOAD R1, 500` with direct addressing, R1 = ___.",
+      "blanks": [{"number": 50}, {"number": 1000}],
+      "explain": "Indirect mode reads 1000 from address 500 and then reads the data at 1000. Direct mode stops after the first read."
+    },
+    {
+      "id": "modes-memory-accesses",
+      "type": "match",
+      "topic": "Addressing modes",
+      "q": "How many memory accesses does each mode need to get the operand, not counting the instruction fetch?",
+      "pairs": [["Register or immediate", "0"], ["Direct or register indirect", "1"], ["Memory indirect", "2"]],
+      "extra": ["3"],
+      "explain": "Memory indirect mode first reads the address and then the operand."
+    },
+    {
+      "id": "mode-for-array",
+      "type": "mcq",
+      "topic": "Addressing modes",
+      "q": "Which addressing mode suits stepping through the elements of an array in a loop?",
+      "correct": "Indexed",
+      "wrong": ["Immediate", "Implied", "Relative"],
+      "explain": "EA = base address + index, so changing the index register reaches the next element."
+    },
+    {
+      "id": "mode-for-branch",
+      "type": "mcq",
+      "topic": "Addressing modes",
+      "q": "Which addressing mode is commonly used by branch instructions and helps code run from any memory position?",
+      "correct": "Relative",
+      "wrong": ["Indexed", "Register", "Immediate"],
+      "explain": "The target is PC + offset, so it stays correct when the whole program is moved."
+    },
+    {
+      "id": "why-modes",
+      "type": "multi",
+      "topic": "Addressing modes",
+      "q": "Why does an ISA provide several addressing modes?",
+      "correct": ["To support pointers and arrays", "To reduce the bits needed in the address field", "To let programs be relocated"],
+      "wrong": ["To make all instructions run in the same time", "To remove the need for registers"],
+      "explain": "Modes give programming flexibility and shorter address fields. Base and relative modes make relocation possible."
+    },
+    {
+      "id": "modes-rtl",
+      "type": "match",
+      "topic": "Addressing modes",
+      "q": "Match each register transfer to its source addressing mode.",
+      "pairs": [["R1 ← Operand", "Immediate"], ["R2 ← M[Address]", "Direct"], ["R3 ← M[M[Address]]", "Memory indirect"], ["R4 ← R5", "Register"], ["R6 ← M[R7]", "Register indirect"]],
+      "explain": "Each M[ ] is one memory access. The value inside the brackets shows where the address comes from."
+    },
+    {
+      "id": "cycle-phases",
+      "type": "match",
+      "topic": "Instruction cycle and datapath",
+      "q": "Match each phase of the instruction cycle to what happens in it.",
+      "pairs": [["Fetch", "The instruction is copied from memory into IR"], ["Decode", "The control unit identifies the operation and operands"], ["Operand fetch", "Values are read from registers or memory"], ["Execute", "The ALU performs the operation"], ["Write back", "The result is stored in its destination"]],
+      "explain": "The cycle repeats for each instruction until the processor halts."
+    },
+    {
+      "id": "fetch-micro-ops",
+      "type": "mcq",
+      "topic": "Instruction cycle and datapath",
+      "q": "Which sequence of register transfers fetches an instruction?",
+      "correct": "MAR ← PC; MDR ← M[MAR], PC ← PC + 1; IR ← MDR",
+      "wrong": ["MDR ← PC; MAR ← M[MDR], PC ← PC + 1; IR ← MAR", "MAR ← IR; MDR ← M[MAR], PC ← PC + 1; PC ← MDR", "IR ← PC; MAR ← M[IR], PC ← PC + 1; MDR ← MAR"],
+      "explain": "The address goes from PC to MAR, the word returns in MDR, and the instruction ends up in IR. PC then points to the next instruction."
+    },
+    {
+      "id": "load-operand-step",
+      "type": "mcq",
+      "topic": "Instruction cycle and datapath",
+      "q": "`LOAD R1, LOCA` has been fetched and decoded. What is the next step?",
+      "correct": "MAR ← address field of IR",
+      "wrong": ["MAR ← PC", "R1 ← address field of IR", "MDR ← R1"],
+      "explain": "The address LOCA is placed in MAR so the operand can be read from memory into MDR and then copied to R1."
+    },
+    {
+      "id": "single-cycle-clock",
+      "type": "mcq",
+      "topic": "Instruction cycle and datapath",
+      "q": "What sets the clock period of a single-cycle datapath?",
+      "correct": "The slowest instruction",
+      "wrong": ["The fastest instruction", "The average instruction", "The slowest single step"],
+      "explain": "Every instruction must finish in one cycle, so the clock must fit the longest one, which is the load. The slowest step sets the clock in a multi-cycle design."
+    },
+    {
+      "id": "multi-cycle-true",
+      "type": "multi",
+      "topic": "Instruction cycle and datapath",
+      "q": "Which statements are true of a **multi-cycle** datapath compared with a single-cycle one?",
+      "correct": ["The clock period is shorter", "The ALU and memory can be reused in different cycles", "Temporary registers hold values between steps", "Control is more complex"],
+      "wrong": ["Every instruction has a CPI of 1", "Separate instruction and data memories are required"],
+      "explain": "Each instruction is split into short steps, so hardware can be shared across cycles, at the cost of extra registers and more control logic."
+    },
+    {
+      "id": "multi-cycle-counts",
+      "type": "match",
+      "topic": "Instruction cycle and datapath",
+      "q": "In a simple five-step multi-cycle datapath, match each instruction type to its number of clock cycles.",
+      "pairs": [["Load", "5"], ["Arithmetic (register)", "4"], ["Branch", "3"]],
+      "extra": ["1"],
+      "explain": "A load uses all five steps, an arithmetic instruction skips memory access, and a branch finishes in the execute step."
+    },
+    {
+      "id": "add-skips-step",
+      "type": "mcq",
+      "topic": "Instruction cycle and datapath",
+      "q": "Which step does `ADD R1, R2, R3` skip in a multi-cycle datapath?",
+      "correct": "Memory access",
+      "wrong": ["Write back", "Instruction decode", "Execute"],
+      "explain": "Both operands and the result are in registers, so there is nothing to read from or write to data memory."
+    },
+    {
+      "id": "mux-purpose",
+      "type": "mcq",
+      "topic": "Instruction cycle and datapath",
+      "q": "In a datapath, what does the multiplexer in front of the ALU do?",
+      "correct": "Selects a register value or an immediate value",
+      "wrong": ["Stores the result until the next cycle", "Adds the offset to the program counter", "Decodes the opcode of the instruction"],
+      "explain": "A multiplexer passes one of several inputs, chosen by a control signal."
+    },
+    {
+      "id": "translators",
+      "type": "match",
+      "topic": "Assembly and subroutines",
+      "q": "Match each program to its role.",
+      "pairs": [["Assembler", "Turns mnemonics into machine code"], ["Compiler", "Translates a high-level program"], ["Linker", "Joins object files into one executable"], ["Loader", "Places the executable in memory"]],
+      "explain": "Assembly maps almost one-to-one to machine code, while a compiler translates whole high-level statements."
+    },
+    {
+      "id": "assembly-properties",
+      "type": "multi",
+      "topic": "Assembly and subroutines",
+      "q": "Which statements about assembly language are true?",
+      "correct": ["It depends on the processor architecture", "It gives direct access to registers", "It uses mnemonics such as `MOV` and `ADD`"],
+      "wrong": ["It runs unchanged on any processor", "The CPU executes it without translation", "It is easier to maintain than high-level code"],
+      "explain": "Assembly is a low-level, hardware-dependent language, and an assembler must convert it to machine code."
+    },
+    {
+      "id": "trace-ax-bx-cx",
+      "type": "fill",
+      "topic": "Assembly and subroutines",
+      "q": "What are the final values in decimal?\n```\nMOV AX, 0005H\nMOV BX, 0003H\nADD AX, BX\nMOV CX, AX\nSUB CX, 0002H\n```\nAX = ___, BX = ___, CX = ___",
+      "blanks": [{"number": 8}, {"number": 3}, {"number": 6}],
+      "explain": "AX becomes 5 + 3 = 8. `MOV` copies 8 into CX without changing AX, and then CX becomes 6."
+    },
+    {
+      "id": "div-8bit",
+      "type": "fill",
+      "topic": "Assembly and subroutines",
+      "q": "What are the results in decimal?\n```\nMOV AX, 0011H\nMOV BL, 05H\nDIV BL\n```\nAL = ___, AH = ___",
+      "blanks": [{"number": 3}, {"number": 2}],
+      "explain": "0011H is 17. For an 8-bit divisor, the quotient goes to AL and the remainder to AH: 17 = 5 × 3 + 2."
+    },
+    {
+      "id": "loop-sum",
+      "type": "fill",
+      "topic": "Assembly and subroutines",
+      "q": "What is the final value of AX in decimal?\n```\n      MOV AX, 0\n      MOV CX, 10\nNEXT: ADD AX, CX\n      LOOP NEXT\n```\nAX = ___",
+      "blanks": [{"number": 55}],
+      "explain": "`LOOP` decreases CX and repeats until it is 0, so AX = 10 + 9 + … + 1 = 55."
+    },
+    {
+      "id": "bitwise-results",
+      "type": "match",
+      "topic": "Assembly and subroutines",
+      "q": "R1 = 12 (1100) and R2 = 10 (1010). Match each instruction to the new value of R1.",
+      "pairs": [["`AND R1, R2`", "8"], ["`OR R1, R2`", "14"], ["`XOR R1, R2`", "6"]],
+      "extra": ["2"],
+      "explain": "AND gives 1000, OR gives 1110 and XOR gives 0110."
+    },
+    {
+      "id": "jump-conditions",
+      "type": "match",
+      "topic": "Assembly and subroutines",
+      "q": "Match each jump to when it is taken.",
+      "pairs": [["`JMP`", "Always"], ["`JZ`", "ZF = 1"], ["`JNZ`", "ZF = 0"], ["`JC`", "CF = 1"], ["`JNC`", "CF = 0"]],
+      "explain": "`JMP` is unconditional. The others test one flag set by an earlier instruction such as `CMP`."
+    },
+    {
+      "id": "8086-instructions",
+      "type": "match",
+      "topic": "Assembly and subroutines",
+      "q": "Match each 8086 instruction to its action.",
+      "pairs": [["`XCHG`", "Swaps two operands"], ["`LEA`", "Loads an effective address"], ["`PUSH`", "Puts a value on the stack"], ["`CMP`", "Compares two values and sets flags"], ["`MOV`", "Copies a value"]],
+      "explain": "`LEA` loads the address of an operand, not its contents. `CMP` changes only the flags."
+    },
+    {
+      "id": "mul-bl-result",
+      "type": "mcq",
+      "topic": "Assembly and subroutines",
+      "q": "After `MOV AL, 08H`, `MOV BL, 04H`, `MUL BL`, where is the product?",
+      "correct": "In AX, with the value 0020H",
+      "wrong": ["In BL, with the value 20H", "In AX, with the value 0032H", "In DX, with the value 0020H"],
+      "explain": "An 8-bit `MUL` multiplies AL by the operand and puts the 16-bit product in AX. 8 × 4 = 32 = 20H."
+    },
+    {
+      "id": "return-address",
+      "type": "fill",
+      "topic": "Assembly and subroutines",
+      "q": "A program runs the instructions below, and each one takes 4 bytes.\n```\n100: MOV R1, 10\n104: CALL SUM\n108: MOV R4, 50\n```\nThe subroutine `SUM` starts at 200. After `CALL`, PC = ___ and the saved return address is ___.",
+      "blanks": [{"number": 200}, {"number": 108}],
+      "explain": "`CALL` saves the address of the instruction after it and loads PC with the start of the subroutine."
+    },
+    {
+      "id": "ret-action",
+      "type": "mcq",
+      "topic": "Assembly and subroutines",
+      "q": "What does `RET` do?",
+      "correct": "Pops the return address from the stack into PC",
+      "wrong": ["Pushes the current PC onto the stack", "Jumps to the first instruction of the program", "Clears the stack and halts the processor"],
+      "explain": "`CALL` pushed the return address, and `RET` takes it back so execution continues after the call."
+    },
+    {
+      "id": "nested-calls-lifo",
+      "type": "mcq",
+      "topic": "Assembly and subroutines",
+      "q": "Why is a stack suited to nested subroutine calls?",
+      "correct": "The last return address saved is the first one needed",
+      "wrong": ["The first return address saved is the first one needed", "Every subroutine returns to the same address", "Return addresses can be read in any order"],
+      "explain": "A stack is last in, first out, which matches the order in which nested subroutines finish."
+    },
+    {
+      "id": "stack-contents",
+      "type": "multi",
+      "topic": "Assembly and subroutines",
+      "q": "Which items are commonly kept on the stack during a subroutine call?",
+      "correct": ["Return address", "Local variables", "Saved register values"],
+      "wrong": ["Machine code of the subroutine", "Microprogram of the control unit"],
+      "explain": "The stack holds the temporary information of each call, including parameters. The code stays in program memory."
+    },
+    {
+      "id": "8086-facts",
+      "type": "fill",
+      "topic": "Assembly and subroutines",
+      "q": "The Intel 8086 is a ___-bit processor with a ___-bit address bus.",
+      "blanks": [{"number": 16}, {"number": 20}],
+      "explain": "It appeared in 1978, started the x86 family and can address $2^{20}$ bytes = 1 MB."
+    },
+    {
+      "id": "cpu-time-basic",
+      "type": "fill",
+      "topic": "Processor performance",
+      "q": "A program has 1,000,000 instructions with a CPI of 2 on a 2 GHz processor. The CPU time is ___ ms.",
+      "blanks": [{"number": 1}],
+      "explain": "CPU time = IC × CPI / f = $10^6 \\times 2 / (2 \\times 10^9)$ = 0.001 s = 1 ms."
+    },
+    {
+      "id": "cpu-time-formula",
+      "type": "mcq",
+      "topic": "Processor performance",
+      "q": "Which expression gives the CPU time of a program?",
+      "correct": "Instruction count × CPI ÷ clock rate",
+      "wrong": ["Instruction count × clock rate ÷ CPI", "CPI × clock rate ÷ instruction count", "Instruction count ÷ (CPI × clock rate)"],
+      "explain": "IC × CPI gives the clock cycles, and dividing by the clock rate turns cycles into seconds."
+    },
+    {
+      "id": "compiler-x",
+      "type": "fill",
+      "topic": "Processor performance",
+      "q": "Classes A, B and C need 3, 4 and 6 cycles per instruction, on an 800 MHz processor. Compiler X produces 18, 6 and 4 million instructions of these classes. That is ___ million cycles and an execution time of ___ s.",
+      "blanks": [{"number": 102}, {"number": 0.1275, "tolerance": 0.0005}],
+      "explain": "18 × 3 + 6 × 4 + 4 × 6 = 102 million cycles, and 102 M ÷ 800 M = 0.1275 s."
+    },
+    {
+      "id": "compiler-y",
+      "type": "fill",
+      "topic": "Processor performance",
+      "q": "Classes A, B and C need 3, 4 and 6 cycles per instruction, on an 800 MHz processor. Compiler Y produces 24, 4 and 2 million instructions of these classes and runs in 0.125 s. Its MIPS rate is ___.",
+      "blanks": [{"number": 240}],
+      "explain": "MIPS = instructions ÷ (time × $10^6$) = 30 M ÷ (0.125 × $10^6$) = 240."
+    },
+    {
+      "id": "mips-misleads",
+      "type": "mcq",
+      "topic": "Processor performance",
+      "q": "Two compiled versions of a program take the same time on the same machine, but the second has a higher MIPS rate. What does this show?",
+      "correct": "The second version executes more instructions",
+      "wrong": ["The second version finishes the work sooner", "The second version uses a faster clock", "The first version has a lower CPI"],
+      "explain": "MIPS counts instructions, not useful work. With equal time, a higher MIPS only means more instructions were executed."
+    },
+    {
+      "id": "performance-terms",
+      "type": "match",
+      "topic": "Processor performance",
+      "q": "Match each term to its meaning.",
+      "pairs": [["Latency", "Time to complete one task"], ["Throughput", "Tasks completed per unit of time"], ["CPI", "Average clock cycles per instruction"], ["Clock rate", "Clock cycles per second"]],
+      "explain": "A processor that finishes a task in 2 seconds has a latency of 2 seconds. Finishing 100 tasks in 10 seconds is a throughput of 10 tasks per second."
+    },
+    {
+      "id": "improve-performance",
+      "type": "multi",
+      "topic": "Processor performance",
+      "q": "With everything else unchanged, which changes reduce the CPU time of a program?",
+      "correct": ["A lower CPI", "A higher clock rate", "A lower instruction count"],
+      "wrong": ["A longer clock period", "A higher number of cycles per instruction"],
+      "explain": "CPU time = IC × CPI × clock period, so reducing any of the three factors helps."
+    }
+  ]
+}

@@ -1,0 +1,795 @@
+{
+  "title": "Data Representation and Computer Arithmetic",
+  "sources": [
+    "Module 2/Module 2 - Slides.pdf",
+    "Module 2/Module 2 - Numericals.pdf",
+    "Module 2/Module 2 - Slides (slot 2).pdf",
+    "Module 2/Module 2 - Slides part 1 (slot 2).pdf",
+    "Module 2/Module 2 - Slides part 2 (slot 2).pdf",
+    "Module 2/Module 2 - My Notes (fixed point).docx",
+    "Modules 1-2 Combined/Modules 1-2 - Notes.pdf (Module 2)"
+  ],
+  "questions": [
+    {
+      "id": "to-decimal",
+      "type": "fill",
+      "topic": "Number systems and codes",
+      "q": "Convert to decimal: $(110101)_2$ = ___, $(347)_8$ = ___, $(3B7)_{16}$ = ___.",
+      "blanks": [{"number": 53}, {"number": 231}, {"number": 951}],
+      "explain": "32 + 16 + 4 + 1 = 53. 3 × 64 + 4 × 8 + 7 = 231. 3 × 256 + 11 × 16 + 7 = 951."
+    },
+    {
+      "id": "decimal-to-binary-octal",
+      "type": "fill",
+      "topic": "Number systems and codes",
+      "q": "$(25)_{10}$ in binary is ___ and $(156)_{10}$ in octal is ___.",
+      "blanks": [["11001"], ["234"]],
+      "explain": "Divide repeatedly by the base and read the remainders from bottom to top."
+    },
+    {
+      "id": "binary-grouping",
+      "type": "fill",
+      "topic": "Number systems and codes",
+      "q": "$(1101011)_2$ is ___ in octal, and $(110101101)_2$ is ___ in hexadecimal.",
+      "blanks": [["153"], ["1AD"]],
+      "explain": "Group from the right: 1 101 011 gives 153 in threes, and 1 1010 1101 gives 1AD in fours."
+    },
+    {
+      "id": "binary-fraction-to-decimal",
+      "type": "fill",
+      "topic": "Number systems and codes",
+      "q": "$(11011.1010)_2$ in decimal is ___.",
+      "blanks": [{"number": 27.625}],
+      "explain": "16 + 8 + 2 + 1 = 27, and 0.5 + 0.125 = 0.625."
+    },
+    {
+      "id": "hex-to-octal-fraction",
+      "type": "mcq",
+      "topic": "Number systems and codes",
+      "q": "What is $(CA.3B)_{16}$ in octal?",
+      "correct": "312.166",
+      "wrong": ["312.073", "624.166", "145.073"],
+      "explain": "Convert to binary, 11001010.00111011, and regroup in threes from the binary point: 011 001 010 . 001 110 110."
+    },
+    {
+      "id": "fraction-to-binary-method",
+      "type": "mcq",
+      "topic": "Number systems and codes",
+      "q": "How is the decimal fraction 0.58 converted to binary?",
+      "correct": "Multiply by 2 repeatedly and read the integer parts top to bottom",
+      "wrong": ["Multiply by 2 repeatedly and read the integer parts bottom to top", "Divide by 2 repeatedly and read the remainders top to bottom", "Divide by 2 repeatedly and read the remainders bottom to top"],
+      "explain": "The first integer part is the first bit after the point. Repeated division with remainders read bottom to top is for the integer part."
+    },
+    {
+      "id": "codes-of-935",
+      "type": "match",
+      "topic": "Number systems and codes",
+      "q": "Match each coded decimal digit to its bits.",
+      "pairs": [["BCD of 9", "1001"], ["Excess-3 of 9", "1100"], ["BCD of 5", "0101"], ["Excess-3 of 5", "1000"]],
+      "extra": ["0110"],
+      "explain": "BCD writes each decimal digit in 4 bits. Excess-3 adds 0011 to the BCD value."
+    },
+    {
+      "id": "excess-3-not-weighted",
+      "type": "mcq",
+      "topic": "Number systems and codes",
+      "q": "Which statement about BCD and excess-3 is correct?",
+      "correct": "BCD is a weighted code and excess-3 is not",
+      "wrong": ["Excess-3 is a weighted code and BCD is not", "Both are weighted codes with weights 8-4-2-1", "Neither of them encodes digits separately"],
+      "explain": "The BCD weights 8, 4, 2, 1 add up to the digit. In excess-3 the same sum is 3 too large."
+    },
+    {
+      "id": "decimal-complements",
+      "type": "fill",
+      "topic": "Number systems and codes",
+      "q": "The 9's complement of 32 is ___, and the 10's complement of 43678 is ___.",
+      "blanks": [{"number": 67}, {"number": 56322}],
+      "explain": "99 − 32 = 67. The 10's complement is the 9's complement plus 1: 56321 + 1 = 56322."
+    },
+    {
+      "id": "fixed-point-575",
+      "type": "fill",
+      "topic": "Fixed point and signed numbers",
+      "q": "A 9-bit fixed-point format has 1 sign bit, 4 integer bits and 4 fraction bits. +5.75 is stored as ___.",
+      "blanks": [["001011100", "0 0101.1100", "0 0101 1100", "00101.1100"]],
+      "explain": "Sign 0, 5 = 0101 and 0.75 = 1100, which gives 0 0101 1100."
+    },
+    {
+      "id": "radix-point-stored",
+      "type": "mcq",
+      "topic": "Fixed point and signed numbers",
+      "q": "In fixed-point representation, where is the binary point kept?",
+      "correct": "Nowhere: its position is assumed by the hardware",
+      "wrong": ["In a separate register next to the number", "In the most significant bit of the number", "In the exponent field of the number"],
+      "explain": "The position is fixed by convention, so it is not stored. A floating-point number records it through the exponent."
+    },
+    {
+      "id": "fixed-point-tradeoffs",
+      "type": "multi",
+      "topic": "Fixed point and signed numbers",
+      "q": "What are the drawbacks of fixed point compared with floating point?",
+      "correct": ["Smaller range of values", "Small fractions lose accuracy", "Large results overflow easily"],
+      "wrong": ["Slower arithmetic", "More complex hardware"],
+      "explain": "Fixed point is simple and fast, but the fixed number of integer and fraction bits limits range and precision."
+    },
+    {
+      "id": "ranges-8bit",
+      "type": "match",
+      "topic": "Fixed point and signed numbers",
+      "q": "Match each 8-bit representation to its range.",
+      "pairs": [["Unsigned", "0 to 255"], ["Sign-magnitude", "−127 to +127"], ["2's complement", "−128 to +127"]],
+      "extra": ["−255 to +255"],
+      "explain": "2's complement has one zero, so it can hold one more negative value."
+    },
+    {
+      "id": "minus-15-forms",
+      "type": "match",
+      "topic": "Fixed point and signed numbers",
+      "q": "Match each representation to −15 in 8 bits.",
+      "pairs": [["Sign-magnitude", "10001111"], ["1's complement", "11110000"], ["2's complement", "11110001"]],
+      "extra": ["11111111"],
+      "explain": "+15 is 00001111. Set the sign bit for sign-magnitude, invert all bits for 1's complement, and add 1 more for 2's complement."
+    },
+    {
+      "id": "interpret-1111",
+      "type": "match",
+      "topic": "Fixed point and signed numbers",
+      "q": "The bit pattern 1111 can be read in several ways. Match each reading to its value.",
+      "pairs": [["Unsigned", "15"], ["Sign-magnitude", "−7"], ["1's complement", "−0"], ["2's complement", "−1"]],
+      "explain": "Bits have no value until an interpretation is chosen."
+    },
+    {
+      "id": "two-zeros",
+      "type": "multi",
+      "topic": "Fixed point and signed numbers",
+      "q": "Which representations have two patterns for zero?",
+      "correct": ["Sign-magnitude", "1's complement"],
+      "wrong": ["2's complement", "Unsigned"],
+      "explain": "In 4 bits, sign-magnitude has 0000 and 1000, and 1's complement has 0000 and 1111."
+    },
+    {
+      "id": "why-twos-complement",
+      "type": "multi",
+      "topic": "Fixed point and signed numbers",
+      "q": "Why do computers use 2's complement for signed integers?",
+      "correct": ["The same adder handles addition and subtraction", "Zero has only one representation", "No sign comparison is needed before adding"],
+      "wrong": ["It gives equal positive and negative ranges", "Negating a number needs only the sign bit to flip"],
+      "explain": "2's complement keeps the hardware simple. Its range is not symmetric, and negation needs an inversion plus 1."
+    },
+    {
+      "id": "twos-minus-19",
+      "type": "fill",
+      "topic": "Fixed point and signed numbers",
+      "q": "In 8-bit 2's complement, −19 is ___ and −13 is ___.",
+      "blanks": [["11101101"], ["11110011"]],
+      "explain": "+19 = 00010011, inverted 11101100, plus 1 gives 11101101. +13 = 00001101 gives 11110011 the same way."
+    },
+    {
+      "id": "sixteen-bit-hex",
+      "type": "fill",
+      "topic": "Fixed point and signed numbers",
+      "q": "In 16-bit 2's complement, −92 is ___ in hexadecimal and −1 is ___.",
+      "blanks": [["FFA4", "0xFFA4", "FFA4H"], ["FFFF", "0xFFFF", "FFFFH"]],
+      "explain": "92 = 005C, inverted FFA3, plus 1 gives FFA4. −1 is always a string of ones."
+    },
+    {
+      "id": "read-twos-complement",
+      "type": "fill",
+      "topic": "Fixed point and signed numbers",
+      "q": "The 5-bit 2's complement number 10111 equals ___ in decimal.",
+      "blanks": [{"number": -9}],
+      "explain": "−16 + 4 + 2 + 1 = −9."
+    },
+    {
+      "id": "sign-extension",
+      "type": "mcq",
+      "topic": "Fixed point and signed numbers",
+      "q": "How is the 2's complement number 10111 extended to 8 bits?",
+      "correct": "11110111",
+      "wrong": ["00010111", "10000111", "10111000"],
+      "explain": "Copy the sign bit into every new position on the left. The value stays −9."
+    },
+    {
+      "id": "range-formula-6bit",
+      "type": "fill",
+      "topic": "Fixed point and signed numbers",
+      "q": "6-bit 2's complement numbers run from ___ to ___.",
+      "blanks": [{"number": -32}, {"number": 31}],
+      "explain": "The range is $-2^{n-1}$ to $2^{n-1}-1$ with $n = 6$."
+    },
+    {
+      "id": "add-1101-1011",
+      "type": "fill",
+      "topic": "Addition, subtraction and overflow",
+      "q": "As unsigned binary numbers, 1101 + 1011 = ___.",
+      "blanks": [["11000"]],
+      "explain": "13 + 11 = 24, which is 11000 in binary."
+    },
+    {
+      "id": "subtract-by-adding",
+      "type": "mcq",
+      "topic": "Addition, subtraction and overflow",
+      "q": "How does hardware compute A − B with an adder?",
+      "correct": "Add A, the inverted bits of B, and a carry-in of 1",
+      "wrong": ["Add A, the inverted bits of B, and a carry-in of 0", "Add the inverted bits of A, B, and a carry-in of 1", "Add A and B, then invert the bits of the result"],
+      "explain": "Inverting B and adding 1 forms its 2's complement, so A − B = A + B' + 1. One adder does both operations."
+    },
+    {
+      "id": "sub-14-37",
+      "type": "fill",
+      "topic": "Addition, subtraction and overflow",
+      "q": "In 8-bit 2's complement, 14 − 37 gives the bits ___, which is ___ in decimal.",
+      "blanks": [["11101001"], {"number": -23}],
+      "explain": "00001110 + 11011011 = 11101001. The sign bit is 1, and the magnitude is 00010111 = 23."
+    },
+    {
+      "id": "sub-minus6-minus13",
+      "type": "fill",
+      "topic": "Addition, subtraction and overflow",
+      "q": "In 8-bit 2's complement, (−6) − (−13) gives the bits ___ after the end carry is discarded.",
+      "blanks": [["00000111"]],
+      "explain": "11111010 + 00001101 = 1 00000111. Dropping the end carry leaves +7."
+    },
+    {
+      "id": "unsigned-sub-no-carry",
+      "type": "mcq",
+      "topic": "Addition, subtraction and overflow",
+      "q": "Two unsigned numbers are subtracted by adding the 2's complement of the subtrahend. There is no end carry. What does this mean?",
+      "correct": "The result is negative and in 2's complement form",
+      "wrong": ["The result is positive and already correct", "The result is zero and needs no further step", "The result is negative and in sign-magnitude form"],
+      "explain": "No end carry means the subtrahend was larger. Take the 2's complement of the result to read its magnitude."
+    },
+    {
+      "id": "overflow-hardware",
+      "type": "mcq",
+      "topic": "Addition, subtraction and overflow",
+      "q": "How does hardware detect overflow in 2's complement addition?",
+      "correct": "Carry into the MSB differs from the carry out of it",
+      "wrong": ["The carry out of the MSB is 1", "The sign bit of the result is 1", "Both operands have different sign bits"],
+      "explain": "V = Cin XOR Cout of the MSB. A carry out alone is normal, for example in (−1) + (−1)."
+    },
+    {
+      "id": "overflow-4bit",
+      "type": "multi",
+      "topic": "Addition, subtraction and overflow",
+      "q": "Which additions overflow in 4-bit 2's complement?",
+      "correct": ["6 + 3", "(−5) + (−5)", "(−6) + (−7)"],
+      "wrong": ["(−3) + (−4)", "5 + (−7)", "(−4) + (−1)"],
+      "explain": "The range is −8 to +7. The results 9, −10 and −13 do not fit."
+    },
+    {
+      "id": "opposite-signs-overflow",
+      "type": "mcq",
+      "topic": "Addition, subtraction and overflow",
+      "q": "When can adding two 2's complement numbers with opposite signs overflow?",
+      "correct": "Never",
+      "wrong": ["When the end carry is 1", "When the larger one is negative", "When the result is negative"],
+      "explain": "The result is always smaller in magnitude than the larger operand, so it fits."
+    },
+    {
+      "id": "overflow-7bit",
+      "type": "match",
+      "topic": "Addition, subtraction and overflow",
+      "q": "Match each 7-bit 2's complement operation to its outcome.",
+      "pairs": [["(+35) + (+40)", "Overflow: the sign bit becomes 1"], ["(−35) + (−40)", "Overflow: the sign bit becomes 0"], ["(+35) + (−40)", "No overflow: the result is −5"]],
+      "explain": "The 7-bit range is −64 to +63, so +75 and −75 do not fit and their sign bits come out wrong."
+    },
+    {
+      "id": "signed-unsigned-sum",
+      "type": "fill",
+      "topic": "Addition, subtraction and overflow",
+      "q": "01000010 + 10000100 = 11000110. Read as unsigned the sum is ___, and read as 2's complement it is ___.",
+      "blanks": [{"number": 198}, {"number": -58}],
+      "explain": "66 + 132 = 198, and 66 + (−124) = −58. The adder is the same, only the interpretation changes."
+    },
+    {
+      "id": "unsigned-overflow",
+      "type": "mcq",
+      "topic": "Addition, subtraction and overflow",
+      "q": "How is overflow detected when two **unsigned** numbers are added?",
+      "correct": "By the end carry out of the most significant bit",
+      "wrong": ["By a change in the sign bit of the result", "By comparing the signs of the two operands", "By the carry into the most significant bit"],
+      "explain": "An end carry means the sum needs one more bit than the register has. For signed numbers the end carry alone does not show overflow."
+    },
+    {
+      "id": "product-width",
+      "type": "fill",
+      "topic": "Unsigned multiplication",
+      "q": "The product of two n-bit numbers needs up to 2n bits. For 1011 × 1101 the product is ___ in binary.",
+      "blanks": [["10001111", "1000 1111"]],
+      "explain": "11 × 13 = 143 = 10001111, which fills all 8 bits."
+    },
+    {
+      "id": "shift-add-registers",
+      "type": "match",
+      "topic": "Unsigned multiplication",
+      "q": "Match each register of the shift-and-add multiplier to its contents.",
+      "pairs": [["M", "Multiplicand"], ["Q at the start", "Multiplier"], ["A at the start", "Zero"], ["C", "Carry from the addition"], ["A and Q at the end", "Product"]],
+      "explain": "Multiplier bits leave Q on the right while product bits enter from A, so the pair A,Q ends up holding the product."
+    },
+    {
+      "id": "shift-add-q0",
+      "type": "mcq",
+      "topic": "Unsigned multiplication",
+      "q": "In unsigned shift-and-add multiplication, what happens in a step where $Q_0 = 0$?",
+      "correct": "C, A and Q are shifted right with no addition",
+      "wrong": ["M is added to A, and then C, A and Q shift right", "M is subtracted from A, and then C, A and Q shift right", "A is cleared, and then Q alone shifts right"],
+      "explain": "An addition is needed only when $Q_0 = 1$. The right shift takes place in every step."
+    },
+    {
+      "id": "shift-add-first-step",
+      "type": "fill",
+      "topic": "Unsigned multiplication",
+      "q": "M = 1011 and Q = 1101 are multiplied by shift-and-add with 4-bit registers. After the first step (add and shift), A = ___ and Q = ___.",
+      "blanks": [["0101"], ["1110"]],
+      "explain": "$Q_0 = 1$, so A = 0000 + 1011 = 1011. Shifting C,A,Q = 0 1011 1101 right gives 0101 1110."
+    },
+    {
+      "id": "unsigned-fails-signed",
+      "type": "mcq",
+      "topic": "Unsigned multiplication",
+      "q": "1011 × 1101 = 10001111 is correct for 11 × 13. Why is it wrong if the numbers are read as 2's complement?",
+      "correct": "(−5) × (−3) is +15, but 10001111 reads as −113",
+      "wrong": ["(−5) × (−3) is −15, but 10001111 reads as +143", "(−5) × (−3) is +15, but 10001111 reads as −15", "The product of two negative numbers cannot be stored"],
+      "explain": "The plain method treats sign bits as value bits, so it fails when an operand is negative."
+    },
+    {
+      "id": "fixed-point-product-fraction",
+      "type": "fill",
+      "topic": "Unsigned multiplication",
+      "q": "A number with 3 fraction bits is multiplied by a number with 4 fraction bits. Before rounding, the product has ___ fraction bits.",
+      "blanks": [{"number": 7}],
+      "explain": "The fraction bits add: $F_1 + F_2 = 3 + 4 = 7$."
+    },
+    {
+      "id": "booth-pairs",
+      "type": "match",
+      "topic": "Booth's algorithm",
+      "q": "Match each bit pair $Q_0 Q_{-1}$ to the action before the shift.",
+      "pairs": [["10", "A ← A − M"], ["01", "A ← A + M"], ["00 or 11", "No addition or subtraction"]],
+      "extra": ["A ← 0"],
+      "explain": "10 marks the start of a run of ones, 01 marks its end, and equal bits mean the middle of a run."
+    },
+    {
+      "id": "booth-shift-type",
+      "type": "mcq",
+      "topic": "Booth's algorithm",
+      "q": "Which shift does Booth's algorithm use in each step?",
+      "correct": "Arithmetic right shift, copying the sign bit",
+      "wrong": ["Logical right shift, inserting 0", "Arithmetic left shift, inserting 0", "Circular right shift, reusing the lost bit"],
+      "explain": "The partial product in A is signed, so its sign bit must stay in place while the bits move right."
+    },
+    {
+      "id": "booth-7x5-result",
+      "type": "fill",
+      "topic": "Booth's algorithm",
+      "q": "Booth's algorithm multiplies (−7) × (−5) with 4-bit registers. The result in A,Q is ___ in binary, using ___ additions or subtractions.",
+      "blanks": [["00100011", "0010 0011"], {"number": 3}],
+      "explain": "Q = 1011 gives the pairs 10, 11, 01, 10, so there are three operations. The product is +35."
+    },
+    {
+      "id": "booth-7x5-step1",
+      "type": "fill",
+      "topic": "Booth's algorithm",
+      "q": "In Booth's algorithm M = 1001 (−7), Q = 1011 (−5), A = 0000 and $Q_{-1}$ = 0. After the first step including the shift, A = ___ and Q = ___.",
+      "blanks": [["0011"], ["1101"]],
+      "explain": "The pair is 10, so A = 0 − (−7) = 0111. Shifting A,Q right gives 0011 1101."
+    },
+    {
+      "id": "booth-minus6x4",
+      "type": "fill",
+      "topic": "Booth's algorithm",
+      "q": "Booth's algorithm multiplies (−6) × 4 with 5-bit registers. The 10-bit result is ___.",
+      "blanks": [["1111101000", "11111 01000", "11 1110 1000"]],
+      "explain": "−24 in 10 bits: +24 is 0000011000, and its 2's complement is 1111101000."
+    },
+    {
+      "id": "booth-register-size",
+      "type": "mcq",
+      "topic": "Booth's algorithm",
+      "q": "What is the smallest register size that can hold both operands of (+13) × (+17) in 2's complement?",
+      "correct": "6 bits",
+      "wrong": ["4 bits", "5 bits", "8 bits"],
+      "explain": "5 bits reach only +15. With 6 bits the range is −32 to +31, and the product then has 12 bits."
+    },
+    {
+      "id": "booth-vs-shiftadd-13x11",
+      "type": "mcq",
+      "topic": "Booth's algorithm",
+      "q": "13 × 11 is computed with 6 bits, multiplier 001011. How many additions or subtractions are needed by shift-and-add and by Booth's algorithm?",
+      "correct": "Shift-and-add 3, Booth 4",
+      "wrong": ["Shift-and-add 4, Booth 3", "Shift-and-add 3, Booth 2", "Shift-and-add 6, Booth 3"],
+      "explain": "The multiplier has three ones but four 01/10 transitions. Booth does not always reduce the work."
+    },
+    {
+      "id": "booth-best-multiplier",
+      "type": "mcq",
+      "topic": "Booth's algorithm",
+      "q": "Which 8-bit multiplier needs the fewest additions and subtractions in Booth's algorithm?",
+      "correct": "01111110",
+      "wrong": ["01010101", "00110011", "01101101"],
+      "explain": "It has one run of ones, so one subtraction and one addition are enough. Alternating bits are the worst case."
+    },
+    {
+      "id": "booth-run-identity",
+      "type": "fill",
+      "topic": "Booth's algorithm",
+      "q": "Multiplying by 00011110 (30) adds four partial products. Booth uses $M \\times 30 = M \\times (2^5 - 2^k)$ with $k$ = ___, which needs only ___ operations.",
+      "blanks": [{"number": 1}, {"number": 2}],
+      "explain": "32 − 2 = 30, so one subtraction and one addition replace four additions."
+    },
+    {
+      "id": "booth-true",
+      "type": "multi",
+      "topic": "Booth's algorithm",
+      "q": "Which statements about Booth's algorithm are true?",
+      "correct": ["It multiplies 2's complement numbers directly", "Every step ends with a shift", "It works well when the multiplier has long runs of ones"],
+      "wrong": ["It needs a sign correction for negative operands", "It always uses fewer operations than shift-and-add", "It works only when the multiplier is positive"],
+      "explain": "The run-based recoding gives the sign bit its negative weight, so no correction is needed. Isolated ones can make it slower than shift-and-add."
+    },
+    {
+      "id": "bit-pair-table",
+      "type": "match",
+      "topic": "Modified Booth",
+      "q": "Match each group of multiplier bits $(i{+}1, i, i{-}1)$ to the multiple of M it selects.",
+      "pairs": [["001 or 010", "+1 × M"], ["011", "+2 × M"], ["100", "−2 × M"], ["101 or 110", "−1 × M"], ["000 or 111", "0 × M"]],
+      "explain": "The digit is $-2Q_{i+1} + Q_i + Q_{i-1}$. For 011 that is 0 + 1 + 1 = +2."
+    },
+    {
+      "id": "modified-booth-summands",
+      "type": "fill",
+      "topic": "Modified Booth",
+      "q": "For an 8-bit multiplier, the modified Booth algorithm examines ___ bits at a time and needs at most ___ summands.",
+      "blanks": [{"number": 3}, {"number": 4}],
+      "explain": "Each digit covers two multiplier bits plus the bit to the right, so n/2 summands are enough."
+    },
+    {
+      "id": "recode-minus6",
+      "type": "mcq",
+      "topic": "Modified Booth",
+      "q": "The multiplier −6 is 11010. What is its bit-pair recoding, from left to right?",
+      "correct": "0, −1, −2",
+      "wrong": ["0, −1, +2", "−1, −2, 0", "0, +1, −2"],
+      "explain": "Extend to 111010 and append 0. The groups 111, 101 and 100 give 0, −1 and −2. Check: −1 × 4 − 2 = −6."
+    },
+    {
+      "id": "recode-plus6",
+      "type": "fill",
+      "topic": "Modified Booth",
+      "q": "The multiplier +6 is 00110. Its bit-pair recoding is 0, ___, ___ from left to right.",
+      "blanks": [{"number": 2}, {"number": -2}],
+      "explain": "The groups 011 and 100 give +2 and −2. Check: 2 × 4 − 2 = 6."
+    },
+    {
+      "id": "digit-pair-meaning",
+      "type": "mcq",
+      "topic": "Modified Booth",
+      "q": "In Booth recoding, the digit pair (+1, −1) can be replaced by which single digit in the right-hand position?",
+      "correct": "+1",
+      "wrong": ["−1", "+2", "0"],
+      "explain": "The left digit is worth twice the right one: 2 × (+1) + (−1) = +1."
+    },
+    {
+      "id": "two-m-generation",
+      "type": "mcq",
+      "topic": "Modified Booth",
+      "q": "How is 2 × M produced in the modified Booth algorithm?",
+      "correct": "By shifting M left one bit",
+      "wrong": ["By shifting M right one bit", "By adding M in two steps", "By inverting M and adding 1"],
+      "explain": "A left shift doubles a binary number, so 2M costs no extra addition. Inverting and adding 1 gives −M."
+    },
+    {
+      "id": "multiplier-comparison",
+      "type": "match",
+      "topic": "Modified Booth",
+      "q": "Match each method to its worst-case number of additions or subtractions for an n-bit multiplier.",
+      "pairs": [["Shift-and-add, multiplier of all ones", "n, unsigned operands only"], ["Booth, alternating bits", "n, signed operands"], ["Modified Booth, any multiplier", "n/2, signed operands"]],
+      "explain": "Radix-2 Booth gains nothing on alternating bits. Bit-pair recoding guarantees half as many summands."
+    },
+    {
+      "id": "division-registers",
+      "type": "match",
+      "topic": "Division",
+      "q": "Match each register to its contents in restoring division.",
+      "pairs": [["Q at the start", "Dividend"], ["M", "Divisor"], ["Q at the end", "Quotient"], ["A at the end", "Remainder"], ["A at the start", "Zero"]],
+      "explain": "Dividend bits move from Q into A, and quotient bits fill the empty places in Q."
+    },
+    {
+      "id": "restoring-negative",
+      "type": "mcq",
+      "topic": "Division",
+      "q": "In restoring division, A becomes negative after subtracting M. What happens?",
+      "correct": "$Q_0$ is set to 0 and M is added back to A",
+      "wrong": ["$Q_0$ is set to 1 and M is added back to A", "$Q_0$ is set to 0 and A is left negative", "$Q_0$ is set to 1 and A is cleared to zero"],
+      "explain": "A negative result means the divisor did not fit, so the quotient bit is 0 and the old remainder is restored."
+    },
+    {
+      "id": "restoring-15-3",
+      "type": "fill",
+      "topic": "Division",
+      "q": "15 ÷ 3 is computed by restoring division with Q = 1111, M = 00011 and A = 00000. After the first step, A = ___ and Q = ___.",
+      "blanks": [["00001"], ["1110"]],
+      "explain": "The shift gives A = 00001. Subtracting 3 makes A negative, so A is restored to 00001 and the quotient bit is 0."
+    },
+    {
+      "id": "nonrestoring-rules",
+      "type": "match",
+      "topic": "Division",
+      "q": "Match each situation in non-restoring division to the action.",
+      "pairs": [["A ≥ 0 at the start of a step", "Shift left, then A ← A − M"], ["A < 0 at the start of a step", "Shift left, then A ← A + M"], ["A < 0 after the last step", "A ← A + M without a shift"], ["New A ≥ 0 within a step", "Set $Q_0$ to 1"]],
+      "explain": "The sign of A before the shift picks the operation, and the sign after it gives the quotient bit. Only the final remainder may need a correction."
+    },
+    {
+      "id": "nonrestoring-12-5",
+      "type": "fill",
+      "topic": "Division",
+      "q": "12 ÷ 5 is computed by non-restoring division with 5-bit A. After the fourth step A = 11101. After the final correction A = ___, so the remainder is ___ and the quotient is ___.",
+      "blanks": [["00010"], {"number": 2}, {"number": 2}],
+      "explain": "11101 is −3, and −3 + 5 = 2. Check: 12 = 5 × 2 + 2."
+    },
+    {
+      "id": "ops-12-5",
+      "type": "mcq",
+      "topic": "Division",
+      "q": "How many additions and subtractions does 12 ÷ 5 take with 4-bit operands?",
+      "correct": "Restoring 7, non-restoring 5",
+      "wrong": ["Restoring 5, non-restoring 7", "Restoring 8, non-restoring 4", "Restoring 4, non-restoring 4"],
+      "explain": "Restoring needs 4 subtractions and 3 restores. Non-restoring needs one operation per bit and one final correction."
+    },
+    {
+      "id": "nonrestoring-why",
+      "type": "mcq",
+      "topic": "Division",
+      "q": "Why does adding M after the shift give the same result as restoring and then subtracting?",
+      "correct": "2(A + M) − M = 2A + M",
+      "wrong": ["2(A − M) + M = 2A − M", "2A + 2M = 2(A + M)", "(A + M) − M = A"],
+      "explain": "Restoring adds M, shifts (doubles) and subtracts M. Non-restoring does the shift and one addition instead."
+    },
+    {
+      "id": "restoring-vs-non",
+      "type": "multi",
+      "topic": "Division",
+      "q": "Which statements about non-restoring division are true?",
+      "correct": ["It does one addition or subtraction per quotient bit", "It may need a final correction of the remainder", "It is generally faster than restoring division"],
+      "wrong": ["It adds M back at once after every negative result", "It never lets A become negative", "It gives a different quotient from restoring division"],
+      "explain": "A may stay negative between steps. The quotient and the corrected remainder are the same as in restoring division."
+    },
+    {
+      "id": "division-register-width",
+      "type": "fill",
+      "topic": "Division",
+      "q": "To divide a 4-bit dividend, A and M should have ___ bits so that the sign of A is always correct.",
+      "blanks": [{"number": 5}],
+      "explain": "A and M use n + 1 bits because the extra bit holds the sign after a subtraction."
+    },
+    {
+      "id": "divide-17-3",
+      "type": "fill",
+      "topic": "Division",
+      "q": "17 ÷ 3 with a 5-bit dividend leaves Q = ___ and A = ___ in decimal, after ___ steps.",
+      "blanks": [{"number": 5}, {"number": 2}, {"number": 5}],
+      "explain": "17 = 3 × 5 + 2, and the algorithm runs once for each dividend bit."
+    },
+    {
+      "id": "signed-division",
+      "type": "mcq",
+      "topic": "Division",
+      "q": "The magnitudes are divided and the signs are set afterwards. What is −7 ÷ 2?",
+      "correct": "Quotient −3, remainder −1",
+      "wrong": ["Quotient −4, remainder +1", "Quotient −3, remainder +1", "Quotient +3, remainder −1"],
+      "explain": "The quotient sign is the XOR of the operand signs, and the remainder takes the sign of the dividend. Check: 2 × (−3) − 1 = −7."
+    },
+    {
+      "id": "ieee-fields",
+      "type": "match",
+      "topic": "IEEE 754 format",
+      "q": "Match each IEEE 754 item to its size or value.",
+      "pairs": [["Single precision exponent", "8 bits"], ["Single precision mantissa", "23 bits"], ["Double precision exponent", "11 bits"], ["Double precision mantissa", "52 bits"], ["Single precision bias", "127"], ["Double precision bias", "1023"]],
+      "explain": "Both formats have one sign bit: 1 + 8 + 23 = 32 and 1 + 11 + 52 = 64. The bias is $2^{k-1} - 1$ for a k-bit exponent."
+    },
+    {
+      "id": "ieee-special",
+      "type": "match",
+      "topic": "IEEE 754 format",
+      "q": "Match each exponent and fraction pattern to what it represents.",
+      "pairs": [["Exponent all zeros, fraction zero", "Zero"], ["Exponent all zeros, fraction non-zero", "Subnormal number"], ["Exponent all ones, fraction zero", "Infinity"], ["Exponent all ones, fraction non-zero", "NaN"], ["Any other exponent", "Normalized number"]],
+      "explain": "The all-zeros and all-ones exponents are reserved. NaN is the result of invalid operations such as 0/0."
+    },
+    {
+      "id": "hidden-one",
+      "type": "mcq",
+      "topic": "IEEE 754 format",
+      "q": "Why is the leading 1 of a normalized mantissa not stored?",
+      "correct": "It is always 1, so one more bit of precision is gained",
+      "wrong": ["It is already stored in the sign bit of the number", "It is added to the exponent as part of the bias", "It is lost when the number is rounded to 23 bits"],
+      "explain": "A normalized binary number always starts with 1, so 23 stored bits give 24 bits of precision."
+    },
+    {
+      "id": "why-bias",
+      "type": "mcq",
+      "topic": "IEEE 754 format",
+      "q": "Why is a bias added to the exponent?",
+      "correct": "So that negative exponents are stored as unsigned values",
+      "wrong": ["So that the mantissa can be stored without its leading 1", "So that the number can be stored without a sign bit", "So that the exponent always comes out as an even number"],
+      "explain": "The field stores E = e + bias. An actual exponent of −3 is stored as 124 in single precision."
+    },
+    {
+      "id": "ieee-10625",
+      "type": "fill",
+      "topic": "IEEE 754 format",
+      "q": "10.625 = 1010.101 in binary = 1.010101 × $2^e$. Here e = ___ and the single-precision stored exponent is ___.",
+      "blanks": [{"number": 3}, {"number": 130}],
+      "explain": "The point moves 3 places left, and 3 + 127 = 130 = 10000010."
+    },
+    {
+      "id": "ieee-hex",
+      "type": "match",
+      "topic": "IEEE 754 format",
+      "q": "Match each number to its single-precision pattern in hexadecimal.",
+      "pairs": [["5.75", "40B80000"], ["−0.75", "BF400000"], ["13", "41500000"], ["−3.75", "C0700000"]],
+      "extra": ["40700000"],
+      "explain": "Negative numbers start with 8 to F because the sign bit is 1. 5.75 = 1.0111 × $2^2$ gives the exponent 129 = 10000001."
+    },
+    {
+      "id": "ieee-5221875",
+      "type": "fill",
+      "topic": "IEEE 754 format",
+      "q": "52.21875 = 110100.00111 in binary. In single precision, the stored exponent is ___ in binary and the mantissa field starts with the ten bits ___.",
+      "blanks": [["10000100"], ["1010000111"]],
+      "explain": "1.1010000111 × $2^5$: the exponent is 5 + 127 = 132, and the leading 1 is not stored."
+    },
+    {
+      "id": "ieee-decode",
+      "type": "fill",
+      "topic": "IEEE 754 format",
+      "q": "44B68400 has sign 0 and exponent field 10001001. The actual exponent is ___.",
+      "blanks": [{"number": 10}],
+      "explain": "10001001 = 137, and 137 − 127 = 10. The full value is 1460.125."
+    },
+    {
+      "id": "ieee-43225",
+      "type": "mcq",
+      "topic": "IEEE 754 format",
+      "q": "43.225 = 1.01011… × $2^5$. Which exponent fields does it have in single and double precision?",
+      "correct": "132 and 1028",
+      "wrong": ["127 and 1023", "122 and 1018", "133 and 1029"],
+      "explain": "Add the bias to 5: 5 + 127 = 132 and 5 + 1023 = 1028."
+    },
+    {
+      "id": "custom-0125",
+      "type": "fill",
+      "topic": "IEEE 754 format",
+      "q": "A format has a 5-bit exponent and a 6-bit mantissa. Its bias is ___, and for 0.125 the stored exponent is ___ in decimal.",
+      "blanks": [{"number": 15}, {"number": 12}],
+      "explain": "The bias is $2^4 - 1 = 15$. 0.125 = 1.0 × $2^{-3}$, so the field holds −3 + 15 = 12."
+    },
+    {
+      "id": "largest-normal-exponent",
+      "type": "fill",
+      "topic": "IEEE 754 format",
+      "q": "In single precision, the actual exponents of normalized numbers run from ___ to ___.",
+      "blanks": [{"number": -126}, {"number": 127}],
+      "explain": "The stored exponent runs from 1 to 254, because 0 and 255 are reserved. Subtract 127 from both ends."
+    },
+    {
+      "id": "fp-add-first",
+      "type": "mcq",
+      "topic": "Floating-point arithmetic",
+      "q": "What must be done before the mantissas of two floating-point numbers can be added?",
+      "correct": "Shift the mantissa of the smaller exponent to the right",
+      "wrong": ["Shift the mantissa of the larger exponent to the right", "Subtract the bias from both of the stored exponents", "Normalize the sum and round it to the mantissa width"],
+      "explain": "The exponents must be equal, and shifting the smaller number right only drops its least significant bits."
+    },
+    {
+      "id": "fp-operations",
+      "type": "match",
+      "topic": "Floating-point arithmetic",
+      "q": "Match each floating-point operation to what is done with the exponents.",
+      "pairs": [["Addition or subtraction", "Make them equal"], ["Multiplication", "Add them and subtract the bias"], ["Division", "Subtract them and add the bias"]],
+      "extra": ["Multiply them"],
+      "explain": "Stored exponents include the bias. Adding them counts it twice, and subtracting them removes it."
+    },
+    {
+      "id": "fp-mul-exponent",
+      "type": "fill",
+      "topic": "Floating-point arithmetic",
+      "q": "10.12 has the stored exponent 130 and 5.234 has 129. Before normalization, their single-precision product has the stored exponent ___.",
+      "blanks": [{"number": 132}],
+      "explain": "130 + 129 − 127 = 132, an actual exponent of 3 + 2 = 5."
+    },
+    {
+      "id": "fp-sign",
+      "type": "mcq",
+      "topic": "Floating-point arithmetic",
+      "q": "How is the sign of a floating-point product or quotient found?",
+      "correct": "XOR of the two sign bits",
+      "wrong": ["AND of the two sign bits", "OR of the two sign bits", "Sign of the larger operand"],
+      "explain": "Equal signs give 0 (positive) and different signs give 1 (negative)."
+    },
+    {
+      "id": "fp-mul-normalize",
+      "type": "mcq",
+      "topic": "Floating-point arithmetic",
+      "q": "The product of two normalized mantissas is 10.0101 in binary. What is done next?",
+      "correct": "Shift right one place and add 1 to the exponent",
+      "wrong": ["Shift left one place and add 1 to the exponent", "Shift right one place and subtract 1 from the exponent", "Nothing, because the mantissa is already normalized"],
+      "explain": "A normalized mantissa has one digit before the point: 10.0101 = 1.00101 × $2^1$."
+    },
+    {
+      "id": "fp-custom-decode",
+      "type": "fill",
+      "topic": "Floating-point arithmetic",
+      "q": "A 12-bit format has 1 sign bit, a 5-bit exponent (bias 15) and a 6-bit fraction. The value of 0 10001 011011 is ___, and the value of 1 01111 101010 is ___.",
+      "blanks": [{"number": 5.6875}, {"number": -1.65625}],
+      "explain": "1.011011 × $2^{17-15}$ = 101.1011 = 5.6875, and −1.101010 × $2^0$ = −1.65625."
+    },
+    {
+      "id": "fp-custom-align",
+      "type": "fill",
+      "topic": "Floating-point arithmetic",
+      "q": "To subtract B = −1.101010 × $2^0$ from A = 1.011011 × $2^2$, the mantissa of B is shifted right by ___ places. The exact result is ___ in decimal.",
+      "blanks": [{"number": 2}, {"number": 7.34375}],
+      "explain": "The exponents differ by 2. A − B = 5.6875 + 1.65625 = 7.34375."
+    },
+    {
+      "id": "fp-mul-steps",
+      "type": "multi",
+      "topic": "Floating-point arithmetic",
+      "q": "Which steps belong to floating-point **multiplication**?",
+      "correct": ["XOR the sign bits", "Multiply the mantissas", "Normalize and round the result"],
+      "wrong": ["Shift one mantissa until the exponents match", "Compare the exponents to find the smaller one"],
+      "explain": "Alignment is needed only for addition and subtraction."
+    },
+    {
+      "id": "int-to-float-15335",
+      "type": "fill",
+      "topic": "Integer and real conversion",
+      "q": "15335 = 11101111100111 in binary. Normalized it is 1.1101111100111 × $2^e$ with e = ___, and the single-precision stored exponent is ___.",
+      "blanks": [{"number": 13}, {"number": 140}],
+      "explain": "The leading 1 is in bit position 13, and 13 + 127 = 140."
+    },
+    {
+      "id": "float-to-int-truncate",
+      "type": "mcq",
+      "topic": "Integer and real conversion",
+      "q": "10.625 is stored as 1.010101 × $2^3$. What integer results if the fraction is dropped?",
+      "correct": "10",
+      "wrong": ["11", "8", "13"],
+      "explain": "Moving the point 3 places right gives 1010.101, and the integer part 1010 is 10."
+    },
+    {
+      "id": "float-to-int-bits",
+      "type": "fill",
+      "topic": "Integer and real conversion",
+      "q": "41470000 in single precision has an actual exponent of 3 and the mantissa 1.1000111. Its value is ___, and truncating it to an integer gives ___.",
+      "blanks": [{"number": 12.4375}, {"number": 12}],
+      "explain": "1.1000111 × $2^3$ = 1100.0111 = 12.4375. The fraction is dropped."
+    },
+    {
+      "id": "integer-precision-loss",
+      "type": "mcq",
+      "topic": "Integer and real conversion",
+      "q": "Why can single precision not store $2^{24} + 1$ exactly?",
+      "correct": "It needs 25 significant bits, but only 24 are available",
+      "wrong": ["Its exponent is larger than the field can hold", "Its value is larger than the largest single number", "It has a fraction that repeats in binary"],
+      "explain": "There are 23 stored bits plus the hidden 1. $2^{24}+1$ is rounded to $2^{24}$."
+    },
+    {
+      "id": "exact-in-binary",
+      "type": "multi",
+      "topic": "Integer and real conversion",
+      "q": "Which decimal fractions can be written exactly in binary?",
+      "correct": ["3/4", "5/8", "7/8"],
+      "wrong": ["1/10", "1/5", "1/3"],
+      "explain": "Only fractions of the form $x/2^k$ end in binary. 1/10, 1/5 and 1/3 repeat forever."
+    },
+    {
+      "id": "float-to-int-steps",
+      "type": "match",
+      "topic": "Integer and real conversion",
+      "q": "Match each step of a floating-point to integer conversion to its purpose.",
+      "pairs": [["Subtract the bias", "Finds the actual exponent"], ["Restore the leading 1", "Rebuilds the full significand"], ["Shift the binary point", "Applies the exponent"], ["Truncate or round", "Removes the fraction"]],
+      "explain": "These steps run in this order. The sign is applied to the result."
+    }
+  ]
+}
