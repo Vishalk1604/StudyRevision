@@ -1,0 +1,566 @@
+{
+  "title": "Roots of Nonlinear Equations",
+  "sources": [
+    "Module 1/Module 1 - Notes.pdf",
+    "Module 1/Newton-Raphson and Differentiation Formulas.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Notes.pdf",
+    "Past Papers/2026-12-16 CAT-1 (A11+A12).pdf"
+  ],
+  "questions": [
+    {
+      "id": "transcendental-equations",
+      "type": "multi",
+      "topic": "Roots and intervals",
+      "q": "Which of these equations are transcendental?",
+      "correct": ["$x\\sin x = 1$", "$x\\log_{10}x = 1.2$", "$\\cos x = xe^x$"],
+      "wrong": ["$x^3-4x-9=0$", "$x^4-x=10$", "$x^3+x^2-100=0$"],
+      "explain": "Transcendental equations contain functions such as $e^x$, $\\log x$ or $\\sin x$. The others are polynomial, so they are algebraic."
+    },
+    {
+      "id": "ivt-conditions",
+      "type": "mcq",
+      "topic": "Roots and intervals",
+      "q": "What guarantees at least one real root of $f(x)=0$ in $(a,b)$?",
+      "correct": "$f$ is continuous on $[a,b]$ and $f(a)f(b)<0$",
+      "wrong": ["$f$ is continuous on $[a,b]$ and $f(a)f(b)>0$", "$f$ is differentiable on $[a,b]$ and $f'(a)f'(b)<0$", "$f$ is any function on $[a,b]$ with $f(a)f(b)<0$"],
+      "explain": "This is the Intermediate Value Theorem: a continuous function that changes sign must pass through zero. Both conditions are needed."
+    },
+    {
+      "id": "discontinuous-sign-change",
+      "type": "mcq",
+      "topic": "Roots and intervals",
+      "q": "$f(x)=\\frac{1}{x-1}$ has $f(0)<0$ and $f(2)>0$. What happens if bisection is applied on $[0,2]$?",
+      "correct": "It closes in on $x=1$, which is not a root",
+      "wrong": ["It converges to a root at $x=1$", "It converges to a root near $x=2$", "It cannot start because the signs are equal"],
+      "explain": "$f$ is discontinuous at $x=1$, so the Intermediate Value Theorem does not apply. The sign change marks a pole, not a root."
+    },
+    {
+      "id": "same-sign-endpoints",
+      "type": "mcq",
+      "topic": "Roots and intervals",
+      "q": "A continuous $f$ has $f(a)f(b)>0$. What can you conclude about roots in $(a,b)$?",
+      "correct": "Nothing definite: there may be none, or some",
+      "wrong": ["There is certainly no root", "There is exactly one root", "There is certainly a double root"],
+      "explain": "$x^2-3x+2$ on $[0,3]$ has value 2 at both ends but roots at 1 and 2. Equal signs do not rule roots out."
+    },
+    {
+      "id": "locate-interval",
+      "type": "mcq",
+      "topic": "Roots and intervals",
+      "q": "Which interval contains a real root of $x^3-2x-5=0$?",
+      "correct": "$(2,3)$",
+      "wrong": ["$(0,1)$", "$(1,2)$", "$(3,4)$"],
+      "explain": "$f(2)=-1$ and $f(3)=16$ have opposite signs, so a root lies between 2 and 3."
+    },
+    {
+      "id": "why-numerical",
+      "type": "multi",
+      "topic": "Roots and intervals",
+      "q": "Why are numerical methods used to solve $f(x)=0$?",
+      "correct": ["Transcendental equations usually have no exact solution formula", "Polynomials of degree 5 or more have no general formula in radicals", "They approximate a root to a chosen accuracy"],
+      "wrong": ["They always give the exact root in one step", "They work without any starting value or interval"],
+      "explain": "When no formula exists, we approximate the root step by step until the required accuracy is reached."
+    },
+    {
+      "id": "bisection-first-midpoints",
+      "type": "fill",
+      "topic": "Bisection",
+      "q": "Bisection on $x^3-4x-9=0$ starts with $[2,3]$. The first midpoint is ___ and the second midpoint is ___.",
+      "blanks": [{"number": 2.5}, {"number": 2.75}],
+      "explain": "$f(2.5)=-3.375<0$ and $f(3)>0$, so the root is in $[2.5,3]$ and the next midpoint is 2.75."
+    },
+    {
+      "id": "bisection-new-interval",
+      "type": "mcq",
+      "topic": "Bisection",
+      "q": "In bisection $c$ is the midpoint of $[a,b]$ and $f(c)f(b)<0$. What is the next interval?",
+      "correct": "$[c,b]$",
+      "wrong": ["$[a,c]$", "$[a,b]$", "$[\\frac{a+c}{2},c]$"],
+      "explain": "The sign change is between $c$ and $b$, so the root is there and $a$ is replaced by $c$."
+    },
+    {
+      "id": "bisection-iterations-formula",
+      "type": "mcq",
+      "topic": "Bisection",
+      "q": "Which condition gives the number of bisection steps $n$ needed for a tolerance $\\varepsilon$ on $[a,b]$?",
+      "correct": "$n\\ge\\frac{\\log(b-a)-\\log\\varepsilon}{\\log 2}$",
+      "wrong": ["$n\\ge\\frac{\\log(b-a)+\\log\\varepsilon}{\\log 2}$", "$n\\ge\\frac{\\log 2}{\\log(b-a)-\\log\\varepsilon}$", "$n\\ge\\frac{b-a}{2\\varepsilon}$"],
+      "explain": "After $n$ steps the error is at most $\\frac{b-a}{2^n}$. Setting this $\\le\\varepsilon$ and taking logs gives the formula."
+    },
+    {
+      "id": "bisection-iterations-count",
+      "type": "fill",
+      "topic": "Bisection",
+      "q": "The minimum number of bisection iterations for a root of $x^3+3x-5=0$ in $[1,2]$ with tolerance $10^{-4}$ is ___.",
+      "blanks": [{"number": 14}],
+      "explain": "$n\\ge\\frac{4}{\\log_{10}2}=13.29$, and $n$ must be a whole number, so round up to 14."
+    },
+    {
+      "id": "bisection-n-depends-on",
+      "type": "mcq",
+      "topic": "Bisection",
+      "q": "What does the number of bisection iterations for a given accuracy depend on?",
+      "correct": "Only the interval length and the tolerance",
+      "wrong": ["Only the degree of the equation", "The slope of $f$ at the root", "The values of $f$ at the two ends"],
+      "explain": "The error bound $\\frac{b-a}{2^n}$ does not contain $f$ at all."
+    },
+    {
+      "id": "bisection-extra-steps",
+      "type": "fill",
+      "topic": "Bisection",
+      "q": "Halving the length of the starting interval saves ___ bisection step. Gaining 3 more correct decimal places costs about ___ more steps.",
+      "blanks": [["1", "one"], ["10", "ten"]],
+      "explain": "Each step halves the error bound, and $\\log_2 1000\\approx 9.97$."
+    },
+    {
+      "id": "bisection-xlogx",
+      "type": "mcq",
+      "topic": "Bisection",
+      "q": "For $f(x)=x\\log_{10}x-1.2$ on $[2,3]$, the first midpoint is 2.5. Which interval comes next?",
+      "correct": "$[2.5,3]$",
+      "wrong": ["$[2,2.5]$", "$[2.25,2.5]$", "$[2,3]$"],
+      "explain": "$f(2.5)=0.9949-1.2=-0.205$ is negative and $f(3)=0.231$ is positive, so the root (2.7406) is in $[2.5,3]$."
+    },
+    {
+      "id": "bisection-xsinx",
+      "type": "fill",
+      "topic": "Bisection",
+      "q": "For $f(x)=x\\sin x-1$ (radians), $f(1.0625)=-0.0718$ and $f(1.125)=0.0151$. The next bisection midpoint is ___.",
+      "blanks": [{"number": 1.09375, "tolerance": 0.0001}],
+      "explain": "The signs differ, so the root lies between them: $\\frac{1.0625+1.125}{2}=1.09375$."
+    },
+    {
+      "id": "bisection-double-root",
+      "type": "mcq",
+      "topic": "Bisection",
+      "q": "Why can bisection not find the root of $(x-2)^2=0$?",
+      "correct": "The curve touches the axis without changing sign",
+      "wrong": ["The function is not continuous at $x=2$", "The derivative does not exist at $x=2$", "The equation has no real root"],
+      "explain": "$(x-2)^2\\ge 0$ everywhere, so no interval has $f(a)f(b)<0$. Bisection needs a root of odd multiplicity."
+    },
+    {
+      "id": "bisection-true",
+      "type": "multi",
+      "topic": "Bisection",
+      "q": "Which statements about the bisection method are true?",
+      "correct": ["Its error bound halves at every step", "Its convergence is linear", "It always converges for a continuous $f$ with a sign change", "It is often used to find a starting value for a faster method"],
+      "wrong": ["It needs the derivative of $f$", "Its actual error must fall at every step"],
+      "explain": "Bisection is slow but reliable. Only the bound is sure to halve: the actual error can rise for a step when a midpoint was already close to the root."
+    },
+    {
+      "id": "bisection-cubic-root",
+      "type": "fill",
+      "topic": "Bisection",
+      "q": "The root of $x^3-4x-9=0$ between 2 and 3, correct to three decimal places, is ___.",
+      "blanks": [{"number": 2.707, "tolerance": 0.0006}],
+      "explain": "Repeated bisection of $[2,3]$ settles on 2.7065, which rounds to 2.707."
+    },
+    {
+      "id": "secant-formula",
+      "type": "mcq",
+      "topic": "Secant",
+      "q": "Which is the secant method formula?",
+      "correct": "$x_{n+1}=x_n-\\frac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$",
+      "wrong": ["$x_{n+1}=x_n-\\frac{f(x_n)-f(x_{n-1})}{f(x_n)(x_n-x_{n-1})}$", "$x_{n+1}=x_n+\\frac{f(x_n)(x_n-x_{n-1})}{f(x_n)-f(x_{n-1})}$", "$x_{n+1}=x_n-\\frac{f(x_n)(x_n-x_{n-1})}{f(x_n)+f(x_{n-1})}$"],
+      "explain": "It is Newton's formula with $f'(x_n)$ replaced by the slope $\\frac{f(x_n)-f(x_{n-1})}{x_n-x_{n-1}}$."
+    },
+    {
+      "id": "secant-geometry",
+      "type": "mcq",
+      "topic": "Secant",
+      "q": "Geometrically, what is $x_{n+1}$ in the secant method?",
+      "correct": "Where the line through the last two points on the curve meets the $x$-axis",
+      "wrong": ["Where the tangent at the last point on the curve meets the $x$-axis", "The midpoint between the last two approximations on the $x$-axis", "Where the line through the last two points meets the line $y=x$"],
+      "explain": "The chord through $(x_{n-1},f(x_{n-1}))$ and $(x_n,f(x_n))$ stands in for the curve, and its zero is the next estimate."
+    },
+    {
+      "id": "secant-quadratic",
+      "type": "fill",
+      "topic": "Secant",
+      "q": "For $x^2-4x-10=0$ with $x_0=5$ and $x_1=6$, the secant method gives $x_2=$ ___ (3 decimals). The root to three decimals is ___.",
+      "blanks": [{"number": 5.714, "tolerance": 0.001}, {"number": 5.742, "tolerance": 0.0006}],
+      "explain": "$f(5)=-5$ and $f(6)=2$, so $x_2=6-\\frac{2(1)}{7}=5.714$. The exact root is $2+\\sqrt{14}=5.7417$."
+    },
+    {
+      "id": "secant-cubic-x2",
+      "type": "fill",
+      "topic": "Secant",
+      "q": "For $x^3-2x-5=0$ with $x_0=2$ and $x_1=3$, the first secant step gives $x_2=$ ___ (4 decimals).",
+      "blanks": [{"number": 2.0588, "tolerance": 0.0003}],
+      "explain": "$f(2)=-1$, $f(3)=16$, so $x_2=3-\\frac{16(3-2)}{16-(-1)}=3-\\frac{16}{17}=2.0588$."
+    },
+    {
+      "id": "secant-cosx",
+      "type": "fill",
+      "topic": "Secant",
+      "q": "For $\\cos x=xe^x$ with $x_0=0$ and $x_1=1$, take $f(x)=\\cos x-xe^x$. The secant method gives $x_2=$ ___ (4 decimals), and the root to four decimals is ___.",
+      "blanks": [{"number": 0.3147, "tolerance": 0.0003}, {"number": 0.5178, "tolerance": 0.0001}],
+      "explain": "$f(0)=1$ and $f(1)=-2.17798$, so $x_2=1-\\frac{2.17798}{3.17798}=0.3147$. The iterates settle at 0.51776."
+    },
+    {
+      "id": "secant-points-kept",
+      "type": "mcq",
+      "topic": "Secant",
+      "q": "Which two points does the secant method use for the next step?",
+      "correct": "The latest two, whatever their signs",
+      "wrong": ["The two that bracket the root", "The latest one and the first one", "The two with the smallest $|f|$ so far"],
+      "explain": "Keeping the latest two makes it fast. Keeping a bracket instead gives regula falsi."
+    },
+    {
+      "id": "secant-vs-regula-falsi",
+      "type": "mcq",
+      "topic": "Secant",
+      "q": "Secant and regula falsi share a formula. How do they differ?",
+      "correct": "Regula falsi keeps the root bracketed; secant may not",
+      "wrong": ["Secant keeps the root bracketed; regula falsi may not", "Regula falsi needs the derivative; secant does not", "Regula falsi converges faster; secant is only linear"],
+      "explain": "The bracket makes regula falsi always converge, but only linearly. Secant is faster but may diverge."
+    },
+    {
+      "id": "secant-breakdown",
+      "type": "mcq",
+      "topic": "Secant",
+      "q": "When does a secant step break down?",
+      "correct": "When $f(x_n)=f(x_{n-1})$",
+      "wrong": ["When $f(x_n)f(x_{n-1})<0$", "When $f'(x_n)$ is unknown", "When $x_0$ and $x_1$ do not bracket the root"],
+      "explain": "The denominator becomes zero because the secant line is parallel to the $x$-axis. For $x^2-4$ with $x_0=-1$, $x_1=1$ it fails at once."
+    },
+    {
+      "id": "secant-vs-newton",
+      "type": "multi",
+      "topic": "Secant",
+      "q": "Which statements correctly compare the secant method with Newton-Raphson?",
+      "correct": ["Secant does not need $f'$", "Secant needs two starting values and Newton needs one", "Secant needs one new value of $f$ per step"],
+      "wrong": ["Secant has a higher order of convergence", "Secant is guaranteed to converge and Newton is not"],
+      "explain": "Secant saves the derivative at the cost of a lower order (1.618 against 2). Neither is guaranteed to converge."
+    },
+    {
+      "id": "relative-error",
+      "type": "fill",
+      "topic": "Secant",
+      "q": "If successive approximations are $x_i=2.0$ and $x_{i+1}=2.5$, the absolute relative approximate error is ___ %.",
+      "blanks": [{"number": 20}],
+      "explain": "$|\\varepsilon_a|=\\left|\\frac{x_{i+1}-x_i}{x_{i+1}}\\right|\\times100=\\frac{0.5}{2.5}\\times100=20$. Divide by the new value, not the old one."
+    },
+    {
+      "id": "fixed-point-condition",
+      "type": "mcq",
+      "topic": "Fixed point iteration",
+      "q": "When does $x_{n+1}=\\varphi(x_n)$ converge for a start close to the root?",
+      "correct": "When $|\\varphi'(x)|<1$ near the root",
+      "wrong": ["When $|\\varphi'(x)|>1$ near the root", "When $\\varphi(x)<1$ near the root", "When $\\varphi'(x)\\ne 0$ near the root"],
+      "explain": "The error satisfies $\\varepsilon_{n+1}\\approx\\varphi'(\\alpha)\\varepsilon_n$, so it shrinks only if $|\\varphi'|<1$."
+    },
+    {
+      "id": "fixed-point-modulus",
+      "type": "mcq",
+      "topic": "Fixed point iteration",
+      "q": "A student writes the convergence condition as $\\varphi'(x)<1$. What is wrong?",
+      "correct": "The modulus is missing: $\\varphi'=-5$ passes but diverges",
+      "wrong": ["The sign is reversed: it should be $\\varphi'(x)>1$", "It should use $\\varphi(x)$ in place of its derivative", "Nothing: the condition is complete as written"],
+      "explain": "A slope of $-5$ multiplies the size of the error by 5 each step. The condition is $|\\varphi'(x)|<1$."
+    },
+    {
+      "id": "fixed-point-choose-form",
+      "type": "mcq",
+      "topic": "Fixed point iteration",
+      "q": "Which rearrangement of $x^3-2x-5=0$ converges to the root near 2.09?",
+      "correct": "$x=(2x+5)^{1/3}$",
+      "wrong": ["$x=\\frac{x^3-5}{2}$", "$x=x^3-x-5$", "$x=\\frac{5}{x^2-2}$"],
+      "explain": "For $(2x+5)^{1/3}$ the slope on $[2,3]$ is at most 0.154. The other forms have $|\\varphi'|>1$ at the root."
+    },
+    {
+      "id": "fixed-point-cubic",
+      "type": "fill",
+      "topic": "Fixed point iteration",
+      "q": "Using $x_{n+1}=(2x_n+5)^{1/3}$ with $x_0=2$, $x_1=$ ___ (3 decimals), and the root correct to three decimals is ___.",
+      "blanks": [{"number": 2.08, "tolerance": 0.001}, {"number": 2.095, "tolerance": 0.0006}],
+      "explain": "$x_1=9^{1/3}=2.0801$. The iterates 2.0924, 2.0942, 2.0945 settle at 2.09455."
+    },
+    {
+      "id": "fixed-point-xex",
+      "type": "mcq",
+      "topic": "Fixed point iteration",
+      "q": "For $xe^x=1$ (root 0.5671), which form should you iterate?",
+      "correct": "$x=e^{-x}$, since $|\\varphi'|=0.567$ at the root",
+      "wrong": ["$x=-\\ln x$, since $|\\varphi'|=0.567$ at the root", "$x=-\\ln x$, since $|\\varphi'|=1.76$ at the root", "$x=e^{-x}$, since $|\\varphi'|=1.76$ at the root"],
+      "explain": "The two forms are inverses, so their slopes are reciprocals: 0.567 converges and $1/0.567=1.76$ diverges."
+    },
+    {
+      "id": "fixed-point-xex-steps",
+      "type": "fill",
+      "topic": "Fixed point iteration",
+      "q": "Iterating $x_{n+1}=e^{-x_n}$ from $x_0=1$ gives $x_1=$ ___ and $x_2=$ ___ (4 decimals).",
+      "blanks": [{"number": 0.3679, "tolerance": 0.0002}, {"number": 0.6922, "tolerance": 0.0003}],
+      "explain": "$x_1=e^{-1}=0.3679$ and $x_2=e^{-0.3679}=0.6922$. The values alternate around 0.5671 because $\\varphi'<0$."
+    },
+    {
+      "id": "fixed-point-behaviour",
+      "type": "match",
+      "topic": "Fixed point iteration",
+      "q": "Match the slope of $\\varphi$ near the root to the behaviour of the iteration.",
+      "pairs": [["$0<\\varphi'<1$", "Converges from one side (staircase)"], ["$-1<\\varphi'<0$", "Converges on alternating sides (spiral)"], ["$|\\varphi'|>1$", "Diverges"], ["$\\varphi'(\\alpha)=0$", "Converges at least quadratically"], ["$|\\varphi'(\\alpha)|=1$", "Test is inconclusive"]],
+      "explain": "The error is multiplied by about $\\varphi'(\\alpha)$ each step: its size decides convergence and its sign decides the side."
+    },
+    {
+      "id": "fixed-point-geometry",
+      "type": "mcq",
+      "topic": "Fixed point iteration",
+      "q": "The roots of $x=\\varphi(x)$ are the intersections of $y=\\varphi(x)$ with which line?",
+      "correct": "$y=x$",
+      "wrong": ["$y=0$", "$x=0$", "$y=-x$"],
+      "explain": "At a fixed point the output equals the input, so the curve meets the line $y=x$."
+    },
+    {
+      "id": "fixed-point-best-form",
+      "type": "mcq",
+      "topic": "Fixed point iteration",
+      "q": "$x^2-x-2=0$ has root 2. Which form converges fastest to it?",
+      "correct": "$x=\\sqrt{x+2}$",
+      "wrong": ["$x=1+\\frac{2}{x}$", "$x=x^2-2$", "All converge at the same rate"],
+      "explain": "The slopes at 2 are 0.25 for $\\sqrt{x+2}$, $-0.5$ for $1+\\frac2x$ and 4 for $x^2-2$, which diverges. The smallest $|\\varphi'|$ is fastest."
+    },
+    {
+      "id": "fixed-point-name",
+      "type": "fill",
+      "topic": "Fixed point iteration",
+      "q": "Fixed point iteration is also called the method of successive ___, and it needs ___ starting value(s).",
+      "blanks": [["approximation", "approximations"], ["1", "one"]],
+      "explain": "Each value $x_n=\\varphi(x_{n-1})$ is a better approximation built from the previous one."
+    },
+    {
+      "id": "newton-tangent-name",
+      "type": "fill",
+      "topic": "Newton-Raphson",
+      "q": "Newton-Raphson is also called the ___ method, because $x_{n+1}$ is where that line at $(x_n,f(x_n))$ meets the ___-axis.",
+      "blanks": [["tangent"], ["x"]],
+      "explain": "Putting $y=0$ in $y=f(x_n)+f'(x_n)(x-x_n)$ gives $x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}$."
+    },
+    {
+      "id": "newton-derivation",
+      "type": "mcq",
+      "topic": "Newton-Raphson",
+      "q": "In the Taylor series derivation of Newton-Raphson, which step gives $h=-\\frac{f(x_0)}{f'(x_0)}$?",
+      "correct": "Dropping terms in $h^2$ and higher from $f(x_0+h)=0$",
+      "wrong": ["Dropping the term in $h$ from $f(x_0+h)=0$", "Setting $f'(x_0+h)=0$ and solving for $h$", "Replacing $f'(x_0)$ by the slope of a chord"],
+      "explain": "With $h$ small, $f(x_0)+hf'(x_0)=0$ remains, and then $x_1=x_0+h$."
+    },
+    {
+      "id": "newton-cubic",
+      "type": "fill",
+      "topic": "Newton-Raphson",
+      "q": "For $x^3-3x-5=0$ with $x_0=2$, Newton-Raphson gives $x_1=$ ___ (4 decimals), and the root to three decimals is ___.",
+      "blanks": [{"number": 2.3333, "tolerance": 0.0005}, {"number": 2.279, "tolerance": 0.0006}],
+      "explain": "$x_1=2-\\frac{-3}{9}=2.3333$. Then $x_2=2.2806$ and $x_3=2.2790$."
+    },
+    {
+      "id": "newton-xlogx",
+      "type": "fill",
+      "topic": "Newton-Raphson",
+      "q": "For $x\\log_{10}x=1.2$ with $x_0=2.5$, Newton-Raphson gives $x_1=$ ___ and the root is ___ (3 decimals each).",
+      "blanks": [{"number": 2.747, "tolerance": 0.001}, {"number": 2.741, "tolerance": 0.0006}],
+      "explain": "$f(2.5)=-0.20515$ and $f'(2.5)=\\log_{10}2.5+0.43429=0.83223$, so $x_1=2.7465$. The next step gives 2.7406."
+    },
+    {
+      "id": "newton-xlogx-derivative",
+      "type": "mcq",
+      "topic": "Newton-Raphson",
+      "q": "What is $f'(x)$ for $f(x)=x\\log_{10}x-1.2$?",
+      "correct": "$\\log_{10}x+0.4343$",
+      "wrong": ["$\\log_{10}x+1$", "$\\log_{10}x+2.3026$", "$\\frac{0.4343}{x}$"],
+      "explain": "By the product rule the second term is $x\\cdot\\frac{\\log_{10}e}{x}=0.4343$. Adding 1 would be right only for $x\\ln x$."
+    },
+    {
+      "id": "newton-worked",
+      "type": "fill",
+      "topic": "Newton-Raphson",
+      "q": "For $x^3-x-2=0$ with $x_0=1.5$, Newton-Raphson gives $x_1=$ ___ (4 decimals).",
+      "blanks": [{"number": 1.5217, "tolerance": 0.0002}],
+      "explain": "$f(1.5)=-0.125$ and $f'(1.5)=5.75$, so $x_1=1.5+\\frac{0.125}{5.75}=1.5217$."
+    },
+    {
+      "id": "newton-special-formulas",
+      "type": "match",
+      "topic": "Newton-Raphson",
+      "q": "Match each quantity to its Newton-Raphson formula for $x_{n+1}$.",
+      "pairs": [["$\\sqrt{N}$", "$\\frac12\\left(x_n+\\frac{N}{x_n}\\right)$"], ["$\\frac1N$", "$x_n(2-Nx_n)$"], ["$N^{1/3}$", "$\\frac13\\left(2x_n+\\frac{N}{x_n^2}\\right)$"], ["$\\left(\\frac1N\\right)^{1/3}$", "$\\frac13\\left(2x_n+\\frac{1}{Nx_n^2}\\right)$"]],
+      "extra": ["$x_n(2+Nx_n)$"],
+      "explain": "Use $x^2-N$, $\\frac1x-N$, $x^3-N$ and $x^3-\\frac1N$ as $f(x)$ and simplify."
+    },
+    {
+      "id": "newton-cube-root-17",
+      "type": "fill",
+      "topic": "Newton-Raphson",
+      "q": "Finding $17^{1/3}$ by Newton-Raphson with $x_0=2$ gives $x_1=$ ___.",
+      "blanks": [{"number": 2.75, "tolerance": 0.001}],
+      "explain": "$x_1=\\frac13\\left(2(2)+\\frac{17}{4}\\right)=\\frac{8.25}{3}=2.75$. The limit is 2.5713."
+    },
+    {
+      "id": "newton-two-roots",
+      "type": "fill",
+      "topic": "Newton-Raphson",
+      "q": "$x^4-x=10$ has two real roots. To four decimals, Newton-Raphson from $x_0=2$ gives ___ and from $x_0=-2$ gives ___.",
+      "blanks": [{"number": 1.8556, "tolerance": 0.0002}, {"number": -1.6975, "tolerance": 0.0002}],
+      "explain": "$f(1)f(2)<0$ and $f(-2)f(-1)<0$. Starting in each interval with $f'(x)=4x^3-1$ leads to its own root."
+    },
+    {
+      "id": "newton-failure",
+      "type": "multi",
+      "topic": "Newton-Raphson",
+      "q": "In which situations can Newton-Raphson fail or slow down?",
+      "correct": ["$f'(x_n)=0$ at some step", "$x_0$ is far from the root", "The iterates fall into a cycle", "The root is a multiple root"],
+      "wrong": ["$f(x_0)$ is negative", "$f$ is a linear function"],
+      "explain": "A horizontal tangent gives division by zero, a poor start or a cycle prevents convergence, and a multiple root makes it linear. For a linear $f$ it needs one step."
+    },
+    {
+      "id": "newton-cycle",
+      "type": "mcq",
+      "topic": "Newton-Raphson",
+      "q": "Newton-Raphson is applied to $x^3-2x+2=0$ from $x_0=0$. What are the iterates?",
+      "correct": "They cycle: 0, 1, 0, 1, …",
+      "wrong": ["They converge quickly to 1", "They stop because $f'(0)=0$", "They grow without limit"],
+      "explain": "$x_1=0-\\frac{2}{-2}=1$ and $x_2=1-\\frac{1}{1}=0$, so the values repeat."
+    },
+    {
+      "id": "newton-condition",
+      "type": "mcq",
+      "topic": "Newton-Raphson",
+      "q": "Which condition near the root ensures that Newton-Raphson converges?",
+      "correct": "$|f(x)f''(x)|<|f'(x)|^2$",
+      "wrong": ["$|f(x)f'(x)|<|f''(x)|^2$", "$|f(x)f''(x)|>|f'(x)|^2$", "$|f'(x)f''(x)|<|f(x)|^2$"],
+      "explain": "Here $\\varphi=x-\\frac{f}{f'}$ has $\\varphi'=\\frac{ff''}{(f')^2}$, and fixed point theory needs $|\\varphi'|<1$."
+    },
+    {
+      "id": "newton-multiple-root",
+      "type": "mcq",
+      "topic": "Newton-Raphson",
+      "q": "Which formula restores fast convergence at a root of multiplicity $m$?",
+      "correct": "$x_{n+1}=x_n-m\\frac{f(x_n)}{f'(x_n)}$",
+      "wrong": ["$x_{n+1}=x_n-\\frac{f(x_n)}{m\\,f'(x_n)}$", "$x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}-m$", "$x_{n+1}=m\\,x_n-\\frac{f(x_n)}{f'(x_n)}$"],
+      "explain": "Ordinary Newton is only linear there, with factor $\\frac12$ for a double root. Multiplying the step by $m$ makes it quadratic again."
+    },
+    {
+      "id": "newton-cube-root-function",
+      "type": "mcq",
+      "topic": "Newton-Raphson",
+      "q": "For $f(x)=x^{1/3}$, Newton-Raphson simplifies to $x_{n+1}=-2x_n$. What follows?",
+      "correct": "It diverges for every $x_0\\ne0$",
+      "wrong": ["It converges slowly to 0", "It converges only if $|x_0|<1$", "It cycles between two values"],
+      "explain": "The distance from the root doubles at each step, because the tangent at the root is vertical."
+    },
+    {
+      "id": "newton-complex",
+      "type": "mcq",
+      "topic": "Newton-Raphson",
+      "q": "$f$ has real coefficients. How can Newton-Raphson reach a complex root?",
+      "correct": "By starting from a complex $x_0$",
+      "wrong": ["By starting from a large real $x_0$", "By starting where $f'(x_0)=0$", "It cannot find complex roots"],
+      "explain": "A real $x_0$ gives only real iterates, so a complex start is needed."
+    },
+    {
+      "id": "method-orders",
+      "type": "match",
+      "topic": "Order of convergence",
+      "q": "Match each method to its convergence for a simple root.",
+      "pairs": [["Bisection", "Order 1, factor $\\frac12$"], ["Fixed point iteration", "Order 1, factor $|\\varphi'(\\alpha)|$"], ["Secant", "Order 1.618"], ["Newton-Raphson", "Order 2"]],
+      "extra": ["Order 3"],
+      "explain": "1.618 is $\\frac{1+\\sqrt5}{2}$. It lies between linear and quadratic, so secant is called superlinear."
+    },
+    {
+      "id": "order-definition",
+      "type": "mcq",
+      "topic": "Order of convergence",
+      "q": "With $\\varepsilon_n=x_n-\\alpha$, what does order of convergence $p$ mean?",
+      "correct": "$|\\varepsilon_{n+1}|\\approx C|\\varepsilon_n|^p$",
+      "wrong": ["$|\\varepsilon_{n+1}|\\approx C\\,p\\,|\\varepsilon_n|$", "$|\\varepsilon_{n+1}|\\approx |\\varepsilon_n|^{1/p}$", "$|\\varepsilon_{n}|\\approx C|\\varepsilon_{n+1}|^p$"],
+      "explain": "$C$ is the asymptotic error constant. A larger $p$ means the error falls much faster close to the root."
+    },
+    {
+      "id": "order-from-errors",
+      "type": "fill",
+      "topic": "Order of convergence",
+      "q": "Errors of 0.1, 0.01, 0.0001 indicate convergence of order ___. Errors of 0.1, 0.05, 0.025 indicate order ___.",
+      "blanks": [["2", "two"], ["1", "one"]],
+      "explain": "Use $p\\approx\\frac{\\log(\\varepsilon_{n+2}/\\varepsilon_{n+1})}{\\log(\\varepsilon_{n+1}/\\varepsilon_n)}$: this is $\\frac{-2}{-1}=2$, then 1."
+    },
+    {
+      "id": "newton-error-relation",
+      "type": "mcq",
+      "topic": "Order of convergence",
+      "q": "For Newton-Raphson at a simple root $\\alpha$, what is $\\varepsilon_{n+1}$ approximately?",
+      "correct": "$\\frac{f''(\\alpha)}{2f'(\\alpha)}\\varepsilon_n^2$",
+      "wrong": ["$\\frac{f'(\\alpha)}{2f''(\\alpha)}\\varepsilon_n^2$", "$\\frac{f''(\\alpha)}{2f'(\\alpha)}\\varepsilon_n$", "$\\frac{f(\\alpha)}{f'(\\alpha)}\\varepsilon_n^2$"],
+      "explain": "The Taylor expansion cancels the first-order term, leaving the square of the error. Correct decimals roughly double at each step."
+    },
+    {
+      "id": "newton-as-fixed-point",
+      "type": "mcq",
+      "topic": "Order of convergence",
+      "q": "Seen as fixed point iteration, why is Newton-Raphson faster than linear at a simple root?",
+      "correct": "$\\varphi'(\\alpha)=0$, so the linear error term vanishes",
+      "wrong": ["$\\varphi'(\\alpha)=1$, so the error stays constant", "$\\varphi''(\\alpha)=0$, so the quadratic term vanishes", "$\\varphi(\\alpha)=0$, so the root is found at once"],
+      "explain": "$\\varphi'(\\alpha)=\\frac{f(\\alpha)f''(\\alpha)}{f'(\\alpha)^2}=0$ because $f(\\alpha)=0$."
+    },
+    {
+      "id": "order-derivation-sqrt",
+      "type": "mcq",
+      "topic": "Order of convergence",
+      "q": "$x_{n+1}=\\frac{x_n}{2}+\\frac{a}{x_n}$ with $a>0$, $x_0>0$. What is its limit and order?",
+      "correct": "$\\sqrt{2a}$, order 2",
+      "wrong": ["$a\\sqrt2$, order 2", "$\\sqrt{2a}$, order 1", "$\\sqrt{a}$, order 2"],
+      "explain": "At the limit $\\xi=\\frac{\\xi}{2}+\\frac a\\xi$, so $\\xi^2=2a$. The error obeys $\\varepsilon_{n+1}\\approx\\frac{\\varepsilon_n^2}{2\\xi}$, which is quadratic."
+    },
+    {
+      "id": "method-requirements",
+      "type": "match",
+      "topic": "Comparing methods",
+      "q": "Match each method to what it needs at the start.",
+      "pairs": [["Bisection", "Two values with opposite signs of $f$"], ["Secant", "Any two values near the root"], ["Newton-Raphson", "One value, and $f'$"], ["Fixed point iteration", "One value, and a form $x=\\varphi(x)$"]],
+      "explain": "Only bisection needs a bracket, and only Newton-Raphson uses $f'$ in its formula."
+    },
+    {
+      "id": "values-only-machine",
+      "type": "mcq",
+      "topic": "Comparing methods",
+      "q": "A machine returns values of $f$ but no formula. Which plan combines safety and speed?",
+      "correct": "Bisection for a small bracket, then secant",
+      "wrong": ["Newton-Raphson for speed, then bisection", "Newton-Raphson from the start to the end", "Bisection from the start to the end"],
+      "explain": "Newton is ruled out because $f'$ is unavailable. Bisection is safe, and secant then converges with order 1.618 from values alone."
+    },
+    {
+      "id": "small-residual",
+      "type": "mcq",
+      "topic": "Comparing methods",
+      "q": "Is a very small $|f(x_n)|$ proof that $x_n$ is close to the root?",
+      "correct": "No, a flat curve can hide a large error",
+      "wrong": ["Yes, whenever $f$ is continuous", "Yes, whenever $f$ is a polynomial", "No, because $f(x_n)$ is always small"],
+      "explain": "For $f=(x-1)^4$ at $x=1.1$, $f=10^{-4}$ while the error is 0.1. Check $|x_{n+1}-x_n|$ as well."
+    },
+    {
+      "id": "derivative-pairs",
+      "type": "match",
+      "topic": "Derivatives for Newton",
+      "q": "Match each function to its derivative.",
+      "pairs": [["$\\tan x$", "$\\sec^2x$"], ["$a^x$", "$a^x\\ln a$"], ["$\\log_a x$", "$\\frac{1}{x\\ln a}$"], ["$\\arctan x$", "$\\frac{1}{1+x^2}$"], ["$\\cot x$", "$-\\csc^2x$"]],
+      "extra": ["$\\frac{1}{\\sqrt{1-x^2}}$"],
+      "explain": "The spare option is the derivative of $\\arcsin x$. Angles must be in radians."
+    },
+    {
+      "id": "derivative-two-power",
+      "type": "mcq",
+      "topic": "Derivatives for Newton",
+      "q": "What is $\\frac{d}{dx}\\,2^{-x}$?",
+      "correct": "$-2^{-x}\\ln2$",
+      "wrong": ["$-x\\,2^{-x-1}$", "$2^{-x}\\ln2$", "$-2^{-x}$"],
+      "explain": "The variable is in the exponent, so use $a^x\\ln a$ with the chain rule factor $-1$, not the power rule."
+    },
+    {
+      "id": "derivative-cos-xex",
+      "type": "mcq",
+      "topic": "Derivatives for Newton",
+      "q": "For $f(x)=\\cos x-xe^x$, what is $f'(x)$?",
+      "correct": "$-\\sin x-e^x-xe^x$",
+      "wrong": ["$\\sin x-e^x-xe^x$", "$-\\sin x-xe^x$", "$-\\sin x-e^x+xe^x$"],
+      "explain": "By the product rule $(xe^x)'=e^x+xe^x$, and all of it is subtracted."
+    }
+  ]
+}

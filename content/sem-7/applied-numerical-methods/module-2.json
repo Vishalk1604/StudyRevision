@@ -1,0 +1,510 @@
+{
+  "title": "Systems of Linear Equations",
+  "sources": [
+    "Module 2/Module 2 - Notes.pdf",
+    "Module 2/Exercise 1.3 - Gauss-Jacobi and Gauss-Seidel (photo).jpeg",
+    "Modules 1-2 Combined/Modules 1-2 - Notes.pdf",
+    "Past Papers/2026-12-16 CAT-1 (A11+A12).pdf"
+  ],
+  "questions": [
+    {
+      "id": "system-forms",
+      "type": "match",
+      "topic": "Linear systems",
+      "q": "Match each matrix form to its description.",
+      "pairs": [["Augmented matrix", "Coefficients with the right-hand side as an extra column"], ["Row echelon form", "Leading 1s with zeros below them"], ["Reduced row echelon form", "Leading 1s with zeros above and below them"], ["Coefficient matrix", "$A$ in $AX=B$"]],
+      "explain": "Elimination works on the augmented matrix and turns it into one of the two echelon forms."
+    },
+    {
+      "id": "row-operations",
+      "type": "multi",
+      "topic": "Linear systems",
+      "q": "Which are elementary row operations?",
+      "correct": ["Interchanging two rows", "Multiplying a row by a non-zero constant", "Adding a multiple of one row to another row"],
+      "wrong": ["Multiplying a row by zero", "Squaring every entry of a row", "Adding a constant to every entry of a row"],
+      "explain": "These three operations change the equations without changing the solution."
+    },
+    {
+      "id": "swap-effects",
+      "type": "mcq",
+      "topic": "Linear systems",
+      "q": "What happens to the solution if you swap two rows, or two columns, of the coefficients?",
+      "correct": "Rows: no change. Columns: the unknowns change places",
+      "wrong": ["Rows: the unknowns change places. Columns: no change", "Rows: no change. Columns: no change", "Rows: the signs reverse. Columns: the unknowns change places"],
+      "explain": "Swapping rows only reorders the equations. Swapping columns reorders the unknowns, so they must be relabelled."
+    },
+    {
+      "id": "direct-vs-iterative",
+      "type": "multi",
+      "topic": "Linear systems",
+      "q": "Which statements describe direct methods such as Gauss elimination, rather than iterative methods?",
+      "correct": ["They finish in a known number of steps", "They need no initial guess", "Round-off error accumulates through the steps"],
+      "wrong": ["They repeat until the required accuracy is reached", "They are best for very large sparse systems"],
+      "explain": "Direct methods would be exact without rounding. Iterative methods start from a guess and stop at the chosen accuracy."
+    },
+    {
+      "id": "ge-goal",
+      "type": "mcq",
+      "topic": "Gauss elimination",
+      "q": "What form does Gauss elimination reach before the unknowns are found?",
+      "correct": "Upper triangular (row echelon) form",
+      "wrong": ["Diagonal (reduced row echelon) form", "Lower triangular form", "Symmetric form"],
+      "explain": "Zeros are made only below each pivot. The unknowns then come from back substitution."
+    },
+    {
+      "id": "ge-back-substitution",
+      "type": "fill",
+      "topic": "Gauss elimination",
+      "q": "After forward elimination, the unknowns are found by ___ substitution, starting from the ___ equation.",
+      "blanks": [["back", "backward"], ["last", "bottom"]],
+      "explain": "The last equation has one unknown. Its value is put into the equation above, and so on upward."
+    },
+    {
+      "id": "ge-multiplier",
+      "type": "mcq",
+      "topic": "Gauss elimination",
+      "q": "Which row operation makes the entry $a_{ik}$ below the pivot $a_{kk}$ zero?",
+      "correct": "$R_i\\to R_i-\\frac{a_{ik}}{a_{kk}}R_k$",
+      "wrong": ["$R_i\\to R_i-\\frac{a_{kk}}{a_{ik}}R_k$", "$R_i\\to R_i+\\frac{a_{ik}}{a_{kk}}R_k$", "$R_k\\to R_k-\\frac{a_{ik}}{a_{kk}}R_i$"],
+      "explain": "The new entry is $a_{ik}-\\frac{a_{ik}}{a_{kk}}a_{kk}=0$. The fraction $\\frac{a_{ik}}{a_{kk}}$ is the multiplier."
+    },
+    {
+      "id": "ge-solve-cat",
+      "type": "fill",
+      "topic": "Gauss elimination",
+      "q": "Solve by Gauss elimination:\n$2x+y+z=10$\n$3x+2y+3z=18$\n$x+4y+9z=16$\n$x=$ ___, $y=$ ___, $z=$ ___",
+      "blanks": [{"number": 7}, {"number": -9}, {"number": 5}],
+      "explain": "Elimination gives $-2z=-10$, then $\\frac12y+\\frac32z=3$, then $2x+y+z=10$. So $z=5$, $y=-9$, $x=7$."
+    },
+    {
+      "id": "ge-solve-swap",
+      "type": "fill",
+      "topic": "Gauss elimination",
+      "q": "Solve by Gauss elimination:\n$y+z=2$\n$2x+3z=5$\n$x+y+z=3$\n$x=$ ___, $y=$ ___, $z=$ ___",
+      "blanks": [{"number": 1}, {"number": 1}, {"number": 1}],
+      "explain": "The first pivot is zero, so swap the first two equations. The last row becomes $-\\frac32z=-\\frac32$, which gives $z=1$."
+    },
+    {
+      "id": "ge-first-step",
+      "type": "mcq",
+      "topic": "Gauss elimination",
+      "q": "The augmented matrix is $\\left[\\begin{array}{ccc|c}0 & 1 & 1 & 2\\\\2 & 0 & 3 & 5\\\\1 & 1 & 1 & 3\\end{array}\\right]$. What must be done first?",
+      "correct": "Interchange row 1 with a row whose first entry is not zero",
+      "wrong": ["Divide row 1 by its first entry to make the pivot 1", "Subtract row 1 from row 3 to clear the first column", "Interchange column 1 with column 4 of the matrix"],
+      "explain": "The entry in the pivot position is 0, and it cannot be used as a divisor."
+    },
+    {
+      "id": "ge-next-row",
+      "type": "fill",
+      "topic": "Gauss elimination",
+      "q": "For $\\left[\\begin{array}{ccc|c}2 & 1 & 1 & 10\\\\3 & 2 & 3 & 18\\end{array}\\right]$, the operation $R_2\\to R_2-\\frac32R_1$ makes the new second row 0, ___, ___, ___.",
+      "blanks": [{"number": 0.5}, {"number": 1.5}, {"number": 3}],
+      "explain": "$2-1.5=0.5$, $3-1.5=1.5$ and $18-15=3$. The right-hand side must be changed too."
+    },
+    {
+      "id": "ge-exercise",
+      "type": "fill",
+      "topic": "Gauss elimination",
+      "q": "Solve by Gauss elimination:\n$10x-2y+3z=23$\n$2x+10y-5z=-53$\n$3x-4y+10z=33$\n$x=$ ___, $y=$ ___, $z=$ ___",
+      "blanks": [{"number": 1}, {"number": -5}, {"number": 1}],
+      "explain": "Check in the first equation: $10+10+3=23$. The other two also hold."
+    },
+    {
+      "id": "ge-last-row",
+      "type": "match",
+      "topic": "Gauss elimination",
+      "q": "The last row after elimination of a $3\\times3$ system is shown. Match it to the number of solutions.",
+      "pairs": [["$[\\,0\\;\\;0\\;\\;0\\;|\\;5\\,]$", "No solution"], ["$[\\,0\\;\\;0\\;\\;0\\;|\\;0\\,]$, other pivots non-zero", "Infinitely many solutions"], ["$[\\,0\\;\\;0\\;\\;4\\;|\\;0\\,]$, other pivots non-zero", "Exactly one solution"]],
+      "extra": ["Exactly two solutions"],
+      "explain": "$0=5$ is impossible, $0=0$ leaves a free unknown, and $4z=0$ simply gives $z=0$. A linear system never has exactly two solutions."
+    },
+    {
+      "id": "ge-alpha-beta",
+      "type": "match",
+      "topic": "Gauss elimination",
+      "q": "Match the condition to the solutions of this system:\n$x-y+z=1$\n$x+y+z=3$\n$2x+3y+\\alpha z=\\beta$",
+      "pairs": [["$\\alpha\\ne2$, any $\\beta$", "Unique solution"], ["$\\alpha=2$, $\\beta\\ne7$", "No solution"], ["$\\alpha=2$, $\\beta=7$", "Infinitely many solutions"]],
+      "explain": "The last row reduces to $(\\alpha-2)z=\\beta-7$, so everything depends on whether each side is zero."
+    },
+    {
+      "id": "ge-determinant",
+      "type": "mcq",
+      "topic": "Gauss elimination",
+      "q": "Elimination without scaling rows used $s$ row swaps. What is $\\det A$?",
+      "correct": "$(-1)^s$ times the product of the pivots",
+      "wrong": ["$(-1)^s$ times the sum of the pivots", "The product of the pivots divided by $s$", "The product of the pivots, whatever $s$ is"],
+      "explain": "The determinant of a triangular matrix is the product of its diagonal, and each swap reverses the sign."
+    },
+    {
+      "id": "ge-parabola",
+      "type": "fill",
+      "topic": "Gauss elimination",
+      "q": "Fitting $f(x)=ax^2+bx+c$ through $(0.5,2)$, $(1,1)$ and $(4,8)$ by Gauss elimination gives $a=$ ___, $b=$ ___, $c=$ ___ (3 decimals).",
+      "blanks": [{"number": 1.238, "tolerance": 0.001}, {"number": -3.857, "tolerance": 0.001}, {"number": 3.619, "tolerance": 0.001}],
+      "explain": "The equations are $0.25a+0.5b+c=2$, $a+b+c=1$ and $16a+4b+c=8$. The exact values are $\\frac{26}{21}$, $-\\frac{27}{7}$, $\\frac{76}{21}$."
+    },
+    {
+      "id": "partial-pivoting",
+      "type": "mcq",
+      "topic": "Pivoting",
+      "q": "What does partial pivoting do before clearing column $k$?",
+      "correct": "Swaps in the row, from row $k$ down, with the largest $|a_{ik}|$",
+      "wrong": ["Swaps in the row, from row 1 down, with the largest $|a_{ik}|$", "Swaps in the row, from row $k$ down, with the smallest $|a_{ik}|$", "Swaps columns so that the largest entry of row $k$ comes first"],
+      "explain": "Only rows not yet used as pivot rows are compared, and the size is judged by absolute value."
+    },
+    {
+      "id": "pivoting-why",
+      "type": "mcq",
+      "topic": "Pivoting",
+      "q": "Why use pivoting even when no pivot is zero?",
+      "correct": "Tiny pivots give huge multipliers that magnify round-off",
+      "wrong": ["Tiny pivots make the system have no solution", "Swapping rows reduces the number of unknowns", "Swapping rows makes the matrix diagonally dominant"],
+      "explain": "In 3-digit arithmetic $0.0001x+y=1$, $x+y=2$ gives $x=0$ without pivoting, but the true $x$ is 1.0001."
+    },
+    {
+      "id": "pivoting-first-swap",
+      "type": "mcq",
+      "topic": "Pivoting",
+      "q": "Partial pivoting is used on $\\left[\\begin{array}{ccc|c}2 & 2 & 1 & 1\\\\4 & 2 & 3 & 2\\\\-1 & 1 & 1 & 3\\end{array}\\right]$. What is the first swap?",
+      "correct": "$R_1\\leftrightarrow R_2$",
+      "wrong": ["$R_1\\leftrightarrow R_3$", "$R_2\\leftrightarrow R_3$", "No swap is needed"],
+      "explain": "The largest absolute value in column 1 is 4, which is in row 2."
+    },
+    {
+      "id": "pivoting-second-swap",
+      "type": "mcq",
+      "topic": "Pivoting",
+      "q": "Column 1 has been cleared: $\\left[\\begin{array}{ccc|c}4 & 2 & 3 & 2\\\\0 & 1 & -\\frac12 & 0\\\\0 & \\frac32 & \\frac74 & \\frac72\\end{array}\\right]$. What does partial pivoting do next?",
+      "correct": "$R_2\\leftrightarrow R_3$",
+      "wrong": ["$R_1\\leftrightarrow R_2$", "$R_1\\leftrightarrow R_3$", "No swap, since the pivot 1 is not zero"],
+      "explain": "In column 2 from row 2 down, $\\frac32>1$. Pivoting is checked at every column, not only the first."
+    },
+    {
+      "id": "pivoting-solution",
+      "type": "fill",
+      "topic": "Pivoting",
+      "q": "Solve with partial pivoting:\n$2x_1+2x_2+x_3=1$\n$4x_1+2x_2+3x_3=2$\n$-x_1+x_2+x_3=3$\n$x_1=$ ___, $x_2=$ ___, $x_3=$ ___",
+      "blanks": [{"number": -0.9, "tolerance": 0.001}, {"number": 0.7, "tolerance": 0.001}, {"number": 1.4, "tolerance": 0.001}],
+      "explain": "The last row becomes $-\\frac53x_3=-\\frac73$, so $x_3=1.4$. Back substitution gives 0.7 and $-0.9$."
+    },
+    {
+      "id": "gj-difference",
+      "type": "mcq",
+      "topic": "Gauss-Jordan",
+      "q": "How does Gauss-Jordan differ from Gauss elimination?",
+      "correct": "It clears entries above and below each pivot",
+      "wrong": ["It clears entries only below each pivot", "It uses back substitution twice", "It starts from an initial approximation"],
+      "explain": "The result is $[I\\,|\\,x]$, so the solution is read off directly."
+    },
+    {
+      "id": "ge-vs-gj",
+      "type": "match",
+      "topic": "Gauss-Jordan",
+      "q": "Match each feature to the method.",
+      "pairs": [["Stops at upper triangular form", "Gauss elimination"], ["Reaches reduced row echelon form", "Gauss-Jordan"], ["Uses only old values in each iteration", "Gauss-Jacobi"], ["Uses new values as soon as they are found", "Gauss-Seidel"]],
+      "explain": "The first two are direct methods and the last two are iterative."
+    },
+    {
+      "id": "gj-inverse",
+      "type": "mcq",
+      "topic": "Gauss-Jordan",
+      "q": "How does Gauss-Jordan find $A^{-1}$?",
+      "correct": "Reduce $[A\\,|\\,I]$ to $[I\\,|\\,A^{-1}]$",
+      "wrong": ["Reduce $[A\\,|\\,A]$ to $[I\\,|\\,A^{-1}]$", "Reduce $[I\\,|\\,A]$ to $[A\\,|\\,A^{-1}]$", "Reduce $[A\\,|\\,b]$ to $[I\\,|\\,A^{-1}]$"],
+      "explain": "The same row operations that turn $A$ into $I$ turn $I$ into $A^{-1}$."
+    },
+    {
+      "id": "ge-gj-cost",
+      "type": "mcq",
+      "topic": "Gauss-Jordan",
+      "q": "For large $n$, how do the multiplications in Gauss-Jordan compare with Gauss elimination?",
+      "correct": "About 50% more: $\\frac{n^3}{2}$ against $\\frac{n^3}{3}$",
+      "wrong": ["About 50% less: $\\frac{n^3}{3}$ against $\\frac{n^3}{2}$", "About the same: $\\frac{n^3}{3}$ for both", "About three times: $n^3$ against $\\frac{n^3}{3}$"],
+      "explain": "Clearing above the pivots as well costs more than back substitution does."
+    },
+    {
+      "id": "gj-solve",
+      "type": "fill",
+      "topic": "Gauss-Jordan",
+      "q": "Solve by Gauss-Jordan:\n$2x+y+2z=10$\n$x+2y+z=8$\n$3x+y-z=2$\n$x=$ ___, $y=$ ___, $z=$ ___",
+      "blanks": [{"number": 1}, {"number": 2}, {"number": 3}],
+      "explain": "After $R_1\\leftrightarrow R_2$ the reduction ends at $[I\\,|\\,(1,2,3)]$."
+    },
+    {
+      "id": "gj-solve-decimals",
+      "type": "fill",
+      "topic": "Gauss-Jordan",
+      "q": "Solve by Gauss-Jordan (4 decimals):\n$2x+y+z=5$\n$3x+5y+z=15$\n$2x+y+4z=8$\n$x=$ ___, $y=$ ___, $z=$ ___",
+      "blanks": [{"number": 0.8571, "tolerance": 0.0005}, {"number": 2.2857, "tolerance": 0.0005}, {"number": 1}],
+      "explain": "Subtracting equation 1 from equation 3 gives $3z=3$. The others are $x=\\frac67$ and $y=\\frac{16}{7}$."
+    },
+    {
+      "id": "gj-exercise",
+      "type": "fill",
+      "topic": "Gauss-Jordan",
+      "q": "Solve by Gauss-Jordan:\n$x_1+x_2+x_3=1$\n$4x_1+3x_2-x_3=6$\n$3x_1+5x_2+3x_3=4$\n$x_1=$ ___, $x_2=$ ___, $x_3=$ ___",
+      "blanks": [{"number": 1}, {"number": 0.5}, {"number": -0.5}],
+      "explain": "Check in the second equation: $4+1.5+0.5=6$."
+    },
+    {
+      "id": "gj-read-off",
+      "type": "fill",
+      "topic": "Gauss-Jordan",
+      "q": "The reduced matrix is $\\left[\\begin{array}{cc|c}1 & 0 & -1\\\\0 & 1 & 4\\end{array}\\right]$. The solution is $x=$ ___, $y=$ ___.",
+      "blanks": [{"number": -1}, {"number": 4}],
+      "explain": "With the identity on the left, the last column is the solution."
+    },
+    {
+      "id": "why-iterative",
+      "type": "multi",
+      "topic": "Iterative methods",
+      "q": "Why are iterative methods used for linear systems?",
+      "correct": ["They suit very large systems with many zero coefficients", "They are less affected by round-off error", "A slip in one iteration is corrected by later ones"],
+      "wrong": ["They converge for every system of equations", "They give the exact answer in a fixed number of steps"],
+      "explain": "Each iteration restarts from the latest values, so errors do not build up. Convergence is not assured for every system."
+    },
+    {
+      "id": "large-sparse",
+      "type": "mcq",
+      "topic": "Iterative methods",
+      "q": "A model has $10^5$ equations with about 5 non-zeros per row and is diagonally dominant. Which method suits it?",
+      "correct": "Gauss-Seidel, as each sweep costs about $5n$ operations",
+      "wrong": ["Gauss elimination, as it costs about $5n$ operations in all", "Gauss-Jordan, as it avoids back substitution", "Gauss elimination, as it keeps all the zeros in place"],
+      "explain": "Elimination needs about $\\frac{n^3}{3}\\approx3\\times10^{14}$ operations and creates new non-zeros. A few hundred cheap sweeps cost far less."
+    },
+    {
+      "id": "prefer-elimination",
+      "type": "multi",
+      "topic": "Iterative methods",
+      "q": "When is Gauss elimination a better choice than Gauss-Seidel?",
+      "correct": ["The system is small", "You must decide whether a solution exists", "The equations cannot be rearranged so that iteration converges"],
+      "wrong": ["The system is very large and sparse", "A good starting approximation is already known"],
+      "explain": "Elimination ends in a fixed number of steps and shows whether there are none, one or infinitely many solutions."
+    },
+    {
+      "id": "dominance-definition",
+      "type": "mcq",
+      "topic": "Diagonal dominance",
+      "q": "When is $A$ strictly diagonally dominant?",
+      "correct": "$|a_{ii}|>\\sum_{j\\ne i}|a_{ij}|$ in every row",
+      "wrong": ["$|a_{ii}|>\\sum_{j\\ne i}|a_{ij}|$ in at least one row", "$|a_{ii}|>|a_{ij}|$ for each $j\\ne i$ in every row", "$a_{ii}>\\sum_{j\\ne i}a_{ij}$ in every row"],
+      "explain": "The diagonal entry is compared with the **sum** of the absolute values of the others, and the test must hold for every row."
+    },
+    {
+      "id": "dominance-sufficient",
+      "type": "mcq",
+      "topic": "Diagonal dominance",
+      "q": "A system is not diagonally dominant. What can you say about Gauss-Seidel?",
+      "correct": "It may still converge",
+      "wrong": ["It must diverge", "It must converge, but slowly", "It cannot be started"],
+      "explain": "Strict diagonal dominance is sufficient, not necessary. The exact condition is $\\rho(H)<1$ for the iteration matrix $H$."
+    },
+    {
+      "id": "dominance-rearrange",
+      "type": "mcq",
+      "topic": "Diagonal dominance",
+      "q": "How should this system be made suitable for iteration?\n$2x+8y-z=11$\n$5x-y+2z=10$\n$-x+2y+6z=12$",
+      "correct": "Interchange equations 1 and 2",
+      "wrong": ["Interchange equations 2 and 3", "Interchange equations 1 and 3", "Leave it: it is already dominant"],
+      "explain": "After the swap $5>1+2$, $8>2+1$ and $6>1+2$, so every row is strictly dominant."
+    },
+    {
+      "id": "dominance-which",
+      "type": "multi",
+      "topic": "Diagonal dominance",
+      "q": "Which coefficient matrices are strictly diagonally dominant?",
+      "correct": ["$\\begin{bmatrix}8&-3&2\\\\4&11&-1\\\\6&3&12\\end{bmatrix}$", "$\\begin{bmatrix}4&0&2\\\\0&5&2\\\\5&4&10\\end{bmatrix}$"],
+      "wrong": ["$\\begin{bmatrix}2&1&1\\\\1&2&1\\\\1&1&2\\end{bmatrix}$", "$\\begin{bmatrix}1&3&1\\\\4&2&1\\\\3&2&6\\end{bmatrix}$"],
+      "explain": "For the first two, $8>5$, $11>5$, $12>9$ and $4>2$, $5>2$, $10>9$. The third has only equality ($2=1+1$) and the last fails in row 1."
+    },
+    {
+      "id": "zero-diagonal",
+      "type": "mcq",
+      "topic": "Diagonal dominance",
+      "q": "What should be done if a diagonal coefficient is zero before starting Jacobi or Seidel?",
+      "correct": "Interchange equations to get non-zero diagonal entries",
+      "wrong": ["Replace the zero by a very small number", "Leave that unknown at its starting value", "Drop the equation that contains the zero"],
+      "explain": "Each formula divides by $a_{ii}$, so no diagonal entry may be zero."
+    },
+    {
+      "id": "dominance-a-b",
+      "type": "mcq",
+      "topic": "Diagonal dominance",
+      "q": "In the row $3x-y+10z-aw=14$, where $z$ is the diagonal unknown, which $a$ gives strict dominance?",
+      "correct": "$|a|<6$",
+      "wrong": ["$|a|<10$", "$|a|>6$", "$|a|\\le 14$"],
+      "explain": "The row needs $10>3+1+|a|$. The right-hand side plays no part in dominance."
+    },
+    {
+      "id": "jacobi-rule",
+      "type": "mcq",
+      "topic": "Gauss-Jacobi",
+      "q": "Which values does Gauss-Jacobi use to compute the $(k+1)$th iteration?",
+      "correct": "Only values from the $k$th iteration",
+      "wrong": ["The newest value of each unknown", "Only values from the starting vector", "The average of the last two iterations"],
+      "explain": "All unknowns are updated together from the old values, which is called simultaneous displacement."
+    },
+    {
+      "id": "jacobi-first",
+      "type": "fill",
+      "topic": "Gauss-Jacobi",
+      "q": "For the system below, starting from zero, the first Jacobi iteration gives $x_1=$ ___, $x_2=$ ___, $x_3=$ ___ (3 decimals).\n$27x_1+6x_2-x_3=85$\n$6x_1+15x_2+2x_3=72$\n$x_1+x_2+54x_3=110$",
+      "blanks": [{"number": 3.148, "tolerance": 0.001}, {"number": 4.8, "tolerance": 0.001}, {"number": 2.037, "tolerance": 0.001}],
+      "explain": "With zeros on the right, each unknown is $\\frac{b_i}{a_{ii}}$: $\\frac{85}{27}$, $\\frac{72}{15}$, $\\frac{110}{54}$."
+    },
+    {
+      "id": "jacobi-three",
+      "type": "fill",
+      "topic": "Gauss-Jacobi",
+      "q": "Jacobi iteration from $(0,0,0)$ on the system below gives $x=y=z=$ ___, then ___, then ___.\n$10x+y+z=12$\n$x+10y+z=12$\n$x+y+10z=12$",
+      "blanks": [{"number": 1.2, "tolerance": 0.0005}, {"number": 0.96, "tolerance": 0.0005}, {"number": 1.008, "tolerance": 0.0005}],
+      "explain": "By symmetry $x_{k+1}=\\frac{12-2x_k}{10}$. The values approach the exact solution $(1,1,1)$."
+    },
+    {
+      "id": "jacobi-scheme",
+      "type": "mcq",
+      "topic": "Gauss-Jacobi",
+      "q": "What is the iteration formula for $x_1$ from $8x_1-3x_2+2x_3=20$?",
+      "correct": "$x_1=\\frac{20+3x_2-2x_3}{8}$",
+      "wrong": ["$x_1=\\frac{20-3x_2+2x_3}{8}$", "$x_1=20+3x_2-2x_3$", "$x_1=\\frac{20+3x_2-2x_3}{-3}$"],
+      "explain": "Move the other terms across, which changes their signs, then divide by the diagonal coefficient."
+    },
+    {
+      "id": "jacobi-parallel",
+      "type": "mcq",
+      "topic": "Gauss-Jacobi",
+      "q": "Which method suits parallel computers better, and why?",
+      "correct": "Jacobi, as all unknowns can be computed at once",
+      "wrong": ["Seidel, as all unknowns can be computed at once", "Jacobi, as it needs to store only one vector", "Seidel, as it needs fewer equations"],
+      "explain": "Jacobi uses only old values, so the updates are independent. Seidel must work in sequence."
+    },
+    {
+      "id": "seidel-formula",
+      "type": "mcq",
+      "topic": "Gauss-Seidel",
+      "q": "To get $x_i^{(k+1)}$, Gauss-Seidel subtracts two sums from $b_i$ and divides by $a_{ii}$. Which sums?",
+      "correct": "$\\sum_{j<i}a_{ij}x_j^{(k+1)}$ and $\\sum_{j>i}a_{ij}x_j^{(k)}$",
+      "wrong": ["$\\sum_{j<i}a_{ij}x_j^{(k)}$ and $\\sum_{j>i}a_{ij}x_j^{(k+1)}$", "$\\sum_{j<i}a_{ij}x_j^{(k)}$ and $\\sum_{j>i}a_{ij}x_j^{(k)}$", "$\\sum_{j<i}a_{ij}x_j^{(k+1)}$ and $\\sum_{j>i}a_{ij}x_j^{(k+1)}$"],
+      "explain": "Unknowns before $x_i$ have already been updated, so their new values are used. The version with only old values is Jacobi."
+    },
+    {
+      "id": "seidel-first",
+      "type": "fill",
+      "topic": "Gauss-Seidel",
+      "q": "For the system below, starting from zero, the first Gauss-Seidel iteration gives $x_1=$ ___, $x_2=$ ___, $x_3=$ ___ (3 decimals).\n$27x_1+6x_2-x_3=85$\n$6x_1+15x_2+2x_3=72$\n$x_1+x_2+54x_3=110$",
+      "blanks": [{"number": 3.148, "tolerance": 0.001}, {"number": 3.541, "tolerance": 0.001}, {"number": 1.913, "tolerance": 0.001}],
+      "explain": "$x_2=\\frac{72-6(3.14815)}{15}$ and $x_3=\\frac{110-3.14815-3.54074}{54}$ use the new values at once."
+    },
+    {
+      "id": "seidel-four-unknowns",
+      "type": "fill",
+      "topic": "Gauss-Seidel",
+      "q": "Starting from zero, the first Gauss-Seidel iteration for the system below begins with $x_1=$ ___ and $x_2=$ ___ (4 decimals).\n$10x_1-x_2+2x_3=6$\n$-x_1+11x_2-x_3+3x_4=25$\n$2x_1-x_2+10x_3-x_4=-11$\n$3x_2-x_3+8x_4=15$",
+      "blanks": [{"number": 0.6, "tolerance": 0.0005}, {"number": 2.3273, "tolerance": 0.0005}],
+      "explain": "$x_1=\\frac{6}{10}$ and $x_2=\\frac{25+0.6}{11}$. The method converges to $(1,2,-1,1)$."
+    },
+    {
+      "id": "seidel-currents",
+      "type": "fill",
+      "topic": "Gauss-Seidel",
+      "q": "Loop currents satisfy the equations below. By Gauss-Seidel, to two decimals, $x=$ ___, $y=$ ___, $z=$ ___.\n$8x-3y+2z=20$\n$4x+11y-z=33$\n$6x+3y+12z=35$",
+      "blanks": [{"number": 3.02, "tolerance": 0.006}, {"number": 1.99, "tolerance": 0.006}, {"number": 0.91, "tolerance": 0.006}],
+      "explain": "The first iteration from zero is $(2.5, 2.0909, 1.1439)$, and the values settle at $(3.017, 1.986, 0.912)$."
+    },
+    {
+      "id": "seidel-exercise",
+      "type": "fill",
+      "topic": "Gauss-Seidel",
+      "q": "Solve by Gauss-Seidel, giving the values it converges to:\n$5x-2y+z=-4$\n$x+6y-2z=-1$\n$3x+y+5z=13$\n$x=$ ___, $y=$ ___, $z=$ ___",
+      "blanks": [{"number": -1, "tolerance": 0.002}, {"number": 1, "tolerance": 0.002}, {"number": 3, "tolerance": 0.002}],
+      "explain": "Substituting back: $-5-2+3=-4$, $-1+6-6=-1$ and $-3+1+15=13$."
+    },
+    {
+      "id": "seidel-word-problem",
+      "type": "mcq",
+      "topic": "Gauss-Seidel",
+      "q": "Components 1, 2, 3 need 2, 4, 1 g of metal each, and 250 g of metal is available. If $x,y,z$ of each are made, which equation is right?",
+      "correct": "$2x+4y+z=250$",
+      "wrong": ["$2x+2y+4z=250$", "$\\frac{x}{2}+\\frac{y}{4}+z=250$", "$7(x+y+z)=250$"],
+      "explain": "Each equation adds up the grams of one material over all the components."
+    },
+    {
+      "id": "seidel-vs-jacobi",
+      "type": "multi",
+      "topic": "Gauss-Seidel",
+      "q": "Which statements about Gauss-Seidel compared with Gauss-Jacobi are true?",
+      "correct": ["It usually needs fewer iterations for the same accuracy", "It needs less memory, as values are overwritten", "Its iterates depend on the order in which unknowns are computed"],
+      "wrong": ["It converges whenever Jacobi converges", "It uses only values from the previous iteration"],
+      "explain": "Seidel is usually faster, but there are systems where Jacobi converges and Seidel diverges, and the reverse."
+    },
+    {
+      "id": "spectral-condition",
+      "type": "mcq",
+      "topic": "Convergence",
+      "q": "With iteration matrix $H$, when does the iteration converge for every starting vector?",
+      "correct": "Exactly when $\\rho(H)<1$",
+      "wrong": ["Exactly when $\\rho(H)>1$", "Exactly when $\\det H\\ne0$", "Only when $A$ is diagonally dominant"],
+      "explain": "$\\rho(H)$ is the largest $|\\lambda|$ of $H$. The error is multiplied by $H$ at each step."
+    },
+    {
+      "id": "iteration-matrices",
+      "type": "match",
+      "topic": "Convergence",
+      "q": "With $A=L+D+U$, match each quantity to its formula.",
+      "pairs": [["Jacobi iteration matrix", "$-D^{-1}(L+U)$"], ["Seidel iteration matrix", "$-(D+L)^{-1}U$"], ["Rate of convergence", "$-\\log_{10}\\rho(H)$"], ["Spectral radius", "$\\max|\\lambda_i|$"]],
+      "extra": ["$-(L+U)^{-1}D$"],
+      "explain": "Jacobi keeps only $D$ on the left. Seidel keeps $D+L$, because the earlier unknowns are already updated."
+    },
+    {
+      "id": "start-vector",
+      "type": "mcq",
+      "topic": "Convergence",
+      "q": "$\\rho(H)<1$ for a linear system. What does the starting vector change?",
+      "correct": "Only the number of iterations needed",
+      "wrong": ["Whether the iteration converges", "The solution it converges to", "The value of $\\rho(H)$"],
+      "explain": "Convergence happens from every start. This is unlike Newton-Raphson, where a poor start can fail."
+    },
+    {
+      "id": "equality-case",
+      "type": "mcq",
+      "topic": "Convergence",
+      "q": "What happens when Jacobi and Seidel are applied from zero to this system?\n$2x+y+z=4$\n$x+2y+z=4$\n$x+y+2z=4$",
+      "correct": "Jacobi oscillates; Seidel converges to $(1,1,1)$",
+      "wrong": ["Jacobi converges to $(1,1,1)$; Seidel oscillates", "Both converge to $(1,1,1)$", "Both oscillate and never converge"],
+      "explain": "Dominance holds only with equality. Jacobi gives $(2,2,2),(0,0,0),\\dots$ because $\\rho=1$, while Seidel has $\\rho=0.354$."
+    },
+    {
+      "id": "seidel-rate",
+      "type": "fill",
+      "topic": "Convergence",
+      "q": "If $\\rho(H)=\\frac13$ for Gauss-Seidel, the rate of convergence $\\nu=-\\log_{10}\\rho(H)$ is ___ (3 decimals).",
+      "blanks": [{"number": 0.477, "tolerance": 0.001}],
+      "explain": "$\\log_{10}3=0.4771$, so the error falls to about one third in each iteration."
+    },
+    {
+      "id": "iterations-for-decimals",
+      "type": "fill",
+      "topic": "Convergence",
+      "q": "The error is multiplied by $\\rho$ per iteration. To reduce it by $10^{-3}$, ___ iterations are needed if $\\rho=0.5$ and ___ if $\\rho=0.9$.",
+      "blanks": [{"number": 10}, {"number": 66}],
+      "explain": "$k\\ge\\frac{3}{-\\log_{10}\\rho}$ gives 9.97 and 65.6, rounded up."
+    },
+    {
+      "id": "two-by-two-k",
+      "type": "mcq",
+      "topic": "Convergence",
+      "q": "For which $k$ do Jacobi and Seidel converge for $A=\\begin{bmatrix}2&k\\\\k&2\\end{bmatrix}$?",
+      "correct": "$|k|<2$ for both methods",
+      "wrong": ["$|k|<2$ for Jacobi, $|k|<4$ for Seidel", "$|k|<4$ for both methods", "$|k|>2$ for both methods"],
+      "explain": "$\\rho_J=\\frac{|k|}{2}$ and $\\rho_{GS}=\\frac{k^2}{4}$. Both are below 1 exactly when $|k|<2$."
+    },
+    {
+      "id": "seidel-twice-jacobi",
+      "type": "fill",
+      "topic": "Convergence",
+      "q": "For tridiagonal matrices $\\rho_{GS}=\\rho_J^2$. The Seidel rate of convergence is therefore ___ times the Jacobi rate.",
+      "blanks": [["2", "two"]],
+      "explain": "$-\\log_{10}\\rho_J^2=2(-\\log_{10}\\rho_J)$, so Seidel needs about half as many iterations."
+    }
+  ]
+}
