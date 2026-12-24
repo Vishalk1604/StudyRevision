@@ -1,0 +1,1112 @@
+{
+  "title": "Problem Solving Strategies",
+  "sources": [
+    "Module 2/Module 2 - Notes.pdf",
+    "Module 2/Module 2 - Slides (merged).pdf",
+    "Assignment/A2.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Picture Notes.pdf"
+  ],
+  "questions": [
+    {
+      "id": "strategy-ideas",
+      "type": "match",
+      "topic": "Greedy method",
+      "q": "Match each strategy to its central idea.",
+      "pairs": [
+        [
+          "Greedy",
+          "Take the locally best choice and never undo it"
+        ],
+        [
+          "Dynamic programming",
+          "Solve each subproblem once and store the answer"
+        ],
+        [
+          "Backtracking",
+          "Extend a partial solution and undo it when it fails"
+        ],
+        [
+          "Branch and bound",
+          "Use bounds to discard nodes that cannot beat the best"
+        ]
+      ],
+      "explain": "Greedy commits, dynamic programming remembers, backtracking tests feasibility and branch and bound also tests promise."
+    },
+    {
+      "id": "strategy-problems",
+      "type": "match",
+      "topic": "Greedy method",
+      "q": "Match each problem to the strategy normally used for it.",
+      "pairs": [
+        [
+          "Huffman coding",
+          "Greedy"
+        ],
+        [
+          "Longest common subsequence",
+          "Dynamic programming"
+        ],
+        [
+          "N-Queens",
+          "Backtracking"
+        ],
+        [
+          "15-puzzle",
+          "Branch and bound"
+        ]
+      ],
+      "explain": "0/1 knapsack appears under two strategies, because it can be solved by dynamic programming or by branch and bound."
+    },
+    {
+      "id": "greedy-properties",
+      "type": "multi",
+      "topic": "Greedy method",
+      "q": "Which two properties make a greedy algorithm give an optimal answer?",
+      "correct": [
+        "Greedy-choice property",
+        "Optimal substructure"
+      ],
+      "wrong": [
+        "Overlapping subproblems",
+        "An admissible heuristic",
+        "A pseudo-polynomial table"
+      ],
+      "explain": "Some optimal solution must contain the greedy choice, and what remains must be a smaller instance of the same problem."
+    },
+    {
+      "id": "greedy-criteria",
+      "type": "match",
+      "topic": "Greedy method",
+      "q": "Match each problem to its greedy criterion.",
+      "pairs": [
+        [
+          "Huffman coding",
+          "Merge the two least frequent trees"
+        ],
+        [
+          "Job sequencing",
+          "Take the largest profit first"
+        ],
+        [
+          "Fractional knapsack",
+          "Take the largest profit/weight first"
+        ]
+      ],
+      "extra": [
+        "Take the smallest weight first",
+        "Take the earliest deadline first"
+      ],
+      "explain": "Each rule is justified by an exchange argument."
+    },
+    {
+      "id": "exchange-argument",
+      "type": "mcq",
+      "topic": "Greedy method",
+      "q": "What does an exchange argument show?",
+      "correct": "Swapping the greedy choice into an optimal solution does not make it worse",
+      "wrong": [
+        "Swapping two subproblems does not change the table order",
+        "The greedy algorithm runs faster than dynamic programming",
+        "Every feasible solution can be changed into an infeasible one"
+      ],
+      "explain": "This proves the greedy-choice property: some optimal solution contains the greedy first choice."
+    },
+    {
+      "id": "huffman-prefix",
+      "type": "mcq",
+      "topic": "Huffman coding",
+      "q": "What does it mean for a code to be a prefix code?",
+      "correct": "No codeword is the beginning of another codeword",
+      "wrong": [
+        "Every codeword begins with the same bit",
+        "All codewords have the same length",
+        "Frequent characters come first in the message"
+      ],
+      "explain": "Because no codeword is a prefix of another, a bit string can be decoded without ambiguity."
+    },
+    {
+      "id": "huffman-merges",
+      "type": "fill",
+      "topic": "Huffman coding",
+      "q": "Building a Huffman tree for $n$ characters needs $n - $ ___ merges, and with a heap the total time is O(___).",
+      "blanks": [
+        {
+          "number": 1
+        },
+        [
+          "n log n",
+          "n lg n",
+          "nlogn",
+          "nlgn"
+        ]
+      ],
+      "explain": "Each merge reduces the number of trees by one and costs $O(\\lg n)$ in the heap."
+    },
+    {
+      "id": "huffman-a2-bits",
+      "type": "fill",
+      "topic": "Huffman coding",
+      "q": "Frequencies are A = 4, B = 7, C = 10, D = 15, E = 20. The first merged node has weight ___, and the Huffman code uses ___ bits in total.",
+      "blanks": [
+        {
+          "number": 11
+        },
+        {
+          "number": 123
+        }
+      ],
+      "explain": "The merges are 11, 21, 35 and 56. Their sum is the total number of bits, 123."
+    },
+    {
+      "id": "huffman-pqr-bits",
+      "type": "mcq",
+      "topic": "Huffman coding",
+      "q": "Frequencies are P = 3, Q = 6, R = 8, S = 12, T = 15, U = 20. What is the total length of the Huffman-coded message?",
+      "correct": "154 bits",
+      "wrong": [
+        "192 bits",
+        "128 bits",
+        "164 bits"
+      ],
+      "explain": "The merged weights are 9, 17, 27, 37 and 64, which add up to 154. A fixed 3-bit code would need 192."
+    },
+    {
+      "id": "huffman-code-lengths",
+      "type": "match",
+      "topic": "Huffman coding",
+      "q": "Frequencies are a = 45, b = 13, c = 12, d = 16, e = 9, f = 5. Match each group of characters to its Huffman code length.",
+      "pairs": [
+        [
+          "a",
+          "1 bit"
+        ],
+        [
+          "b, c and d",
+          "3 bits"
+        ],
+        [
+          "e and f",
+          "4 bits"
+        ]
+      ],
+      "extra": [
+        "2 bits"
+      ],
+      "explain": "The merges are 14, 25, 30, 55 and 100. The total is $45 + 41 \\cdot 3 + 14 \\cdot 4 = 224$ bits."
+    },
+    {
+      "id": "huffman-uniqueness",
+      "type": "mcq",
+      "topic": "Huffman coding",
+      "q": "Ties are broken differently or left and right are swapped while building a Huffman tree. What stays the same?",
+      "correct": "The total number of bits",
+      "wrong": [
+        "The codeword of each character",
+        "The first bit of each codeword",
+        "The shape of the tree"
+      ],
+      "explain": "Individual codes, and sometimes their lengths, may change. The minimum total never does."
+    },
+    {
+      "id": "job-latest-slot",
+      "type": "mcq",
+      "topic": "Job sequencing",
+      "q": "Why is each accepted job placed in the **latest** free slot on or before its deadline?",
+      "correct": "It leaves early slots free for jobs with earlier deadlines",
+      "wrong": [
+        "It lets the job earn a higher profit",
+        "It makes the jobs run in profit order",
+        "It avoids having to sort the jobs"
+      ],
+      "explain": "Placing a job too early could block a later-considered job whose deadline is tight."
+    },
+    {
+      "id": "job-example-127",
+      "type": "mcq",
+      "topic": "Job sequencing",
+      "q": "Unit-time jobs J1 to J4 have profits (100, 10, 15, 27) and deadlines (2, 1, 2, 1). Which schedule is optimal?",
+      "correct": "J4 then J1, profit 127",
+      "wrong": [
+        "J2 then J1, profit 110",
+        "J3 then J1, profit 115",
+        "J1 then J4, profit 127"
+      ],
+      "explain": "J1 takes slot 2 and J4 takes slot 1. J4 has deadline 1, so it cannot run second."
+    },
+    {
+      "id": "job-example-40",
+      "type": "fill",
+      "topic": "Job sequencing",
+      "q": "Unit-time jobs have profits (20, 15, 10, 5, 1) and deadlines (2, 2, 1, 3, 3). The maximum profit is ___, using ___ jobs.",
+      "blanks": [
+        {
+          "number": 40
+        },
+        {
+          "number": 3
+        }
+      ],
+      "explain": "Job 1 takes slot 2, job 2 takes slot 1, job 3 is rejected and job 4 takes slot 3: $20 + 15 + 5 = 40$."
+    },
+    {
+      "id": "job-assumptions",
+      "type": "multi",
+      "topic": "Job sequencing",
+      "q": "Which are assumptions of the job sequencing problem?",
+      "correct": [
+        "Each job takes one unit of time",
+        "There is a single machine",
+        "Profit is earned only if the deadline is met"
+      ],
+      "wrong": [
+        "Every job must be scheduled",
+        "Jobs can be split between slots"
+      ],
+      "explain": "Jobs that do not fit are rejected, so the aim is the feasible set with the largest total profit."
+    },
+    {
+      "id": "fractional-example",
+      "type": "fill",
+      "topic": "Fractional knapsack",
+      "q": "Capacity 20, profits (25, 24, 15), weights (18, 15, 10). The best fractional knapsack profit is ___.",
+      "blanks": [
+        {
+          "number": 31.5
+        }
+      ],
+      "explain": "The ratios are 1.39, 1.6 and 1.5. Take all of item 2 (24), then half of item 3 (7.5)."
+    },
+    {
+      "id": "fractional-split-count",
+      "type": "mcq",
+      "topic": "Fractional knapsack",
+      "q": "At most how many items does the greedy fractional knapsack solution split?",
+      "correct": "One",
+      "wrong": [
+        "Two",
+        "Half of the items",
+        "As many as there are items"
+      ],
+      "explain": "Whole items are taken in ratio order until one does not fit. A fraction of that item fills the knapsack."
+    },
+    {
+      "id": "greedy-fails-01",
+      "type": "mcq",
+      "topic": "Fractional knapsack",
+      "q": "With $W = 50$ and items (weight, profit) = (10, 60), (20, 100), (30, 120), greedy by ratio on **0/1** knapsack gets 160. What is the optimum?",
+      "correct": "220",
+      "wrong": [
+        "240",
+        "180",
+        "200"
+      ],
+      "explain": "Taking the 20 and 30 weight items gives $100 + 120 = 220$. The value 240 is possible only with fractions."
+    },
+    {
+      "id": "fractional-time",
+      "type": "mcq",
+      "topic": "Fractional knapsack",
+      "q": "What dominates the running time of the greedy fractional knapsack algorithm?",
+      "correct": "Sorting by profit/weight, $O(n \\lg n)$",
+      "wrong": [
+        "Filling a table, $O(nW)$",
+        "Trying every subset, $O(2^n)$",
+        "Splitting the items, $O(n^2)$"
+      ],
+      "explain": "After sorting, one pass over the items takes only $O(n)$."
+    },
+    {
+      "id": "dp-properties",
+      "type": "multi",
+      "topic": "DP principles",
+      "q": "Which two properties indicate that dynamic programming is useful?",
+      "correct": [
+        "Overlapping subproblems",
+        "Optimal substructure"
+      ],
+      "wrong": [
+        "Independent subproblems",
+        "Greedy-choice property",
+        "A bounding function"
+      ],
+      "explain": "Overlap means stored answers get reused. Optimal substructure means they can be combined into an optimal whole."
+    },
+    {
+      "id": "memo-vs-tab",
+      "type": "match",
+      "topic": "DP principles",
+      "q": "Match each term to its description.",
+      "pairs": [
+        [
+          "Memoization",
+          "Top-down recursion that stores each result when first computed"
+        ],
+        [
+          "Tabulation",
+          "Bottom-up filling from the smallest subproblems"
+        ],
+        [
+          "Divide and conquer",
+          "Splitting into independent subproblems"
+        ]
+      ],
+      "explain": "Divide and conquer, as in merge sort, has nothing to reuse because its subproblems do not overlap."
+    },
+    {
+      "id": "dp-complexities",
+      "type": "match",
+      "topic": "DP principles",
+      "q": "Match each problem to its dynamic programming time.",
+      "pairs": [
+        [
+          "Matrix chain multiplication",
+          "$O(n^3)$"
+        ],
+        [
+          "Multistage graph",
+          "$O(V + E)$"
+        ],
+        [
+          "0/1 knapsack",
+          "$O(nW)$"
+        ],
+        [
+          "Longest common subsequence",
+          "$O(mn)$"
+        ]
+      ],
+      "extra": [
+        "$O(2^n)$"
+      ],
+      "explain": "Each time is the number of states multiplied by the work per state."
+    },
+    {
+      "id": "dp-first-step",
+      "type": "mcq",
+      "topic": "DP principles",
+      "q": "What is the first step when designing a dynamic programming solution?",
+      "correct": "Define what each state means",
+      "wrong": [
+        "Fill the table in dependency order",
+        "Write the recurrence between states",
+        "Trace back the choices"
+      ],
+      "explain": "The order is state, recurrence, base cases, table, then recovering the answer."
+    },
+    {
+      "id": "matrix-product-cost",
+      "type": "fill",
+      "topic": "Matrix chain multiplication",
+      "q": "Multiplying a $10 \\times 30$ matrix by a $30 \\times 5$ matrix takes ___ scalar multiplications.",
+      "blanks": [
+        {
+          "number": 1500
+        }
+      ],
+      "explain": "A $p \\times q$ matrix times a $q \\times r$ matrix costs $pqr = 10 \\cdot 30 \\cdot 5$."
+    },
+    {
+      "id": "mcm-recurrence",
+      "type": "mcq",
+      "topic": "Matrix chain multiplication",
+      "q": "$A_i$ has dimensions $p_{i-1} \\times p_i$. For a split after $A_k$, what is added to $m[i,k] + m[k+1,j]$?",
+      "correct": "$p_{i-1}\\,p_k\\,p_j$",
+      "wrong": [
+        "$p_i\\,p_k\\,p_j$",
+        "$p_{i-1}\\,p_k\\,p_{j-1}$",
+        "$p_{i-1}\\,p_{k+1}\\,p_j$"
+      ],
+      "explain": "The left part is $p_{i-1} \\times p_k$ and the right part is $p_k \\times p_j$."
+    },
+    {
+      "id": "mcm-deck-example",
+      "type": "mcq",
+      "topic": "Matrix chain multiplication",
+      "q": "$A_1$ is $10 \\times 30$, $A_2$ is $30 \\times 5$, $A_3$ is $5 \\times 60$ and $A_4$ is $60 \\times 10$. Which grouping is cheapest?",
+      "correct": "$(A_1A_2)(A_3A_4)$, cost 5,000",
+      "wrong": [
+        "$A_1(A_2(A_3A_4))$, cost 7,500",
+        "$((A_1A_2)A_3)A_4$, cost 10,500",
+        "$A_1((A_2A_3)A_4)$, cost 30,000"
+      ],
+      "explain": "The two halves cost 1,500 and 3,000, and the final product costs $10 \\cdot 5 \\cdot 10 = 500$."
+    },
+    {
+      "id": "mcm-three-matrices",
+      "type": "fill",
+      "topic": "Matrix chain multiplication",
+      "q": "For dimensions $p = [5, 10, 3, 12]$, the minimum number of scalar multiplications is ___.",
+      "blanks": [
+        {
+          "number": 330
+        }
+      ],
+      "explain": "$(A_1A_2)A_3$ costs $150 + 180 = 330$, while $A_1(A_2A_3)$ costs $360 + 600 = 960$."
+    },
+    {
+      "id": "mcm-a2-q3",
+      "type": "fill",
+      "topic": "Matrix chain multiplication",
+      "q": "For dimensions $p = [5, 10, 20, 15, 5]$, the minimum cost $m[1,4]$ is ___, reached by splitting after matrix $A_k$ with $k = $ ___.",
+      "blanks": [
+        {
+          "number": 2750
+        },
+        {
+          "number": 1
+        }
+      ],
+      "explain": "The splits cost 2,750 ($k=1$), 3,000 ($k=2$) and 2,875 ($k=3$). The grouping is $A_1(A_2(A_3A_4))$."
+    },
+    {
+      "id": "mcm-fill-order",
+      "type": "mcq",
+      "topic": "Matrix chain multiplication",
+      "q": "In which order is the matrix chain table filled?",
+      "correct": "By increasing chain length",
+      "wrong": [
+        "Row by row from the top left",
+        "Column by column from the bottom right",
+        "By increasing matrix size"
+      ],
+      "explain": "Every cell needs only shorter chains, so the table is filled diagonal by diagonal."
+    },
+    {
+      "id": "mcm-facts",
+      "type": "multi",
+      "topic": "Matrix chain multiplication",
+      "q": "Which statements about matrix chain multiplication are true?",
+      "correct": [
+        "The final product is the same for every grouping",
+        "The order of the matrices never changes",
+        "$m[i,i] = 0$"
+      ],
+      "wrong": [
+        "The matrices may be reordered to save work",
+        "The table needs only $O(n)$ space"
+      ],
+      "explain": "Matrix multiplication is associative but not commutative, so only the parentheses can move. The table takes $O(n^2)$ space."
+    },
+    {
+      "id": "multistage-forward",
+      "type": "mcq",
+      "topic": "Multistage graph",
+      "q": "In the forward approach, what does cost(v) store and where does the computation start?",
+      "correct": "The cheapest cost from v to the sink, starting at the sink",
+      "wrong": [
+        "The cheapest cost from v to the sink, starting at the source",
+        "The cheapest cost from the source to v, starting at the sink",
+        "The cheapest edge leaving v, starting at the source"
+      ],
+      "explain": "cost(sink) = 0, and each earlier vertex takes the minimum of edge cost plus cost of the next vertex."
+    },
+    {
+      "id": "multistage-deck",
+      "type": "fill",
+      "topic": "Multistage graph",
+      "q": "Edges: S→A 2, S→B 5, A→C 4, A→D 7, B→C 1, B→D 3, C→T 3, D→T 2. The minimum cost from S to T is ___, and ___ different paths reach it.",
+      "blanks": [
+        {
+          "number": 9
+        },
+        {
+          "number": 2
+        }
+      ],
+      "explain": "S-A-C-T costs $2+4+3$ and S-B-C-T costs $5+1+3$."
+    },
+    {
+      "id": "multistage-costs",
+      "type": "match",
+      "topic": "Multistage graph",
+      "q": "Edges: S→A 2, S→B 5, A→C 4, A→D 7, B→C 1, B→D 3, C→T 3, D→T 2. Match each vertex to its minimum cost to T.",
+      "pairs": [
+        [
+          "A",
+          "7"
+        ],
+        [
+          "B",
+          "4"
+        ],
+        [
+          "C",
+          "3"
+        ],
+        [
+          "D",
+          "2"
+        ]
+      ],
+      "extra": [
+        "5",
+        "9"
+      ],
+      "explain": "cost(A) = min(4+3, 7+2) = 7 and cost(B) = min(1+3, 3+2) = 4."
+    },
+    {
+      "id": "multistage-greedy-trap",
+      "type": "mcq",
+      "topic": "Multistage graph",
+      "q": "Why can choosing the cheapest outgoing edge at each stage give a wrong answer?",
+      "correct": "It ignores the cost of the stages that follow",
+      "wrong": [
+        "It may return to an earlier stage",
+        "It uses more memory than the table",
+        "It works only when all edge costs are equal"
+      ],
+      "explain": "A cheap first edge can lead to expensive later edges. The recurrence adds the downstream cost before choosing."
+    },
+    {
+      "id": "knapsack-recurrence",
+      "type": "mcq",
+      "topic": "0/1 knapsack (DP)",
+      "q": "Item $i$ fits in capacity $w$. What is $DP[i][w]$?",
+      "correct": "$\\max(DP[i-1][w],\\ p_i + DP[i-1][w-w_i])$",
+      "wrong": [
+        "$\\max(DP[i-1][w],\\ p_i + DP[i][w-w_i])$",
+        "$\\max(DP[i][w-1],\\ p_i + DP[i-1][w])$",
+        "$DP[i-1][w] + p_i$"
+      ],
+      "explain": "Either leave the item or take it whole. Both options use row $i-1$, so an item cannot be taken twice."
+    },
+    {
+      "id": "knapsack-w8",
+      "type": "fill",
+      "topic": "0/1 knapsack (DP)",
+      "q": "Capacity 8 and items (weight, profit) = (2, 12), (3, 20), (4, 25), (5, 30). The maximum 0/1 profit is ___.",
+      "blanks": [
+        {
+          "number": 50
+        }
+      ],
+      "explain": "The second and fourth items weigh $3 + 5 = 8$ and earn $20 + 30 = 50$."
+    },
+    {
+      "id": "knapsack-w6",
+      "type": "mcq",
+      "topic": "0/1 knapsack (DP)",
+      "q": "Capacity 6 and items (weight, profit) = (2, 8), (3, 10), (4, 12). What is the best 0/1 profit?",
+      "correct": "20",
+      "wrong": [
+        "18",
+        "22",
+        "30"
+      ],
+      "explain": "The items of weight 2 and 4 fill the capacity and earn $8 + 12 = 20$."
+    },
+    {
+      "id": "knapsack-traceback",
+      "type": "mcq",
+      "topic": "0/1 knapsack (DP)",
+      "q": "During traceback, $DP[i][w] \\ne DP[i-1][w]$. What does this mean?",
+      "correct": "Item $i$ was taken, so reduce $w$ by $w_i$",
+      "wrong": [
+        "Item $i$ was not taken, so keep $w$ unchanged",
+        "Item $i$ was too heavy, so move to column $w-1$",
+        "The table has more than one optimal answer"
+      ],
+      "explain": "The value could have changed only by including item $i$. Continue from row $i-1$ with the reduced capacity."
+    },
+    {
+      "id": "knapsack-space",
+      "type": "fill",
+      "topic": "0/1 knapsack (DP)",
+      "q": "The $O(nW)$ running time of 0/1 knapsack is called ___ polynomial, because $W$ is a number written in few bits.",
+      "blanks": [
+        [
+          "pseudo"
+        ]
+      ],
+      "explain": "The table size grows with the value of $W$, which is exponential in the number of bits used to write it."
+    },
+    {
+      "id": "subsequence-vs-substring",
+      "type": "mcq",
+      "topic": "Longest common subsequence",
+      "q": "Which statement about the string ABCDE is correct?",
+      "correct": "ACE is a subsequence but not a substring",
+      "wrong": [
+        "ACE is a substring but not a subsequence",
+        "BCD is a substring but not a subsequence",
+        "AEC is a subsequence but not a substring"
+      ],
+      "explain": "A subsequence keeps the order but may skip characters. A substring must be contiguous."
+    },
+    {
+      "id": "lcs-recurrence",
+      "type": "match",
+      "topic": "Longest common subsequence",
+      "q": "Match each situation to the value of $L[i][j]$.",
+      "pairs": [
+        [
+          "$X[i] = Y[j]$",
+          "$L[i-1][j-1] + 1$"
+        ],
+        [
+          "$X[i] \\ne Y[j]$",
+          "$\\max(L[i-1][j],\\ L[i][j-1])$"
+        ],
+        [
+          "$i = 0$ or $j = 0$",
+          "$0$"
+        ]
+      ],
+      "extra": [
+        "$L[i-1][j-1]$"
+      ],
+      "explain": "A match extends the LCS of both shorter prefixes. Otherwise one of the last characters is dropped."
+    },
+    {
+      "id": "lcs-gtab",
+      "type": "fill",
+      "topic": "Longest common subsequence",
+      "q": "For X = AGGTAB and Y = GXTXAYB, the LCS is ___ and its length is ___.",
+      "blanks": [
+        [
+          "GTAB"
+        ],
+        {
+          "number": 4
+        }
+      ],
+      "explain": "G, T, A, B appear in this order in both strings, and no common subsequence is longer."
+    },
+    {
+      "id": "lcs-abcd",
+      "type": "multi",
+      "topic": "Longest common subsequence",
+      "q": "Which are longest common subsequences of ABCD and ACBD?",
+      "correct": [
+        "ABD",
+        "ACD"
+      ],
+      "wrong": [
+        "ABCD",
+        "BCD",
+        "AD"
+      ],
+      "explain": "The LCS length is 3. The traceback meets a tie, and each way of breaking it gives one of the two answers."
+    },
+    {
+      "id": "lcs-diagonal",
+      "type": "mcq",
+      "topic": "Longest common subsequence",
+      "q": "In the LCS traceback, which moves add a character to the answer?",
+      "correct": "Diagonal moves",
+      "wrong": [
+        "Upward moves",
+        "Leftward moves",
+        "Every move"
+      ],
+      "explain": "A diagonal move marks a match. The characters are collected backwards, so they are reversed at the end."
+    },
+    {
+      "id": "bb-terms",
+      "type": "match",
+      "topic": "Branch and bound",
+      "q": "Match each branch and bound term to its meaning.",
+      "pairs": [
+        [
+          "Live node",
+          "Generated but not yet expanded"
+        ],
+        [
+          "E-node",
+          "Currently being expanded"
+        ],
+        [
+          "Dead node",
+          "Will not be expanded any further"
+        ],
+        [
+          "Incumbent",
+          "Best complete solution so far"
+        ],
+        [
+          "Bound",
+          "Optimistic estimate of what a node can reach"
+        ]
+      ],
+      "explain": "A node becomes dead when it is infeasible, pruned by its bound or fully expanded."
+    },
+    {
+      "id": "bb-strategies",
+      "type": "match",
+      "topic": "Branch and bound",
+      "q": "Match each node-selection strategy to its data structure.",
+      "pairs": [
+        [
+          "FIFO",
+          "Queue"
+        ],
+        [
+          "LIFO",
+          "Stack"
+        ],
+        [
+          "Least-cost",
+          "Priority queue"
+        ]
+      ],
+      "extra": [
+        "Hash table"
+      ],
+      "explain": "FIFO acts like breadth-first search, LIFO like depth-first search, and least-cost expands the most promising node."
+    },
+    {
+      "id": "bb-max-prune",
+      "type": "mcq",
+      "topic": "Branch and bound",
+      "q": "In a maximisation problem, when is a node pruned by its bound?",
+      "correct": "Upper bound ≤ best profit found",
+      "wrong": [
+        "Upper bound ≥ best profit found",
+        "Lower bound ≤ best profit found",
+        "Current profit ≤ best profit found"
+      ],
+      "explain": "Even the optimistic estimate cannot improve on the incumbent. For minimisation the test is lower bound ≥ best cost."
+    },
+    {
+      "id": "bb-optimistic",
+      "type": "mcq",
+      "topic": "Branch and bound",
+      "q": "What could happen if an upper bound were smaller than the true best value below a node?",
+      "correct": "The branch holding the optimum could be pruned",
+      "wrong": [
+        "The search would expand every node",
+        "The result would be a fractional solution",
+        "The incumbent would become infeasible"
+      ],
+      "explain": "A valid bound may overestimate in a maximisation problem but must never underestimate."
+    },
+    {
+      "id": "bb-root-bound",
+      "type": "fill",
+      "topic": "Branch and bound",
+      "q": "Capacity 16 and items (weight, profit) = A(2, 40), B(5, 30), C(10, 50), D(5, 10). The upper bound at the root is ___ and the optimal 0/1 profit is ___.",
+      "blanks": [
+        {
+          "number": 115
+        },
+        {
+          "number": 90
+        }
+      ],
+      "explain": "The bound is $40 + 30 + \\frac{9}{10} \\cdot 50 = 115$. The best whole-item choice is A and C."
+    },
+    {
+      "id": "bb-bound-a0",
+      "type": "fill",
+      "topic": "Branch and bound",
+      "q": "Capacity 16 and items (weight, profit) = A(2, 40), B(5, 30), C(10, 50), D(5, 10). If A is excluded, the upper bound is ___.",
+      "blanks": [
+        {
+          "number": 82
+        }
+      ],
+      "explain": "B and C fit and earn 80, leaving 1 unit for $\\frac{1}{5}$ of D, which adds 2."
+    },
+    {
+      "id": "bb-a2-q7",
+      "type": "mcq",
+      "topic": "Branch and bound",
+      "q": "Capacity 15 and items (weight, profit) = A(2, 45), B(4, 55), C(6, 65), D(5, 75), E(3, 85). Which selection is optimal?",
+      "correct": "A, B, D, E with profit 260",
+      "wrong": [
+        "A, C, D, E with profit 270",
+        "B, C, D with profit 195",
+        "A, B, C, E with profit 250"
+      ],
+      "explain": "A, B, D and E weigh 14. Taking A, C, D and E would weigh 16, which exceeds the capacity."
+    },
+    {
+      "id": "bb-fraction-use",
+      "type": "mcq",
+      "topic": "Branch and bound",
+      "q": "What is the fraction of an item used for in 0/1 knapsack branch and bound?",
+      "correct": "Only to compute the upper bound",
+      "wrong": [
+        "To fill the last space in the final answer",
+        "To decide the order of the items",
+        "To test whether a node is overweight"
+      ],
+      "explain": "The bound is the fractional knapsack optimum of the remaining items. The final answer uses whole items only."
+    },
+    {
+      "id": "bb-vs-backtracking",
+      "type": "mcq",
+      "topic": "Branch and bound",
+      "q": "How does branch and bound go beyond plain backtracking?",
+      "correct": "It also prunes feasible nodes that cannot beat the best solution",
+      "wrong": [
+        "It guarantees polynomial time in the worst case",
+        "It never needs to store any live nodes",
+        "It works only for problems with one feasible solution"
+      ],
+      "explain": "Backtracking prunes only infeasible partial solutions. Branch and bound still takes exponential time in the worst case."
+    },
+    {
+      "id": "puzzle-f-g-h",
+      "type": "match",
+      "topic": "15-puzzle",
+      "q": "Match each 15-puzzle quantity to its meaning.",
+      "pairs": [
+        [
+          "$g(n)$",
+          "Moves made from the start"
+        ],
+        [
+          "$h(n)$",
+          "Lower bound on the moves still needed"
+        ],
+        [
+          "$f(n)$",
+          "Estimated total number of moves"
+        ]
+      ],
+      "extra": [
+        "Number of inversions on the board"
+      ],
+      "explain": "$f(n) = g(n) + h(n)$, and the live node with the smallest $f$ is expanded first."
+    },
+    {
+      "id": "puzzle-start-h",
+      "type": "fill",
+      "topic": "15-puzzle",
+      "q": "The blank is shown as `_` and the goal is 1 to 15 in order with the blank last.\n```\n 1  2  3  4\n 5  6  _  8\n 9 10  7 12\n13 14 11 15\n```\nThe Manhattan distance is ___, and the goal can be reached in ___ moves.",
+      "blanks": [
+        {
+          "number": 3
+        },
+        {
+          "number": 3
+        }
+      ],
+      "explain": "Tiles 7, 11 and 15 are each one step away. Moving the blank down, down, right solves the board."
+    },
+    {
+      "id": "puzzle-best-child",
+      "type": "mcq",
+      "topic": "15-puzzle",
+      "q": "The blank is shown as `_` and the goal is 1 to 15 in order with the blank last.\n```\n 1  2  3  4\n 5  6  _  8\n 9 10  7 12\n13 14 11 15\n```\nWhich move of the blank gives the child with the smallest $f = g + h$, using Manhattan distance?",
+      "correct": "Down, with $f = 3$",
+      "wrong": [
+        "Up, with $f = 3$",
+        "Left, with $f = 4$",
+        "Right, with $f = 4$"
+      ],
+      "explain": "Moving down puts tile 7 in place, so $g = 1$ and $h = 2$. Each of the other three moves gives $f = 1 + 4 = 5$."
+    },
+    {
+      "id": "puzzle-tile-distance",
+      "type": "mcq",
+      "topic": "15-puzzle",
+      "q": "Tile 6 is at row 2, column 1. Its goal is row 2, column 2. What does it add to the Manhattan distance?",
+      "correct": "1",
+      "wrong": [
+        "0",
+        "2",
+        "3"
+      ],
+      "explain": "The distance is $|2-2| + |1-2| = 1$. The blank is never counted."
+    },
+    {
+      "id": "puzzle-heuristics",
+      "type": "multi",
+      "topic": "15-puzzle",
+      "q": "Which statements about the misplaced-tiles and Manhattan heuristics are true?",
+      "correct": [
+        "Neither overestimates the moves remaining",
+        "Both leave out the blank",
+        "Manhattan distance is never smaller than the misplaced count"
+      ],
+      "wrong": [
+        "Misplaced tiles is usually the more informative one",
+        "Manhattan distance counts diagonal steps"
+      ],
+      "explain": "Every misplaced tile is at least one step from its goal, so Manhattan distance is at least the misplaced count."
+    },
+    {
+      "id": "puzzle-solvability",
+      "type": "mcq",
+      "topic": "15-puzzle",
+      "q": "A 4 × 4 board has its blank on an odd row counted from the bottom. When is it solvable?",
+      "correct": "When the number of inversions is even",
+      "wrong": [
+        "When the number of inversions is odd",
+        "When the number of inversions is zero",
+        "Always, whatever the inversions"
+      ],
+      "explain": "With the blank on an even row from the bottom, the number of inversions must be odd. Half of all arrangements are unsolvable."
+    },
+    {
+      "id": "implicit-constraints",
+      "type": "multi",
+      "topic": "Backtracking",
+      "q": "Which of these are **implicit** constraints in backtracking?",
+      "correct": [
+        "No two queens share a diagonal",
+        "Adjacent vertices have different colours"
+      ],
+      "wrong": [
+        "A queen's column is between 1 and $n$",
+        "A vertex colour is between 1 and $m$"
+      ],
+      "explain": "Implicit constraints say how the components relate to each other. Explicit constraints only list the allowed values of each component."
+    },
+    {
+      "id": "backtracking-order",
+      "type": "fill",
+      "topic": "Backtracking",
+      "q": "Backtracking searches the state-space tree in ___-first order. A node that may still lead to a solution is called ___.",
+      "blanks": [
+        [
+          "depth"
+        ],
+        [
+          "promising"
+        ]
+      ],
+      "explain": "Non-promising nodes are killed, so their subtrees are never generated."
+    },
+    {
+      "id": "queens-diagonal-test",
+      "type": "mcq",
+      "topic": "Backtracking",
+      "q": "Queens are at (row $i$, column $a$) and (row $k$, column $c$). When do they share a diagonal?",
+      "correct": "$|i - k| = |a - c|$",
+      "wrong": [
+        "$i + k = a + c$",
+        "$i - a = c - k$",
+        "$|i - a| = |k - c|$"
+      ],
+      "explain": "The row difference equals the column difference on both diagonal directions."
+    },
+    {
+      "id": "queens-4-solutions",
+      "type": "multi",
+      "topic": "Backtracking",
+      "q": "A 4-queens solution lists the queen's column in each row. Which are valid?",
+      "correct": [
+        "(2, 4, 1, 3)",
+        "(3, 1, 4, 2)"
+      ],
+      "wrong": [
+        "(1, 3, 2, 4)",
+        "(2, 4, 3, 1)",
+        "(1, 4, 2, 3)"
+      ],
+      "explain": "These two are the only solutions, and each is the mirror image of the other."
+    },
+    {
+      "id": "queens-solution-counts",
+      "type": "match",
+      "topic": "Backtracking",
+      "q": "Match each board size to its number of N-Queens solutions.",
+      "pairs": [
+        [
+          "$n = 3$",
+          "0"
+        ],
+        [
+          "$n = 4$",
+          "2"
+        ],
+        [
+          "$n = 5$",
+          "10"
+        ],
+        [
+          "$n = 6$",
+          "4"
+        ],
+        [
+          "$n = 8$",
+          "92"
+        ]
+      ],
+      "explain": "There is no solution for $n = 2$ or $n = 3$, and the count does not rise steadily with $n$."
+    },
+    {
+      "id": "queens-dead-end",
+      "type": "mcq",
+      "topic": "Backtracking",
+      "q": "In 4-queens, rows 1 and 2 hold queens in columns 1 and 3. What happens at row 3?",
+      "correct": "No column is safe, so the search backtracks to row 2",
+      "wrong": [
+        "Column 2 is safe, so the search goes on to row 4",
+        "Column 4 is safe, so the search goes on to row 4",
+        "No column is safe, so the search backtracks to row 1"
+      ],
+      "explain": "Column 1 is taken, columns 2 and 4 are on the diagonals of the row 2 queen, and column 3 is taken. Row 2 then tries column 4."
+    },
+    {
+      "id": "chromatic-number",
+      "type": "fill",
+      "topic": "Backtracking",
+      "q": "The smallest number of colours that colours a graph with no clashing neighbours is its ___ number. For a graph with edges 1-2, 1-4, 2-3, 2-4, 3-4 it is ___.",
+      "blanks": [
+        [
+          "chromatic"
+        ],
+        {
+          "number": 3
+        }
+      ],
+      "explain": "Vertices 2, 3 and 4 form a triangle, so 3 colours are needed. Vertex 1 can share the colour of vertex 3."
+    },
+    {
+      "id": "colouring-first",
+      "type": "mcq",
+      "topic": "Backtracking",
+      "q": "A graph has edges 1-2, 1-4, 2-3, 2-4, 3-4. Backtracking tries colours 1, 2, 3 in order for vertices 1 to 4. What is the first colouring found?",
+      "correct": "(1, 2, 1, 3)",
+      "wrong": [
+        "(1, 2, 3, 1)",
+        "(1, 2, 3, 2)",
+        "(1, 2, 1, 2)"
+      ],
+      "explain": "Vertex 3 is not adjacent to vertex 1, so it can reuse colour 1. Vertex 4 clashes with colours 1 and 2."
+    },
+    {
+      "id": "colouring-count",
+      "type": "fill",
+      "topic": "Backtracking",
+      "q": "A graph has edges 1-2, 1-4, 2-3, 2-4, 3-4. With 3 colours available it has ___ valid colourings, and with 2 colours it has ___.",
+      "blanks": [
+        {
+          "number": 6
+        },
+        {
+          "number": 0
+        }
+      ],
+      "explain": "There is one pattern, and its colours can be renamed in $3! = 6$ ways. The triangle 2-3-4 rules out 2 colours."
+    },
+    {
+      "id": "exponential-worst-cases",
+      "type": "match",
+      "topic": "Backtracking",
+      "q": "Match each algorithm to its worst-case bound.",
+      "pairs": [
+        [
+          "N-Queens by backtracking",
+          "$O(n!)$"
+        ],
+        [
+          "Graph colouring with $m$ colours",
+          "$O(n \\cdot m^n)$"
+        ],
+        [
+          "0/1 knapsack by branch and bound",
+          "$O(2^n)$"
+        ]
+      ],
+      "extra": [
+        "$O(n^3)$"
+      ],
+      "explain": "Pruning usually removes much of the tree, but the worst case is still exponential or larger."
+    }
+  ]
+}
