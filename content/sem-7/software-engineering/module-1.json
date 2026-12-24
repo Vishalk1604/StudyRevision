@@ -1,0 +1,1759 @@
+{
+  "title": "Software Process Models",
+  "sources": [
+    "Module 1/Module 1 - Slides.pdf",
+    "Module 1/Module 1 - Study Notes.docx",
+    "Modules 1-2 Combined/Modules 1-2 - Important Topics.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Question Bank.pdf"
+  ],
+  "questions": [
+    {
+      "id": "se-definition-words",
+      "type": "fill",
+      "topic": "Software basics",
+      "q": "Software Engineering is the ___, disciplined and ___ approach to the development, operation and ___ of software.",
+      "blanks": [
+        [
+          "systematic"
+        ],
+        [
+          "measurable",
+          "quantifiable"
+        ],
+        [
+          "maintenance"
+        ]
+      ],
+      "explain": "Systematic means defined steps, disciplined means following rules and standards, and measurable means quality, cost and time can be measured."
+    },
+    {
+      "id": "se-definition-meaning",
+      "type": "match",
+      "topic": "Software basics",
+      "q": "Match each word in the definition of Software Engineering to its meaning.",
+      "pairs": [
+        [
+          "Systematic",
+          "Developed through properly defined steps"
+        ],
+        [
+          "Disciplined",
+          "Following rules, standards and procedures"
+        ],
+        [
+          "Measurable",
+          "Quality, cost and time can be quantified"
+        ],
+        [
+          "Operation",
+          "Running and using the software"
+        ],
+        [
+          "Maintenance",
+          "Updating and fixing software after delivery"
+        ]
+      ],
+      "extra": [
+        "Creating new software applications"
+      ],
+      "explain": "The first three words describe the approach, and the last two are activities it is applied to."
+    },
+    {
+      "id": "software-definition",
+      "type": "mcq",
+      "topic": "Software basics",
+      "q": "Which description of software is the most complete?",
+      "correct": "Programs, procedures, data and related documentation",
+      "wrong": [
+        "Source code and the compiler that translates it",
+        "Executable programs stored on a hardware device",
+        "Programs and the hardware they are installed on"
+      ],
+      "explain": "Software is more than code: procedures, data and documentation are part of it."
+    },
+    {
+      "id": "need-for-se",
+      "type": "multi",
+      "topic": "Software basics",
+      "q": "Which of these are reasons Software Engineering is needed?",
+      "correct": [
+        "Handling complexity by splitting work into modules",
+        "Reducing development cost through planning",
+        "Coordinating the work of many developers",
+        "Making later maintenance easier"
+      ],
+      "wrong": [
+        "Removing the need for customer involvement",
+        "Guaranteeing that requirements never change"
+      ],
+      "explain": "The seven reasons are complexity, cost, time, quality, maintenance, team coordination and customer satisfaction."
+    },
+    {
+      "id": "software-characteristics",
+      "type": "multi",
+      "topic": "Software basics",
+      "q": "Which statements describe the characteristics of software?",
+      "correct": [
+        "It is developed, not manufactured",
+        "It is intangible",
+        "It is mostly custom-built",
+        "It does not physically wear out"
+      ],
+      "wrong": [
+        "It degrades physically with use, like hardware",
+        "Its main cost is physical production"
+      ],
+      "explain": "Software has no physical form, so it is neither manufactured nor worn out in the way hardware is."
+    },
+    {
+      "id": "software-wear-out",
+      "type": "mcq",
+      "topic": "Software basics",
+      "q": "Software does not wear out, yet an old system can still start to cause problems. Why?",
+      "correct": "Modifications and changing requirements or environment",
+      "wrong": [
+        "Its instructions decay physically over long use",
+        "Its storage medium slowly rewrites the program",
+        "Repeated execution uses up its intangible parts"
+      ],
+      "explain": "There is no physical wear, but software becomes outdated or picks up problems as it is changed and its surroundings change."
+    },
+    {
+      "id": "software-categories",
+      "type": "match",
+      "topic": "Software basics",
+      "q": "Match each category of software to its example.",
+      "pairs": [
+        [
+          "System software",
+          "Linux"
+        ],
+        [
+          "Application software",
+          "MS Excel"
+        ],
+        [
+          "Engineering software",
+          "MATLAB"
+        ],
+        [
+          "Embedded software",
+          "Washing machine controller"
+        ],
+        [
+          "Web application",
+          "Gmail"
+        ],
+        [
+          "AI software",
+          "ChatGPT"
+        ]
+      ],
+      "explain": "System software manages hardware and resources, while embedded software controls a specific device."
+    },
+    {
+      "id": "category-embedded",
+      "type": "mcq",
+      "topic": "Software basics",
+      "q": "The program inside a microwave oven that reads the keypad and controls the heating belongs to which category?",
+      "correct": "Embedded software",
+      "wrong": [
+        "System software",
+        "Engineering software",
+        "Application software"
+      ],
+      "explain": "Embedded software controls devices and machines."
+    },
+    {
+      "id": "evolution-eras",
+      "type": "match",
+      "topic": "Evolution",
+      "q": "Match each period to its main development.",
+      "pairs": [
+        [
+          "1940s–1950s",
+          "Machine and assembly language"
+        ],
+        [
+          "1960s",
+          "Software crisis"
+        ],
+        [
+          "1980s",
+          "Structured analysis and modular programming"
+        ],
+        [
+          "1990s",
+          "Object-oriented development"
+        ],
+        [
+          "2000s",
+          "Agile development"
+        ],
+        [
+          "2010s–present",
+          "Cloud, DevOps and AI"
+        ]
+      ],
+      "explain": "The birth of Software Engineering sits between the crisis and the structured era, in the late 1960s and 1970s."
+    },
+    {
+      "id": "nato-conference",
+      "type": "fill",
+      "topic": "Evolution",
+      "q": "Software Engineering gained formal recognition at the ___ Software Engineering Conference held in the year ___.",
+      "blanks": [
+        [
+          "NATO"
+        ],
+        {
+          "number": 1968
+        }
+      ],
+      "explain": "The 1968 NATO conference was a response to the software crisis."
+    },
+    {
+      "id": "software-crisis-problems",
+      "type": "multi",
+      "topic": "Evolution",
+      "q": "Which problems marked the software crisis of the 1960s?",
+      "correct": [
+        "Projects finished late",
+        "Development costs rose",
+        "Software contained many errors",
+        "Maintenance became difficult"
+      ],
+      "wrong": [
+        "Object-oriented languages replaced older ones",
+        "Customers refused frequent releases"
+      ],
+      "explain": "Projects were late, over budget, buggy and hard to maintain, and often did not meet customer requirements."
+    },
+    {
+      "id": "waterfall-era",
+      "type": "mcq",
+      "topic": "Evolution",
+      "q": "In which period did the Waterfall Model become an important early development approach?",
+      "correct": "Late 1960s–1970s",
+      "wrong": [
+        "1940s–1950s",
+        "1980s",
+        "1990s"
+      ],
+      "explain": "It appeared in the birth-of-Software-Engineering phase, along with structured programming."
+    },
+    {
+      "id": "devops-meaning",
+      "type": "mcq",
+      "topic": "Evolution",
+      "q": "What does DevOps combine?",
+      "correct": "Software development and IT operations",
+      "wrong": [
+        "Device drivers and operating systems",
+        "Development tools and object-oriented design",
+        "Developer training and project operations"
+      ],
+      "explain": "DevOps joins development and IT operations, and is part of modern Software Engineering."
+    },
+    {
+      "id": "oo-era-features",
+      "type": "multi",
+      "topic": "Evolution",
+      "q": "Which developments belong to the object-oriented era of the 1990s?",
+      "correct": [
+        "Greater code reusability",
+        "Inheritance and encapsulation",
+        "Popularity of C++ and Java"
+      ],
+      "wrong": [
+        "Wide adoption of Scrum and XP",
+        "Continuous integration and delivery",
+        "Programs written in assembly language"
+      ],
+      "explain": "Scrum and XP spread in the 2000s, CI/CD came after 2010, and assembly belongs to the 1940s–1950s."
+    },
+    {
+      "id": "framework-order",
+      "type": "fill",
+      "topic": "Process and layers",
+      "q": "The five framework activities in order are Communication, ___, ___, Construction and ___.",
+      "blanks": [
+        [
+          "planning"
+        ],
+        [
+          "modeling",
+          "modelling"
+        ],
+        [
+          "deployment"
+        ]
+      ],
+      "explain": "Understand the need, plan it, design it, build and test it, then deliver it."
+    },
+    {
+      "id": "framework-tasks",
+      "type": "match",
+      "topic": "Process and layers",
+      "q": "Match each framework activity to a task done in it.",
+      "pairs": [
+        [
+          "Communication",
+          "Gathering requirements"
+        ],
+        [
+          "Planning",
+          "Estimating cost and scheduling time"
+        ],
+        [
+          "Modeling",
+          "Designing the database and architecture"
+        ],
+        [
+          "Construction",
+          "Coding and unit testing"
+        ],
+        [
+          "Deployment",
+          "Installing the software and training users"
+        ]
+      ],
+      "explain": "Testing belongs to Construction, and collecting customer feedback belongs to Deployment."
+    },
+    {
+      "id": "testing-activity",
+      "type": "mcq",
+      "topic": "Process and layers",
+      "q": "In the generic process framework, testing is part of which activity?",
+      "correct": "Construction",
+      "wrong": [
+        "Modeling",
+        "Deployment",
+        "Planning"
+      ],
+      "explain": "Construction has two parts: coding and testing."
+    },
+    {
+      "id": "risk-identification-activity",
+      "type": "mcq",
+      "topic": "Process and layers",
+      "q": "A team lists project risks, allocates staff and prepares a schedule. Which framework activity is this?",
+      "correct": "Planning",
+      "wrong": [
+        "Communication",
+        "Modeling",
+        "Construction"
+      ],
+      "explain": "Planning covers cost, time, resources, task assignment and risk identification."
+    },
+    {
+      "id": "umbrella-definition",
+      "type": "mcq",
+      "topic": "Process and layers",
+      "q": "What makes an activity an umbrella activity?",
+      "correct": "It supports the project throughout, not in one phase",
+      "wrong": [
+        "It is performed once, before communication begins",
+        "It is carried out only by the customer",
+        "It replaces a framework activity on small projects"
+      ],
+      "explain": "Umbrella activities run across all the framework activities to support quality and project management."
+    },
+    {
+      "id": "umbrella-list",
+      "type": "multi",
+      "topic": "Process and layers",
+      "q": "Which of these are umbrella activities?",
+      "correct": [
+        "Risk management",
+        "Software configuration management",
+        "Formal technical reviews",
+        "Software quality assurance"
+      ],
+      "wrong": [
+        "Architecture design",
+        "Requirement gathering",
+        "Coding"
+      ],
+      "explain": "The others belong to framework activities: Modeling, Communication and Construction."
+    },
+    {
+      "id": "layers-order",
+      "type": "fill",
+      "topic": "Process and layers",
+      "q": "From the foundation upwards, the four layers of Software Engineering are ___, ___, ___ and ___.",
+      "blanks": [
+        [
+          "quality focus",
+          "quality",
+          "a quality focus"
+        ],
+        [
+          "process"
+        ],
+        [
+          "methods",
+          "method"
+        ],
+        [
+          "tools",
+          "tool"
+        ]
+      ],
+      "explain": "Quality focus is the base on which process, methods and tools rest."
+    },
+    {
+      "id": "layers-role",
+      "type": "match",
+      "topic": "Process and layers",
+      "q": "Match each layer to its role.",
+      "pairs": [
+        [
+          "Quality focus",
+          "Foundation that drives continuous improvement"
+        ],
+        [
+          "Process",
+          "Framework that sets the sequence of activities"
+        ],
+        [
+          "Methods",
+          "Technical procedures for how to do the work"
+        ],
+        [
+          "Tools",
+          "Automated or semi-automated support"
+        ]
+      ],
+      "explain": "Process says what happens and when; methods say how to do it."
+    },
+    {
+      "id": "tools-examples",
+      "type": "match",
+      "topic": "Process and layers",
+      "q": "Match each tool to its use.",
+      "pairs": [
+        [
+          "IntelliJ IDEA",
+          "Coding"
+        ],
+        [
+          "Git",
+          "Version control"
+        ],
+        [
+          "Selenium",
+          "Automation testing"
+        ],
+        [
+          "Jira",
+          "Project management"
+        ],
+        [
+          "MySQL",
+          "Database management"
+        ]
+      ],
+      "explain": "All of these belong to the tools layer."
+    },
+    {
+      "id": "layer-methods-example",
+      "type": "mcq",
+      "topic": "Process and layers",
+      "q": "A team follows a defined technique for requirement analysis and another for designing test cases. Which layer do these techniques belong to?",
+      "correct": "Methods",
+      "wrong": [
+        "Process",
+        "Tools",
+        "Quality focus"
+      ],
+      "explain": "Methods are the technical how-to for analysis, design, coding, testing and maintenance."
+    },
+    {
+      "id": "product-vs-process",
+      "type": "multi",
+      "topic": "Process and layers",
+      "q": "Which statements describe the software process rather than the product?",
+      "correct": [
+        "It represents how software is developed",
+        "It is followed by the development team",
+        "It consists of activities, actions and tasks"
+      ],
+      "wrong": [
+        "It is the final output",
+        "It is delivered to the customer",
+        "It includes programs and documentation"
+      ],
+      "explain": "The product is what is built, and the process is how it is built."
+    },
+    {
+      "id": "process-product-link",
+      "type": "mcq",
+      "topic": "Process and layers",
+      "q": "How does the process relate to the product?",
+      "correct": "A well-defined process helps produce a high-quality product",
+      "wrong": [
+        "A good product always proves the process was good",
+        "Process affects cost but has no effect on quality",
+        "The process is delivered together with the product"
+      ],
+      "explain": "Product quality depends on the process, along with methods, tools and quality assurance."
+    },
+    {
+      "id": "waterfall-other-name",
+      "type": "fill",
+      "topic": "Waterfall and incremental",
+      "q": "The Waterfall Model is also known as the ___ Sequential Model.",
+      "blanks": [
+        [
+          "linear"
+        ]
+      ],
+      "explain": "Phases run one after another, and each phase's output is the next one's input."
+    },
+    {
+      "id": "waterfall-payroll",
+      "type": "match",
+      "topic": "Waterfall and incremental",
+      "q": "For a payroll system built with Waterfall, match each phase to its activity.",
+      "pairs": [
+        [
+          "Requirement analysis",
+          "Collect employee salary requirements"
+        ],
+        [
+          "Design",
+          "Plan the salary calculation and database"
+        ],
+        [
+          "Coding",
+          "Develop the payroll software"
+        ],
+        [
+          "Testing",
+          "Check the salary calculations"
+        ],
+        [
+          "Deployment",
+          "Install the software in the organization"
+        ],
+        [
+          "Maintenance",
+          "Update tax rules and salary policies"
+        ]
+      ],
+      "explain": "Changing tax rules after delivery is adapting the software, which is maintenance."
+    },
+    {
+      "id": "waterfall-srs-phase",
+      "type": "mcq",
+      "topic": "Waterfall and incremental",
+      "q": "In the Waterfall Model, in which phase is the SRS prepared?",
+      "correct": "Requirement analysis",
+      "wrong": [
+        "System design",
+        "Implementation",
+        "Testing"
+      ],
+      "explain": "The SRS records the functional and non-functional requirements gathered in this phase."
+    },
+    {
+      "id": "waterfall-when",
+      "type": "multi",
+      "topic": "Waterfall and incremental",
+      "q": "When is the Waterfall Model a suitable choice?",
+      "correct": [
+        "Requirements are clearly defined",
+        "The project scope is fixed",
+        "The technology is well understood"
+      ],
+      "wrong": [
+        "The customer wants features early",
+        "Requirements are expected to evolve",
+        "The project has high unknown risks"
+      ],
+      "explain": "Waterfall handles change poorly, so it needs stable requirements and few unknowns."
+    },
+    {
+      "id": "waterfall-disadvantages",
+      "type": "multi",
+      "topic": "Waterfall and incremental",
+      "q": "Which are disadvantages of the Waterfall Model?",
+      "correct": [
+        "Working software is available only late",
+        "Errors found late are expensive to fix",
+        "Customer involvement is limited after requirements"
+      ],
+      "wrong": [
+        "Phases have no clear deliverables",
+        "Documentation is usually missing",
+        "It is hard to understand and manage"
+      ],
+      "explain": "Clear phases, deliverables and documentation are its strengths."
+    },
+    {
+      "id": "incremental-definition",
+      "type": "mcq",
+      "topic": "Waterfall and incremental",
+      "q": "What is delivered in the Incremental Model?",
+      "correct": "A series of working versions, each adding functionality",
+      "wrong": [
+        "One complete system after all phases are finished",
+        "A set of mock-ups that are later thrown away",
+        "Design documents first and working code at the end"
+      ],
+      "explain": "Each increment extends the previous version until the system is complete."
+    },
+    {
+      "id": "incremental-disadvantages",
+      "type": "multi",
+      "topic": "Waterfall and incremental",
+      "q": "Which are disadvantages of the Incremental Model?",
+      "correct": [
+        "It needs good planning and architecture up front",
+        "Integrating increments can be difficult",
+        "Poorly planned increments can raise cost"
+      ],
+      "wrong": [
+        "No working software exists until the end",
+        "Feedback cannot be collected between deliveries",
+        "It cannot be used when modules are independent"
+      ],
+      "explain": "Early working software and feedback after each increment are its advantages, and independent modules suit it well."
+    },
+    {
+      "id": "attendance-model-choice",
+      "type": "mcq",
+      "topic": "Waterfall and incremental",
+      "q": "A college must have attendance recording first, and analytics and alerts can follow later. Which model fits best?",
+      "correct": "Incremental",
+      "wrong": [
+        "Waterfall",
+        "Formal Methods",
+        "Spiral"
+      ],
+      "explain": "The most important feature is delivered first as a usable version, and later increments add the rest."
+    },
+    {
+      "id": "hostel-portal-model",
+      "type": "mcq",
+      "topic": "Waterfall and incremental",
+      "q": "A hostel portal has fixed eligibility rules, but staff are still debating how waitlists should work. Which approach suits it, and why?",
+      "correct": "Incremental: build the stable part and add waitlists later",
+      "wrong": [
+        "Waterfall: freeze a guess at the waitlist rules now",
+        "Waterfall: wait until every rule has been agreed",
+        "Incremental: start with the waitlist and add eligibility later"
+      ],
+      "explain": "The stable rules can be baselined and delivered while the undecided part moves to a later increment."
+    },
+    {
+      "id": "prescriptive-classification",
+      "type": "mcq",
+      "topic": "Evolutionary models",
+      "q": "In the classification of prescriptive process models, the RAD model is grouped under which category?",
+      "correct": "Incremental process models",
+      "wrong": [
+        "Evolutionary models",
+        "Waterfall model",
+        "Specialized models"
+      ],
+      "explain": "The incremental category contains the Incremental model and RAD."
+    },
+    {
+      "id": "evolutionary-traits",
+      "type": "multi",
+      "topic": "Evolutionary models",
+      "q": "Which are characteristics of evolutionary models?",
+      "correct": [
+        "Development in repeated cycles",
+        "Working versions built gradually",
+        "Suited to uncertain requirements"
+      ],
+      "wrong": [
+        "All requirements frozen at the start",
+        "Customer sees the software only at the end"
+      ],
+      "explain": "The software evolves through feedback, so requirements may change along the way."
+    },
+    {
+      "id": "prototyping-order",
+      "type": "fill",
+      "topic": "Evolutionary models",
+      "q": "The steps of the Prototyping Model are Communication, Quick ___, Quick design, Prototype ___, Deployment and customer feedback, and ___.",
+      "blanks": [
+        [
+          "plan",
+          "planning"
+        ],
+        [
+          "construction"
+        ],
+        [
+          "refinement"
+        ]
+      ],
+      "explain": "The refinement step repeats until the requirements are clear."
+    },
+    {
+      "id": "quick-design-focus",
+      "type": "mcq",
+      "topic": "Evolutionary models",
+      "q": "What does the quick design in the Prototyping Model mainly focus on?",
+      "correct": "The user interface",
+      "wrong": [
+        "The database schema",
+        "The security design",
+        "The deployment plan"
+      ],
+      "explain": "The prototype exists to get customer reactions, so the visible parts come first."
+    },
+    {
+      "id": "prototype-types",
+      "type": "fill",
+      "topic": "Evolutionary models",
+      "q": "A ___ prototype is discarded once the requirements are clear, while an ___ prototype is refined until it becomes the final product.",
+      "blanks": [
+        [
+          "throwaway",
+          "throw away"
+        ],
+        [
+          "evolutionary"
+        ]
+      ],
+      "explain": "With a throwaway prototype, the real software is developed separately."
+    },
+    {
+      "id": "throwaway-choice",
+      "type": "mcq",
+      "topic": "Evolutionary models",
+      "q": "Teachers and students disagree on how overdue work should be displayed on a dashboard. Why is a throwaway prototype a good way to settle it?",
+      "correct": "Several designs can be compared cheaply before building",
+      "wrong": [
+        "It delivers real functionality to both groups at once",
+        "It removes the need to write the requirement in the SRS",
+        "It becomes the final dashboard with no further work"
+      ],
+      "explain": "The problem is an unclear requirement, not missing functionality, so cheap mock-ups are enough to reach agreement."
+    },
+    {
+      "id": "prototyping-disadvantages",
+      "type": "multi",
+      "topic": "Evolutionary models",
+      "q": "Which are disadvantages of the Prototyping Model?",
+      "correct": [
+        "The customer may mistake the prototype for the final product",
+        "Developers may neglect proper design and documentation",
+        "Frequent changes can increase development time"
+      ],
+      "wrong": [
+        "Feedback arrives only after deployment",
+        "Usability problems stay hidden until the end",
+        "It cannot be used when requirements are unclear"
+      ],
+      "explain": "Early feedback, early usability checks and clarifying unclear requirements are its advantages."
+    },
+    {
+      "id": "spiral-quadrants",
+      "type": "fill",
+      "topic": "Evolutionary models",
+      "q": "The four quadrants of the Spiral Model are Planning, ___, ___ and Customer evaluation.",
+      "blanks": [
+        [
+          "risk analysis"
+        ],
+        [
+          "engineering"
+        ]
+      ],
+      "explain": "Feedback from customer evaluation is used to plan the next spiral."
+    },
+    {
+      "id": "spiral-key",
+      "type": "mcq",
+      "topic": "Evolutionary models",
+      "q": "What most clearly sets the Spiral Model apart from other models?",
+      "correct": "Risk analysis in every cycle",
+      "wrong": [
+        "Delivery of features in fixed-length sprints",
+        "Mathematical proof of each specification",
+        "Assembly from ready-made components"
+      ],
+      "explain": "It combines iterative development with systematic risk analysis."
+    },
+    {
+      "id": "spiral-activities",
+      "type": "match",
+      "topic": "Evolutionary models",
+      "q": "Match each Spiral quadrant to what happens in it.",
+      "pairs": [
+        [
+          "Planning",
+          "Identify objectives, resources and constraints"
+        ],
+        [
+          "Risk analysis",
+          "Evaluate what could go wrong and plan solutions"
+        ],
+        [
+          "Engineering",
+          "Design, develop and test the software"
+        ],
+        [
+          "Customer evaluation",
+          "Review the version and give feedback"
+        ]
+      ],
+      "explain": "Every spiral passes through all four quadrants."
+    },
+    {
+      "id": "spiral-when",
+      "type": "multi",
+      "topic": "Evolutionary models",
+      "q": "For which projects is the Spiral Model suitable?",
+      "correct": [
+        "Aerospace and defense software",
+        "Large banking systems",
+        "High-risk projects with changing requirements"
+      ],
+      "wrong": [
+        "Small projects with a tight budget",
+        "Projects that need a firm completion date early"
+      ],
+      "explain": "It is expensive, complex to manage and hard to predict in time, so it does not pay off on small projects."
+    },
+    {
+      "id": "rad-phases",
+      "type": "fill",
+      "topic": "RAD, concurrent and specialized",
+      "q": "The phases of the RAD model are ___ modeling, ___ modeling, ___ modeling, Application generation, and Testing and turnover.",
+      "blanks": [
+        [
+          "business"
+        ],
+        [
+          "data"
+        ],
+        [
+          "process"
+        ]
+      ],
+      "explain": "Business goals come first, then the data they need, then the operations on that data."
+    },
+    {
+      "id": "rad-phase-meaning",
+      "type": "match",
+      "topic": "RAD, concurrent and specialized",
+      "q": "Match each RAD phase to its purpose.",
+      "pairs": [
+        [
+          "Business modeling",
+          "Identify information flow and business functions"
+        ],
+        [
+          "Data modeling",
+          "Define data objects and their relationships"
+        ],
+        [
+          "Process modeling",
+          "Define the operations that process the data"
+        ],
+        [
+          "Application generation",
+          "Build with reusable components and automated tools"
+        ],
+        [
+          "Testing and turnover",
+          "Test, integrate and deliver to the customer"
+        ]
+      ],
+      "explain": "RAD gains speed mainly in application generation, through reuse and tools."
+    },
+    {
+      "id": "rad-unsuitable",
+      "type": "mcq",
+      "topic": "RAD, concurrent and specialized",
+      "q": "When is RAD a poor choice?",
+      "correct": "The system cannot be divided into independent modules",
+      "wrong": [
+        "Reusable components are already available",
+        "Customers can take part throughout the project",
+        "The requirements are reasonably clear"
+      ],
+      "explain": "RAD depends on modularity, reuse, skilled developers and active customers."
+    },
+    {
+      "id": "concurrent-states",
+      "type": "match",
+      "topic": "RAD, concurrent and specialized",
+      "q": "In the Concurrent Development Model, match each state to its meaning.",
+      "pairs": [
+        [
+          "Inactive",
+          "The activity has not started"
+        ],
+        [
+          "Under development",
+          "The activity is being performed"
+        ],
+        [
+          "Under review",
+          "The work is being evaluated"
+        ],
+        [
+          "Awaiting changes",
+          "Changes are required"
+        ],
+        [
+          "Under revision",
+          "Required changes are being made"
+        ],
+        [
+          "Completed",
+          "The activity is finished"
+        ]
+      ],
+      "explain": "Awaiting changes means a change is needed; under revision means someone is making it."
+    },
+    {
+      "id": "concurrent-transition",
+      "type": "mcq",
+      "topic": "RAD, concurrent and specialized",
+      "q": "In the Concurrent Development Model, what causes an activity to move from one state to another?",
+      "correct": "Events",
+      "wrong": [
+        "The end of a fixed sprint",
+        "Completion of all earlier phases",
+        "The start of a new spiral"
+      ],
+      "explain": "Activities progress independently and change state in response to events."
+    },
+    {
+      "id": "fee-rule-change",
+      "type": "mcq",
+      "topic": "RAD, concurrent and specialized",
+      "q": "Design work is under review when an approved fee-rule change arrives. In the Concurrent Development Model, which state does the design move to next?",
+      "correct": "Awaiting changes",
+      "wrong": [
+        "Inactive",
+        "Completed",
+        "Under development"
+      ],
+      "explain": "The change is required but not yet being made. Once work on it starts, the state becomes under revision."
+    },
+    {
+      "id": "specialized-models",
+      "type": "match",
+      "topic": "RAD, concurrent and specialized",
+      "q": "Match each specialized process model to its central idea.",
+      "pairs": [
+        [
+          "Component-Based Development",
+          "Assembling reusable software units"
+        ],
+        [
+          "Formal Methods",
+          "Mathematical specification and verification"
+        ],
+        [
+          "Aspect-Oriented Development",
+          "Separating cross-cutting concerns"
+        ]
+      ],
+      "extra": [
+        "Analyzing risk in every cycle"
+      ],
+      "explain": "Each model targets a specific kind of project or need."
+    },
+    {
+      "id": "cross-cutting-concerns",
+      "type": "multi",
+      "topic": "RAD, concurrent and specialized",
+      "q": "Which of these are typical cross-cutting concerns?",
+      "correct": [
+        "Logging",
+        "Authentication",
+        "Transaction management",
+        "Error handling"
+      ],
+      "wrong": [
+        "Calculating a student's fee",
+        "Searching a product catalogue"
+      ],
+      "explain": "Cross-cutting concerns affect many parts of an application. Fee calculation and catalogue search are main business logic."
+    },
+    {
+      "id": "formal-methods-use",
+      "type": "mcq",
+      "topic": "RAD, concurrent and specialized",
+      "q": "Which project gains the most from the Formal Methods Model?",
+      "correct": "A railway control system",
+      "wrong": [
+        "A college event website",
+        "A prototype shopping app",
+        "A small office attendance sheet"
+      ],
+      "explain": "Its cost and need for mathematical expertise are justified in safety-critical systems."
+    },
+    {
+      "id": "cbd-disadvantages",
+      "type": "multi",
+      "topic": "RAD, concurrent and specialized",
+      "q": "Which are disadvantages of Component-Based Development?",
+      "correct": [
+        "Suitable components may be hard to find",
+        "Components may have compatibility problems",
+        "Customization may be limited"
+      ],
+      "wrong": [
+        "It increases development time",
+        "It prevents code reuse",
+        "It needs mathematical expertise"
+      ],
+      "explain": "Shorter development and reuse are its advantages, and mathematical expertise is a need of Formal Methods."
+    },
+    {
+      "id": "model-best-for",
+      "type": "match",
+      "topic": "RAD, concurrent and specialized",
+      "q": "Match each process model to the situation it suits best.",
+      "pairs": [
+        [
+          "Waterfall",
+          "Fixed requirements"
+        ],
+        [
+          "Prototyping",
+          "Unclear requirements"
+        ],
+        [
+          "Spiral",
+          "Large, high-risk projects"
+        ],
+        [
+          "RAD",
+          "Short development time"
+        ],
+        [
+          "Concurrent",
+          "Multiple development teams"
+        ],
+        [
+          "Formal Methods",
+          "Safety-critical systems"
+        ]
+      ],
+      "explain": "Choosing a model starts with what is most uncertain or most constrained in the project."
+    },
+    {
+      "id": "up-phases",
+      "type": "fill",
+      "topic": "Unified Process",
+      "q": "The four phases of the Unified Process are Inception, ___, Construction and ___.",
+      "blanks": [
+        [
+          "elaboration"
+        ],
+        [
+          "transition"
+        ]
+      ],
+      "explain": "Set the scope, settle the architecture, build the product, then hand it to users."
+    },
+    {
+      "id": "up-phase-activity",
+      "type": "match",
+      "topic": "Unified Process",
+      "q": "Match each Unified Process phase to its main work.",
+      "pairs": [
+        [
+          "Inception",
+          "Define scope and check feasibility"
+        ],
+        [
+          "Elaboration",
+          "Establish the architecture and address technical risks"
+        ],
+        [
+          "Construction",
+          "Code, integrate and test the product"
+        ],
+        [
+          "Transition",
+          "Beta testing, training and delivery to users"
+        ]
+      ],
+      "explain": "The major architectural risks are handled before most of the coding starts."
+    },
+    {
+      "id": "up-beta-testing",
+      "type": "mcq",
+      "topic": "Unified Process",
+      "q": "In which Unified Process phase does beta testing take place?",
+      "correct": "Transition",
+      "wrong": [
+        "Construction",
+        "Elaboration",
+        "Inception"
+      ],
+      "explain": "Beta testing needs end users in the operational environment, which is what Transition is about."
+    },
+    {
+      "id": "up-characteristics",
+      "type": "multi",
+      "topic": "Unified Process",
+      "q": "Which are characteristics of the Unified Process?",
+      "correct": [
+        "Use-case driven",
+        "Architecture-centric",
+        "Iterative and incremental",
+        "Risk-focused"
+      ],
+      "wrong": [
+        "Strictly sequential",
+        "Free of documentation"
+      ],
+      "explain": "It needs proper planning and documentation, which adds management overhead."
+    },
+    {
+      "id": "agile-manifesto",
+      "type": "match",
+      "topic": "Agile values and principles",
+      "q": "Complete each Agile value: match what is valued more to what it is valued over.",
+      "pairs": [
+        [
+          "Individuals and interactions",
+          "Processes and tools"
+        ],
+        [
+          "Working software",
+          "Comprehensive documentation"
+        ],
+        [
+          "Customer collaboration",
+          "Contract negotiation"
+        ],
+        [
+          "Responding to change",
+          "Following a plan"
+        ]
+      ],
+      "explain": "The items on the right still have value, but the ones on the left matter more."
+    },
+    {
+      "id": "agile-counts",
+      "type": "fill",
+      "topic": "Agile values and principles",
+      "q": "The Agile Manifesto has ___ core values, supported by ___ principles.",
+      "blanks": [
+        {
+          "number": 4
+        },
+        {
+          "number": 12
+        }
+      ],
+      "explain": "The values set the priorities, and the principles describe how to work by them."
+    },
+    {
+      "id": "agile-progress-measure",
+      "type": "mcq",
+      "topic": "Agile values and principles",
+      "q": "According to the Agile principles, what is the primary measure of progress?",
+      "correct": "Working software",
+      "wrong": [
+        "Completed documents",
+        "Hours spent by the team",
+        "Percentage of the plan followed"
+      ],
+      "explain": "Documents and plans do not show that anything usable exists."
+    },
+    {
+      "id": "agile-simplicity",
+      "type": "mcq",
+      "topic": "Agile values and principles",
+      "q": "How do the Agile principles describe simplicity?",
+      "correct": "The art of maximizing the amount of work not done",
+      "wrong": [
+        "The habit of writing the fewest possible tests",
+        "The practice of delivering the easiest features first",
+        "The rule of keeping every team as small as possible"
+      ],
+      "explain": "The team avoids unnecessary features and activities."
+    },
+    {
+      "id": "agile-principles-true",
+      "type": "multi",
+      "topic": "Agile values and principles",
+      "q": "Which statements agree with the Agile principles?",
+      "correct": [
+        "Changing requirements are welcome, even late in development",
+        "Business people and developers work together throughout",
+        "The best designs emerge from self-organizing teams",
+        "The team reflects at regular intervals and adjusts"
+      ],
+      "wrong": [
+        "Teams should speed up as the deadline approaches",
+        "Written reports are the best way to share information"
+      ],
+      "explain": "Agile promotes a sustainable pace and sees face-to-face conversation as the most effective communication."
+    },
+    {
+      "id": "waterfall-vs-agile",
+      "type": "multi",
+      "topic": "Agile values and principles",
+      "q": "Compared with Waterfall, which statements are true of Agile?",
+      "correct": [
+        "Testing is integrated throughout development",
+        "Customer involvement is continuous",
+        "Documentation follows project needs"
+      ],
+      "wrong": [
+        "Requirements are usually fixed at the beginning",
+        "Delivery comes after major development is complete",
+        "Work moves by defined roles and handoffs"
+      ],
+      "explain": "The other three describe traditional development."
+    },
+    {
+      "id": "agile-practices",
+      "type": "match",
+      "topic": "Agile management and risk",
+      "q": "Match each Agile management practice to its meaning.",
+      "pairs": [
+        [
+          "Product backlog",
+          "Prioritized list of features, improvements and fixes"
+        ],
+        [
+          "Sprint planning",
+          "Selecting the work for the coming sprint"
+        ],
+        [
+          "Daily stand-up",
+          "Short meeting on progress and blockers"
+        ],
+        [
+          "Sprint review",
+          "Demonstrating completed work to stakeholders"
+        ],
+        [
+          "Sprint retrospective",
+          "Discussing how the process can improve"
+        ],
+        [
+          "Time-boxing",
+          "Giving an activity a fixed amount of time"
+        ]
+      ],
+      "explain": "The review looks at the product, and the retrospective looks at the process."
+    },
+    {
+      "id": "scrum-roles",
+      "type": "match",
+      "topic": "Agile management and risk",
+      "q": "Match each responsibility to the Scrum role.",
+      "pairs": [
+        [
+          "Prioritizes the backlog",
+          "Product Owner"
+        ],
+        [
+          "Removes obstacles for the team",
+          "Scrum Master"
+        ],
+        [
+          "Design, build and test the increment",
+          "Developers"
+        ]
+      ],
+      "extra": [
+        "Project sponsor"
+      ],
+      "explain": "The Product Owner decides what matters, and the Scrum Master helps the team follow Scrum."
+    },
+    {
+      "id": "standup-questions",
+      "type": "multi",
+      "topic": "Agile management and risk",
+      "q": "Which questions are traditionally asked in a daily stand-up?",
+      "correct": [
+        "What did I complete yesterday?",
+        "What will I work on today?",
+        "Are there any blockers?"
+      ],
+      "wrong": [
+        "Which features should the customer pay for?",
+        "How did the last sprint's process go?"
+      ],
+      "explain": "The stand-up is kept short, for example 15 minutes. Process discussion belongs in the retrospective."
+    },
+    {
+      "id": "backlog-refinement",
+      "type": "mcq",
+      "topic": "Agile management and risk",
+      "q": "Reviewing, clarifying, estimating and prioritizing backlog items is called what?",
+      "correct": "Backlog refinement",
+      "wrong": [
+        "Sprint retrospective",
+        "Sprint review",
+        "Time-boxing"
+      ],
+      "explain": "Refinement keeps the backlog ready for sprint planning."
+    },
+    {
+      "id": "risk-steps",
+      "type": "fill",
+      "topic": "Agile management and risk",
+      "q": "The steps of risk management are Identification, ___, ___, Response planning and ___.",
+      "blanks": [
+        [
+          "analysis"
+        ],
+        [
+          "prioritization",
+          "prioritisation"
+        ],
+        [
+          "monitoring"
+        ]
+      ],
+      "explain": "Find the risks, judge probability and impact, rank them, plan a response, and keep watching."
+    },
+    {
+      "id": "risk-step-example",
+      "type": "match",
+      "topic": "Agile management and risk",
+      "q": "A project depends on a payment gateway. Match each action to the risk management step.",
+      "pairs": [
+        [
+          "Note that the gateway may not integrate properly",
+          "Identification"
+        ],
+        [
+          "Judge how likely a failure is and how much it would hurt",
+          "Analysis"
+        ],
+        [
+          "Rank a security issue above a minor interface issue",
+          "Prioritization"
+        ],
+        [
+          "Keep an alternative gateway ready",
+          "Response planning"
+        ],
+        [
+          "Test the gateway after every relevant update",
+          "Monitoring"
+        ]
+      ],
+      "explain": "Response planning prepares the action; monitoring checks the risk throughout the project."
+    },
+    {
+      "id": "risk-responses",
+      "type": "multi",
+      "topic": "Agile management and risk",
+      "q": "Which are possible risk responses?",
+      "correct": [
+        "Avoid",
+        "Reduce",
+        "Transfer",
+        "Accept"
+      ],
+      "wrong": [
+        "Ignore",
+        "Conceal"
+      ],
+      "explain": "Accepting a risk is a deliberate decision, which is different from ignoring it."
+    },
+    {
+      "id": "agile-risk-help",
+      "type": "multi",
+      "topic": "Agile management and risk",
+      "q": "How does Agile help reduce project risk?",
+      "correct": [
+        "Short development cycles",
+        "Continuous testing",
+        "Early delivery of important features",
+        "Frequent customer feedback"
+      ],
+      "wrong": [
+        "Postponing integration to the final release",
+        "Freezing requirements at the start"
+      ],
+      "explain": "Problems such as a failing integration surface in early cycles instead of just before delivery."
+    },
+    {
+      "id": "customer-role",
+      "type": "multi",
+      "topic": "Agile management and risk",
+      "q": "Which are responsibilities of the customer in Agile?",
+      "correct": [
+        "Prioritizing features",
+        "Giving feedback on working software",
+        "Answering developers' questions",
+        "Accepting completed features"
+      ],
+      "wrong": [
+        "Refactoring the code",
+        "Removing obstacles inside the team"
+      ],
+      "explain": "The customer is an active collaborator throughout. Refactoring is for developers, and removing obstacles is for the Scrum Master."
+    },
+    {
+      "id": "tdd-cycle",
+      "type": "match",
+      "topic": "Agile engineering practices",
+      "q": "Match each step of Test-Driven Development to what the developer does.",
+      "pairs": [
+        [
+          "Red",
+          "Write a test that fails"
+        ],
+        [
+          "Green",
+          "Write code to make the test pass"
+        ],
+        [
+          "Refactor",
+          "Improve the code without changing its behavior"
+        ]
+      ],
+      "extra": [
+        "Release the code to the customer"
+      ],
+      "explain": "The test always comes before the code."
+    },
+    {
+      "id": "pair-programming-roles",
+      "type": "fill",
+      "topic": "Agile engineering practices",
+      "q": "In pair programming, the ___ writes the code while the ___ reviews it and suggests improvements.",
+      "blanks": [
+        [
+          "driver"
+        ],
+        [
+          "navigator",
+          "observer"
+        ]
+      ],
+      "explain": "The two share one computer and swap roles regularly."
+    },
+    {
+      "id": "refactoring-definition",
+      "type": "mcq",
+      "topic": "Agile engineering practices",
+      "q": "A developer splits a long function into smaller ones, and the program behaves exactly as before. What is this called?",
+      "correct": "Refactoring",
+      "wrong": [
+        "Tailoring",
+        "Continuous integration",
+        "Prototyping"
+      ],
+      "explain": "Refactoring improves internal structure without changing external functionality."
+    },
+    {
+      "id": "ci-vs-cd",
+      "type": "mcq",
+      "topic": "Agile engineering practices",
+      "q": "How does Continuous Delivery go beyond Continuous Integration?",
+      "correct": "It keeps tested changes ready for release",
+      "wrong": [
+        "It merges code into a shared repository",
+        "It runs automated tests after each merge",
+        "It has two programmers review each change"
+      ],
+      "explain": "CI is frequent merging with automatic build and test. CD keeps the result always releasable."
+    },
+    {
+      "id": "releases-break-features",
+      "type": "multi",
+      "topic": "Agile engineering practices",
+      "q": "A team holds daily meetings and demos, but each release breaks existing features. Which practices address this directly?",
+      "correct": [
+        "Continuous integration",
+        "Test-driven development",
+        "Automated testing"
+      ],
+      "wrong": [
+        "Longer stand-up meetings",
+        "Limiting work in progress",
+        "A larger product backlog"
+      ],
+      "explain": "The problem is technical, so it needs engineering practices that catch regressions early, not more management practices."
+    },
+    {
+      "id": "collective-ownership",
+      "type": "mcq",
+      "topic": "Agile engineering practices",
+      "q": "What does collective code ownership mean?",
+      "correct": "Any team member can improve any part of the codebase",
+      "wrong": [
+        "Each module has exactly one responsible developer",
+        "The customer owns the source code from the first day",
+        "The team leader approves every change to the code"
+      ],
+      "explain": "It avoids dependence on a single person for any part of the code."
+    },
+    {
+      "id": "agile-methods-focus",
+      "type": "match",
+      "topic": "Agile methods",
+      "q": "Match each Agile method to its main focus.",
+      "pairs": [
+        [
+          "Scrum",
+          "Sprint-based management"
+        ],
+        [
+          "XP",
+          "Engineering and coding quality"
+        ],
+        [
+          "Kanban",
+          "Continuous workflow"
+        ],
+        [
+          "Crystal",
+          "People and communication"
+        ],
+        [
+          "DSDM",
+          "Time and cost constraints"
+        ],
+        [
+          "Lean",
+          "Waste elimination"
+        ]
+      ],
+      "explain": "All of them follow Agile principles but emphasize different things."
+    },
+    {
+      "id": "scrum-artifacts",
+      "type": "multi",
+      "topic": "Agile methods",
+      "q": "Which are Scrum artifacts?",
+      "correct": [
+        "Product Backlog",
+        "Sprint Backlog",
+        "Increment"
+      ],
+      "wrong": [
+        "Sprint Review",
+        "Daily Scrum",
+        "Scrum Master"
+      ],
+      "explain": "The review and the Daily Scrum are events, and the Scrum Master is a role."
+    },
+    {
+      "id": "xp-practices",
+      "type": "multi",
+      "topic": "Agile methods",
+      "q": "Which are Extreme Programming practices?",
+      "correct": [
+        "Small releases",
+        "On-site customer",
+        "Sustainable pace",
+        "Pair programming"
+      ],
+      "wrong": [
+        "Limiting work in progress",
+        "Defer commitment",
+        "MoSCoW prioritization"
+      ],
+      "explain": "Limiting WIP comes from Kanban, defer commitment from Lean, and MoSCoW from DSDM."
+    },
+    {
+      "id": "kanban-wip",
+      "type": "fill",
+      "topic": "Agile methods",
+      "q": "Kanban makes work visible on a board and limits WIP, which stands for ___.",
+      "blanks": [
+        [
+          "work in progress",
+          "work-in-progress"
+        ]
+      ],
+      "explain": "Limiting work in progress keeps the flow continuous."
+    },
+    {
+      "id": "moscow",
+      "type": "match",
+      "topic": "Agile methods",
+      "q": "Match each MoSCoW category to its meaning.",
+      "pairs": [
+        [
+          "Must have",
+          "Essential"
+        ],
+        [
+          "Should have",
+          "Important but not essential"
+        ],
+        [
+          "Could have",
+          "Desirable"
+        ],
+        [
+          "Won't have",
+          "Not in the current delivery"
+        ]
+      ],
+      "explain": "Won't have means not this time, so the requirement can return in a later delivery."
+    },
+    {
+      "id": "lean-principles",
+      "type": "multi",
+      "topic": "Agile methods",
+      "q": "Which are principles of Lean Software Development?",
+      "correct": [
+        "Eliminate waste",
+        "Build quality in",
+        "Defer commitment",
+        "Optimize the whole"
+      ],
+      "wrong": [
+        "Plan by feature",
+        "Maximize work in progress"
+      ],
+      "explain": "The seven also include create knowledge, deliver fast and respect people. Plan by feature belongs to FDD."
+    },
+    {
+      "id": "fdd-steps",
+      "type": "fill",
+      "topic": "Agile methods",
+      "q": "Feature-Driven Development has five activities: develop an overall ___, build a feature ___, plan by feature, ___ by feature and build by feature.",
+      "blanks": [
+        [
+          "model"
+        ],
+        [
+          "list"
+        ],
+        [
+          "design"
+        ]
+      ],
+      "explain": "The work is organized around small, client-valued features."
+    },
+    {
+      "id": "aup",
+      "type": "mcq",
+      "topic": "Agile methods",
+      "q": "What is the Agile Unified Process?",
+      "correct": "A simplified Unified Process that uses Agile practices",
+      "wrong": [
+        "A mix of Scrum events and Kanban boards",
+        "A formal version of Extreme Programming",
+        "A Lean method without defined phases"
+      ],
+      "explain": "It keeps the four phases: Inception, Elaboration, Construction and Transition."
+    },
+    {
+      "id": "tailoring-definition",
+      "type": "mcq",
+      "topic": "Adopting and tailoring Agile",
+      "q": "What does tailoring an Agile method mean?",
+      "correct": "Adapting its practices to the needs of a project",
+      "wrong": [
+        "Following every practice exactly as published",
+        "Replacing it with a traditional model midway",
+        "Reducing the size of the team in each sprint"
+      ],
+      "explain": "No single Agile method suits every project, so organizations select and adjust practices."
+    },
+    {
+      "id": "tailoring-examples",
+      "type": "match",
+      "topic": "Adopting and tailoring Agile",
+      "q": "Match each project to its suitable adaptation.",
+      "pairs": [
+        [
+          "Small startup",
+          "Lightweight Scrum practices"
+        ],
+        [
+          "Maintenance project",
+          "Kanban for continuous incoming work"
+        ],
+        [
+          "Safety-critical project",
+          "Stronger testing and traceability"
+        ],
+        [
+          "Distributed team",
+          "Online tools and structured communication"
+        ],
+        [
+          "Large organization",
+          "More coordination and documentation"
+        ]
+      ],
+      "explain": "Maintenance requests arrive all the time, so a continuous flow fits better than fixed sprints."
+    },
+    {
+      "id": "agile-challenges",
+      "type": "match",
+      "topic": "Adopting and tailoring Agile",
+      "q": "Match each challenge in adopting Agile to its solution.",
+      "pairs": [
+        [
+          "Resistance to change",
+          "Explain the benefits and involve employees"
+        ],
+        [
+          "Customer unavailable",
+          "Schedule regular feedback sessions"
+        ],
+        [
+          "Changing requirements",
+          "Maintain a prioritized backlog"
+        ],
+        [
+          "Lack of management support",
+          "Obtain leadership commitment"
+        ],
+        [
+          "Integration problems",
+          "Use automated builds and tests"
+        ],
+        [
+          "Lack of Agile knowledge",
+          "Provide training"
+        ]
+      ],
+      "explain": "Most of the challenges come from people and culture rather than from technology."
+    },
+    {
+      "id": "agile-documentation-myth",
+      "type": "mcq",
+      "topic": "Adopting and tailoring Agile",
+      "q": "A team stops writing any documentation because it is 'doing Agile', and knowledge is lost when a developer leaves. What should it do?",
+      "correct": "Keep essential and useful documentation",
+      "wrong": [
+        "Return to extensive documentation for all work",
+        "Rely on the task board as the only record",
+        "Move all the knowledge to the Scrum Master"
+      ],
+      "explain": "Agile values working software more than excessive documents, but it does not abolish documentation."
+    },
+    {
+      "id": "missed-sprint-fix",
+      "type": "multi",
+      "topic": "Adopting and tailoring Agile",
+      "q": "A team keeps missing its sprint goals. The retrospective finds too many tasks, late testing and unclear requirements. Which improvements fit?",
+      "correct": [
+        "Select a realistic workload",
+        "Clarify requirements before development",
+        "Involve testers from the beginning"
+      ],
+      "wrong": [
+        "Skip the next retrospective to save time",
+        "Move all testing to a separate final sprint"
+      ],
+      "explain": "Each improvement answers one cause found in the retrospective."
+    }
+  ]
+}
