@@ -86,7 +86,7 @@ export function runQuiz(root, { title, items, onLeave, onRetry }) {
     const marks = states.map((s, i) => `<i class="${s.status ?? ''}${i === at ? ' here' : ''}"></i>`).join('');
     const right = states.filter((s) => s.status === 'right').length;
     const wrong = states.filter((s) => s.status === 'wrong').length;
-    return `<div class="track" role="img" aria-label="Question ${at + 1} of ${states.length}. ${right} right, ${wrong} wrong.">${marks}</div>`;
+    return `<div class="track${states.length > 60 ? ' dense' : ''}" role="img" aria-label="Question ${at + 1} of ${states.length}. ${right} right, ${wrong} wrong.">${marks}</div>`;
   }
 
   function optionsHtml(s) {

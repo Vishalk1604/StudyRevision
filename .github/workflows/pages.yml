@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Only the newest push of a branch is built, so an older one can never publish last.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,7 +35,6 @@ jobs:
     permissions:
       pages: write
       id-token: write
-    concurrency: pages
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}

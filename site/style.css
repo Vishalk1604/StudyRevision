@@ -94,7 +94,8 @@ select { width: 100%; min-height: 2.75rem; padding: .4rem .6rem; border: 1.5px s
 
 /* Progress through a set */
 .track { display: flex; align-items: flex-end; gap: clamp(1px, .4vw, 4px); height: 1.75rem; margin: .5rem 0 2rem; border-bottom: 1.5px solid var(--line); }
-.track i { flex: 1 1 0; min-width: 1px; height: 30%; background: var(--line); }
+.track.dense { gap: 0; }
+.track i { flex: 1 1 0; min-width: 0; height: 30%; background: var(--line); }
 .track .wrong { height: 50%; background: var(--wrong); }
 .track .right { height: 75%; background: var(--right); }
 .track .here { height: 100%; }
