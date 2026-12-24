@@ -1,0 +1,1500 @@
+{
+  "title": "Requirement Engineering",
+  "sources": [
+    "Module 2/Module 2 - Slides.pdf",
+    "Module 2/Module 2 - Notes.pdf",
+    "Assignment/Module 2 - Assignment Questions.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Important Topics.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Question Bank.pdf"
+  ],
+  "questions": [
+    {
+      "id": "re-tasks",
+      "type": "match",
+      "topic": "Requirements engineering",
+      "q": "Match each requirements engineering task to its meaning.",
+      "pairs": [
+        [
+          "Inception",
+          "Understand the basic idea of the project"
+        ],
+        [
+          "Elicitation",
+          "Collect requirements from customers"
+        ],
+        [
+          "Elaboration",
+          "Analyze requirements in detail"
+        ],
+        [
+          "Negotiation",
+          "Resolve conflicts between requirements"
+        ],
+        [
+          "Specification",
+          "Document the requirements"
+        ],
+        [
+          "Validation",
+          "Check that the requirements are correct"
+        ]
+      ],
+      "extra": [
+        "Convert requirements into code"
+      ],
+      "explain": "The seventh task, requirements management, controls changes throughout the project."
+    },
+    {
+      "id": "re-order",
+      "type": "fill",
+      "topic": "Requirements engineering",
+      "q": "The first five tasks of requirements engineering in order are Inception, ___, ___, ___ and Specification.",
+      "blanks": [
+        [
+          "elicitation"
+        ],
+        [
+          "elaboration"
+        ],
+        [
+          "negotiation"
+        ]
+      ],
+      "explain": "Validation and requirements management complete the seven tasks."
+    },
+    {
+      "id": "re-purpose",
+      "type": "mcq",
+      "topic": "Requirements engineering",
+      "q": "What does requirements engineering mainly help developers do?",
+      "correct": "Understand what the customer wants before building",
+      "wrong": [
+        "Choose the programming language for the project",
+        "Measure how productive the development team is",
+        "Remove defects that are found after delivery"
+      ],
+      "explain": "It is the process of collecting, analyzing, documenting, validating and managing requirements."
+    },
+    {
+      "id": "re-negotiation-example",
+      "type": "mcq",
+      "topic": "Requirements engineering",
+      "q": "Faculty want daily SMS alerts, but management worries about the cost. They agree on weekly alerts plus an immediate one below 75% attendance. Which task is this?",
+      "correct": "Negotiation",
+      "wrong": [
+        "Validation",
+        "Elicitation",
+        "Inception"
+      ],
+      "explain": "Negotiation resolves conflicts and balances requirements against cost, time and risk."
+    },
+    {
+      "id": "re-validation-example",
+      "type": "mcq",
+      "topic": "Requirements engineering",
+      "q": "While reviewing the SRS, stakeholders notice that the fee-refund rule is missing. Which task caught this?",
+      "correct": "Validation",
+      "wrong": [
+        "Elaboration",
+        "Specification",
+        "Requirements management"
+      ],
+      "explain": "Validation reviews the documented requirements for correctness, completeness and consistency."
+    },
+    {
+      "id": "re-management-role",
+      "type": "mcq",
+      "topic": "Requirements engineering",
+      "q": "Which requirements engineering task runs continuously alongside all the others?",
+      "correct": "Requirements management",
+      "wrong": [
+        "Inception",
+        "Negotiation",
+        "Specification"
+      ],
+      "explain": "It tracks changes, maintains traceability and keeps the SRS up to date."
+    },
+    {
+      "id": "re-goals",
+      "type": "match",
+      "topic": "Requirements engineering",
+      "q": "Match each goal to the tasks that achieve it.",
+      "pairs": [
+        [
+          "Identifying requirements",
+          "Inception and elicitation"
+        ],
+        [
+          "Analyzing requirements",
+          "Elaboration and negotiation"
+        ],
+        [
+          "Documenting requirements",
+          "Specification"
+        ],
+        [
+          "Controlling requirement changes",
+          "Requirements management"
+        ]
+      ],
+      "extra": [
+        "Construction and deployment"
+      ],
+      "explain": "Checking the requirements against stakeholder needs is the remaining goal, achieved by validation."
+    },
+    {
+      "id": "requirement-types",
+      "type": "match",
+      "topic": "Types of requirements",
+      "q": "For a library system, match each requirement to its type.",
+      "pairs": [
+        [
+          "An authorized librarian can issue an available book",
+          "Functional requirement"
+        ],
+        [
+          "95% of book searches finish within two seconds",
+          "Quality requirement"
+        ],
+        [
+          "Reference-only books stay inside the library",
+          "Domain requirement"
+        ],
+        [
+          "The existing college login service must be used",
+          "Constraint"
+        ]
+      ],
+      "explain": "Functional is what it does, quality is how well, domain is a rule of the field, and a constraint limits the solution."
+    },
+    {
+      "id": "nonfunctional-pick",
+      "type": "multi",
+      "topic": "Types of requirements",
+      "q": "Which of these are non-functional requirements?",
+      "correct": [
+        "Login completes within 2 seconds",
+        "Payments are processed securely",
+        "The system scales to more users"
+      ],
+      "wrong": [
+        "Students can register online",
+        "The system calculates attendance",
+        "Results can be generated"
+      ],
+      "explain": "Non-functional requirements describe how the system performs, not what it does."
+    },
+    {
+      "id": "constraint-vs-domain",
+      "type": "mcq",
+      "topic": "Types of requirements",
+      "q": "A client says the app must run on the college's existing database server. What type of requirement is this?",
+      "correct": "Constraint",
+      "wrong": [
+        "Domain requirement",
+        "Functional requirement",
+        "Quality requirement"
+      ],
+      "explain": "It restricts the solution. A domain requirement would be a rule from the field itself, such as a borrowing rule."
+    },
+    {
+      "id": "requirement-definition",
+      "type": "fill",
+      "topic": "Types of requirements",
+      "q": "A requirement describes a ___, quality or ___ that the system must satisfy.",
+      "blanks": [
+        [
+          "capability"
+        ],
+        [
+          "constraint"
+        ]
+      ],
+      "explain": "A one-line request usually hides many such details, which have to be uncovered before coding."
+    },
+    {
+      "id": "functional-vs-nonfunctional",
+      "type": "mcq",
+      "topic": "Types of requirements",
+      "q": "Which pair shows a functional requirement followed by a matching non-functional one?",
+      "correct": "Generate results; generate results reliably",
+      "wrong": [
+        "Login within 2 seconds; user login",
+        "Secure payment; payment without failure",
+        "Fee payment; attendance calculation"
+      ],
+      "explain": "The first says what the system does and the second says how well it must do it."
+    },
+    {
+      "id": "groundwork-activities",
+      "type": "multi",
+      "topic": "Groundwork and elicitation",
+      "q": "Which activities belong to establishing the groundwork?",
+      "correct": [
+        "Identify stakeholders",
+        "Define the project scope",
+        "Identify constraints",
+        "Understand business needs"
+      ],
+      "wrong": [
+        "Draw detailed requirement models",
+        "Count function points"
+      ],
+      "explain": "Establishing communication between developers and customers is the fifth activity."
+    },
+    {
+      "id": "scope-definition",
+      "type": "mcq",
+      "topic": "Groundwork and elicitation",
+      "q": "What does defining the project scope decide?",
+      "correct": "What the software will and will not do",
+      "wrong": [
+        "Which people are involved in the project",
+        "How the team communicates with customers",
+        "How long each requirement takes to build"
+      ],
+      "explain": "Stakeholders, communication and scheduling are handled separately."
+    },
+    {
+      "id": "elicitation-techniques",
+      "type": "match",
+      "topic": "Groundwork and elicitation",
+      "q": "Match each elicitation technique to how it works.",
+      "pairs": [
+        [
+          "Interview",
+          "Ask stakeholders focused questions directly"
+        ],
+        [
+          "Questionnaire",
+          "Collect written responses from many users"
+        ],
+        [
+          "Observation",
+          "Watch users perform their real tasks"
+        ],
+        [
+          "Prototyping",
+          "Show an early model to get feedback"
+        ],
+        [
+          "Document analysis",
+          "Study existing records and policies"
+        ],
+        [
+          "Brainstorming",
+          "Generate ideas in a group discussion"
+        ]
+      ],
+      "explain": "Workshops and scenarios are also used. Different techniques reveal different needs."
+    },
+    {
+      "id": "elicit-500-students",
+      "type": "mcq",
+      "topic": "Groundwork and elicitation",
+      "q": "The team wants to know which payment methods 500 students prefer. Which technique is the most practical?",
+      "correct": "Questionnaire",
+      "wrong": [
+        "Interview",
+        "Observation",
+        "Workshop"
+      ],
+      "explain": "A written survey reaches many people at a low cost per person."
+    },
+    {
+      "id": "elicit-observation",
+      "type": "mcq",
+      "topic": "Groundwork and elicitation",
+      "q": "Office staff cannot easily describe how they handle attendance registers. Which technique reveals their actual tasks best?",
+      "correct": "Observation",
+      "wrong": [
+        "Questionnaire",
+        "Document analysis",
+        "Brainstorming"
+      ],
+      "explain": "Watching people work exposes knowledge they do not put into words."
+    },
+    {
+      "id": "elicit-scenario",
+      "type": "mcq",
+      "topic": "Groundwork and elicitation",
+      "q": "Describing how a book is issued to a student who has an unpaid fine is an example of which technique?",
+      "correct": "Scenario",
+      "wrong": [
+        "Interview",
+        "Questionnaire",
+        "Workshop"
+      ],
+      "explain": "Scenarios explore a task together with its exceptions."
+    },
+    {
+      "id": "hidden-requirements",
+      "type": "multi",
+      "topic": "Groundwork and elicitation",
+      "q": "Which techniques are effective at discovering hidden requirements?",
+      "correct": [
+        "Interviews with follow-up questions",
+        "Collaborative workshops with several stakeholders"
+      ],
+      "wrong": [
+        "Questionnaires with fixed questions",
+        "Surveys sent to a larger group"
+      ],
+      "explain": "Fixed questions cannot probe further, so users answer only what is asked."
+    },
+    {
+      "id": "questionnaire-weakness",
+      "type": "mcq",
+      "topic": "Groundwork and elicitation",
+      "q": "What is a main limitation of questionnaires?",
+      "correct": "Answers cannot be probed or clarified",
+      "wrong": [
+        "They reach only a few people",
+        "They cost more per person than interviews",
+        "They need a trained facilitator"
+      ],
+      "explain": "They also suffer from low response rates and misread questions."
+    },
+    {
+      "id": "coverage-calc",
+      "type": "fill",
+      "topic": "Groundwork and elicitation",
+      "q": "A team consulted 18 of 24 faculty members. The coverage is ___%, and at least ___ more must be consulted to reach 80%.",
+      "blanks": [
+        {
+          "number": 75
+        },
+        {
+          "number": 2
+        }
+      ],
+      "explain": "18 ÷ 24 = 75%. 80% of 24 is 19.2, which rounds up to 20, so 2 more are needed."
+    },
+    {
+      "id": "elicitation-effort",
+      "type": "fill",
+      "topic": "Groundwork and elicitation",
+      "q": "An analyst holds 12 interviews of 35 minutes, each needing 10 minutes to document, and 2 workshops of 90 minutes, each needing 30 minutes to document. The total effort is ___ hours.",
+      "blanks": [
+        {
+          "number": 13
+        }
+      ],
+      "explain": "12 × 45 = 540 minutes and 2 × 120 = 240 minutes. The total is 780 minutes, or 13 hours."
+    },
+    {
+      "id": "analysis-activities",
+      "type": "match",
+      "topic": "Requirements analysis",
+      "q": "Match each requirements analysis activity to its meaning.",
+      "pairs": [
+        [
+          "Classification",
+          "Divide requirements into categories"
+        ],
+        [
+          "Prioritization",
+          "Identify the most important requirements"
+        ],
+        [
+          "Conflict resolution",
+          "Settle requirements that contradict each other"
+        ],
+        [
+          "Feasibility analysis",
+          "Check whether requirements can be implemented"
+        ],
+        [
+          "Requirement modeling",
+          "Represent requirements using diagrams"
+        ]
+      ],
+      "explain": "Together they make the requirements clear, complete and achievable."
+    },
+    {
+      "id": "analysis-finds",
+      "type": "multi",
+      "topic": "Requirements analysis",
+      "q": "What does requirements analysis look for in the collected requirements?",
+      "correct": [
+        "Conflicts",
+        "Missing information",
+        "Inconsistencies",
+        "Errors"
+      ],
+      "wrong": [
+        "Coding defects",
+        "Unproductive developers"
+      ],
+      "explain": "It examines the requirements themselves, before any code exists."
+    },
+    {
+      "id": "knapsack-value",
+      "type": "fill",
+      "topic": "Requirements analysis",
+      "q": "Requirements A (4 days, value 18), B (3 days, value 12), C (6 days, value 28) and D (5 days, value 20) must be chosen in full. The best total value within 10 person-days is ___, and within 9 person-days it is ___.",
+      "blanks": [
+        {
+          "number": 46
+        },
+        {
+          "number": 40
+        }
+      ],
+      "explain": "A + C uses 10 days for 46. That no longer fits in 9 days, where B + C gives 40."
+    },
+    {
+      "id": "cancel-conflict",
+      "type": "mcq",
+      "topic": "Requirements analysis",
+      "q": "Students want instant cancellation of event registrations, and organizers want it blocked after a deadline. What should happen before the SRS is written?",
+      "correct": "Negotiate and define the deadline and exception rules",
+      "wrong": [
+        "Record both statements and let the developers choose",
+        "Follow the students, since they are the larger group",
+        "Leave cancellation out of the requirements entirely"
+      ],
+      "explain": "Writing both down would make the SRS contradictory. The conflict must be settled first and turned into testable rules."
+    },
+    {
+      "id": "prioritization-techniques",
+      "type": "match",
+      "topic": "Requirements analysis",
+      "q": "Match each prioritization technique to how it works.",
+      "pairs": [
+        [
+          "MoSCoW",
+          "Sort into must, should, could and won't have"
+        ],
+        [
+          "100-dollar test",
+          "Each stakeholder distributes 100 points"
+        ],
+        [
+          "Pairwise comparison",
+          "Compare requirements two at a time"
+        ],
+        [
+          "Cost-value analysis",
+          "Weigh customer value against cost to build"
+        ],
+        [
+          "Kano model",
+          "Separate basic, performance and delighter features"
+        ]
+      ],
+      "explain": "Each technique turns differing opinions into an order that stakeholders can accept."
+    },
+    {
+      "id": "win-win",
+      "type": "mcq",
+      "topic": "Requirements analysis",
+      "q": "What is the aim of win-win negotiation?",
+      "correct": "Every stakeholder gets the most important part of their need",
+      "wrong": [
+        "The stakeholder with the largest budget decides",
+        "Each requirement is cut by an equal amount",
+        "All conflicting requirements are removed"
+      ],
+      "explain": "Win conditions are reconciled into requirements that everyone can agree to."
+    },
+    {
+      "id": "scenario-modeling-help",
+      "type": "multi",
+      "topic": "Requirements analysis",
+      "q": "How does scenario-based modeling help in understanding requirements?",
+      "correct": [
+        "It shows each actor and their goals",
+        "Alternative flows reveal hidden requirements",
+        "Customers can read and correct it easily"
+      ],
+      "wrong": [
+        "It calculates the cost of each use case",
+        "It replaces the need for test cases"
+      ],
+      "explain": "Scenarios are written in the user's language, and they give a basis for test cases rather than replacing them."
+    },
+    {
+      "id": "include-extend",
+      "type": "mcq",
+      "topic": "Requirements analysis",
+      "q": "In a hotel reservation use case diagram, Apply Discount Code happens only if the guest has a code. How is it related to Make Payment?",
+      "correct": "It extends Make Payment",
+      "wrong": [
+        "It includes Make Payment",
+        "It is included by Make Payment",
+        "It is an actor of Make Payment"
+      ],
+      "explain": "Extend marks optional behavior added under a condition, while include marks behavior that is always performed."
+    },
+    {
+      "id": "srs-meaning",
+      "type": "fill",
+      "topic": "SRS and validation",
+      "q": "SRS stands for Software ___ ___. It acts as an agreement between the customer and the development team.",
+      "blanks": [
+        [
+          "requirements",
+          "requirement"
+        ],
+        [
+          "specification"
+        ]
+      ],
+      "explain": "It formally describes all functional and non-functional requirements."
+    },
+    {
+      "id": "srs-sections",
+      "type": "match",
+      "topic": "SRS and validation",
+      "q": "Match each SRS section to what it contains.",
+      "pairs": [
+        [
+          "Introduction",
+          "Purpose and scope"
+        ],
+        [
+          "Overall description",
+          "General overview of the system"
+        ],
+        [
+          "Functional requirements",
+          "Features of the system"
+        ],
+        [
+          "Non-functional requirements",
+          "Performance, security and reliability"
+        ],
+        [
+          "External interface requirements",
+          "User, hardware and software interfaces"
+        ],
+        [
+          "System constraints",
+          "Technical and operational limitations"
+        ]
+      ],
+      "explain": "These six parts are the usual contents of an SRS."
+    },
+    {
+      "id": "srs-characteristics",
+      "type": "match",
+      "topic": "SRS and validation",
+      "q": "Match each characteristic of a good SRS to its meaning.",
+      "pairs": [
+        [
+          "Complete",
+          "All necessary requirements are included"
+        ],
+        [
+          "Consistent",
+          "Requirements do not contradict each other"
+        ],
+        [
+          "Verifiable",
+          "Requirements can be tested"
+        ],
+        [
+          "Modifiable",
+          "Changes are easy to make"
+        ],
+        [
+          "Traceable",
+          "Requirements can be tracked through development"
+        ],
+        [
+          "Correct",
+          "Requirements are accurate"
+        ]
+      ],
+      "explain": "The seventh characteristic is clear, meaning understandable and unambiguous."
+    },
+    {
+      "id": "srs-inconsistent",
+      "type": "mcq",
+      "topic": "SRS and validation",
+      "q": "One section of an SRS says 'delete records after 1 year' and another says 'keep records for 5 years'. Which characteristic is violated?",
+      "correct": "Consistent",
+      "wrong": [
+        "Complete",
+        "Traceable",
+        "Modifiable"
+      ],
+      "explain": "Consistency checking exists to find such contradictions before they reach the design."
+    },
+    {
+      "id": "ambiguous-notify",
+      "type": "multi",
+      "topic": "SRS and validation",
+      "q": "An SRS says: 'The system shall notify users immediately when a payment fails.' What must be clarified before it can be tested?",
+      "correct": [
+        "The time limit meant by 'immediately'",
+        "The channel used to notify",
+        "Which events count as a failed payment",
+        "Which users are notified"
+      ],
+      "wrong": [
+        "The programming language of the module",
+        "The number of developers assigned"
+      ],
+      "explain": "A tester needs measurable, unambiguous conditions. Implementation and staffing choices do not affect what is verified."
+    },
+    {
+      "id": "testable-requirement",
+      "type": "mcq",
+      "topic": "SRS and validation",
+      "q": "Which requirement is verifiable as written?",
+      "correct": "95% of searches finish within 3 seconds with 5,000 users",
+      "wrong": [
+        "The portal shall be fast even when many people use it",
+        "Searches should normally give results without much delay",
+        "The system shall offer users a pleasant search experience"
+      ],
+      "explain": "It states a measurable limit and the load under which it applies."
+    },
+    {
+      "id": "srs-coverage",
+      "type": "fill",
+      "topic": "SRS and validation",
+      "q": "An SRS has 80 requirements: 68 have acceptance criteria, 60 are linked to test cases, and 54 have both. ___ requirements have neither, and ___ more must be linked to tests to reach 90% traceability.",
+      "blanks": [
+        {
+          "number": 6
+        },
+        {
+          "number": 12
+        }
+      ],
+      "explain": "68 + 60 − 54 = 74 have at least one, so 6 have neither. 90% of 80 is 72, and 72 − 60 = 12."
+    },
+    {
+      "id": "req-mechanisms",
+      "type": "match",
+      "topic": "SRS and validation",
+      "q": "Match each mechanism to what it does for requirements quality.",
+      "pairs": [
+        [
+          "Traceability",
+          "Links each requirement to its source, design and tests"
+        ],
+        [
+          "Change control",
+          "Assesses and approves changes before work starts"
+        ],
+        [
+          "Consistency checking",
+          "Finds contradictions and duplicate requirements"
+        ]
+      ],
+      "extra": [
+        "Predicts effort from the size of the software"
+      ],
+      "explain": "Together they prevent missing features, uncontrolled scope creep and conflicting rules."
+    },
+    {
+      "id": "traceability-benefit",
+      "type": "mcq",
+      "topic": "SRS and validation",
+      "q": "The attendance rule changes from 75% to 80%. What does a traceability matrix show the team?",
+      "correct": "Which design parts and test cases are affected",
+      "wrong": [
+        "Who should pay for the change",
+        "Whether the new rule is fair to students",
+        "How many lines of code the team writes daily"
+      ],
+      "explain": "Because the requirement is linked forward to design, code and tests, only the affected items need rework."
+    },
+    {
+      "id": "measure-metric-indicator",
+      "type": "match",
+      "topic": "Metrics and measurement",
+      "q": "Match each term to its example.",
+      "pairs": [
+        [
+          "Measure",
+          "12 confirmed defects"
+        ],
+        [
+          "Metric",
+          "1.5 defects per KLOC"
+        ],
+        [
+          "Indicator",
+          "A rising defect trend prompts extra review"
+        ]
+      ],
+      "explain": "A measure is an observed value, a metric is a quantified relationship, and an indicator supports a decision."
+    },
+    {
+      "id": "process-metrics",
+      "type": "multi",
+      "topic": "Metrics and measurement",
+      "q": "Which of these are process metrics?",
+      "correct": [
+        "Defect removal efficiency",
+        "Development cycle time",
+        "Error detection rate"
+      ],
+      "wrong": [
+        "Project cost",
+        "Number of developers",
+        "Work completed"
+      ],
+      "explain": "Process metrics aim to improve how software is developed. The others track one particular project."
+    },
+    {
+      "id": "project-metrics-purpose",
+      "type": "mcq",
+      "topic": "Metrics and measurement",
+      "q": "What is the main purpose of project metrics?",
+      "correct": "To monitor and control a particular project",
+      "wrong": [
+        "To improve the process across many projects",
+        "To describe the complexity of the source code",
+        "To rank programming languages by productivity"
+      ],
+      "explain": "Process metrics serve long-term improvement, and project metrics serve control of the current project."
+    },
+    {
+      "id": "direct-measures",
+      "type": "multi",
+      "topic": "Metrics and measurement",
+      "q": "Which of these are direct measurements?",
+      "correct": [
+        "Lines of code",
+        "Execution time",
+        "Memory usage",
+        "Number of defects"
+      ],
+      "wrong": [
+        "Maintainability",
+        "Reliability",
+        "Productivity"
+      ],
+      "explain": "Direct measurements are counted or recorded. Indirect ones are calculated from other attributes."
+    },
+    {
+      "id": "indirect-example",
+      "type": "mcq",
+      "topic": "Metrics and measurement",
+      "q": "Why is productivity an indirect measurement?",
+      "correct": "It is calculated from other measured values",
+      "wrong": [
+        "It can be counted only after delivery",
+        "It depends on opinions, not numbers",
+        "It applies to people and not software"
+      ],
+      "explain": "Productivity is derived by dividing size by effort."
+    },
+    {
+      "id": "defect-density",
+      "type": "fill",
+      "topic": "Metrics and measurement",
+      "q": "A product of 8 KLOC has 12 confirmed defects. Its defect density is ___ defects per KLOC.",
+      "blanks": [
+        {
+          "number": 1.5,
+          "tolerance": 0.001
+        }
+      ],
+      "explain": "Defect density = defects ÷ size in KLOC = 12 ÷ 8."
+    },
+    {
+      "id": "dre-basic",
+      "type": "fill",
+      "topic": "Metrics and measurement",
+      "q": "A team removes 80 defects before delivery, and 20 more are found after it. The defect removal efficiency is ___%.",
+      "blanks": [
+        {
+          "number": 80
+        }
+      ],
+      "explain": "$DRE = \\frac{E}{E+D} \\times 100 = \\frac{80}{100} \\times 100$."
+    },
+    {
+      "id": "dre-pooled",
+      "type": "fill",
+      "topic": "Metrics and measurement",
+      "q": "Release A had 84 defects removed before release and 21 found after it. Release B had 108 and 12. The DRE of A is ___%, the DRE of B is ___%, and the pooled DRE is ___% (two decimals).",
+      "blanks": [
+        {
+          "number": 80
+        },
+        {
+          "number": 90
+        },
+        {
+          "number": 85.33,
+          "tolerance": 0.05
+        }
+      ],
+      "explain": "84 ÷ 105 = 80% and 108 ÷ 120 = 90%. Pooled, 192 ÷ 225 = 85.33%, which is not the simple average of the two."
+    },
+    {
+      "id": "overrun",
+      "type": "fill",
+      "topic": "Metrics and measurement",
+      "q": "A project planned for 14 weeks and 160 person-days took 16 weeks and 184 person-days. The schedule overrun is ___% (two decimals), and the effort overrun is ___%.",
+      "blanks": [
+        {
+          "number": 14.29,
+          "tolerance": 0.05
+        },
+        {
+          "number": 15
+        }
+      ],
+      "explain": "2 ÷ 14 = 14.29% and 24 ÷ 160 = 15%. Overruns are measured against the plan."
+    },
+    {
+      "id": "tradeoff-ab",
+      "type": "mcq",
+      "topic": "Metrics and measurement",
+      "q": "Project A: 24 KLOC, 12 person-months, 36 defects. Project B: 30 KLOC, 20 person-months, 30 defects. Which statement is correct?",
+      "correct": "A is more productive, and B has the lower defect density",
+      "wrong": [
+        "B is more productive, and A has the lower defect density",
+        "A is better on both productivity and defect density",
+        "B is better on both productivity and defect density"
+      ],
+      "explain": "A gives 2,000 LOC per person-month at 1.5 defects/KLOC, and B gives 1,500 at 1.0. Speed came at the cost of quality."
+    },
+    {
+      "id": "fair-comparison",
+      "type": "multi",
+      "topic": "Metrics and measurement",
+      "q": "What must be the same for a fair comparison of defect metrics between projects?",
+      "correct": [
+        "Counting rules",
+        "Observation period",
+        "Project scope"
+      ],
+      "wrong": [
+        "Number of developers",
+        "Name of the customer"
+      ],
+      "explain": "Without consistent rules, scope and periods, the difference may come from the counting and not from quality."
+    },
+    {
+      "id": "loc-productivity",
+      "type": "fill",
+      "topic": "Size: LOC and function points",
+      "q": "A team writes 10,000 LOC in 20 person-months. Its productivity is ___ LOC per person-month.",
+      "blanks": [
+        {
+          "number": 500
+        }
+      ],
+      "explain": "Productivity = LOC ÷ effort = 10,000 ÷ 20."
+    },
+    {
+      "id": "loc-convention",
+      "type": "multi",
+      "topic": "Size: LOC and function points",
+      "q": "What should be stated when reporting size in LOC?",
+      "correct": [
+        "How comments are treated",
+        "How blank lines are treated",
+        "How generated code is treated"
+      ],
+      "wrong": [
+        "Which elicitation technique was used",
+        "The value adjustment factor"
+      ],
+      "explain": "LOC depends on the language and the counting convention. The adjustment factor belongs to function points."
+    },
+    {
+      "id": "fp-types",
+      "type": "match",
+      "topic": "Size: LOC and function points",
+      "q": "For a library system, match each function type to its example.",
+      "pairs": [
+        [
+          "External Input (EI)",
+          "Submit member details"
+        ],
+        [
+          "External Output (EO)",
+          "Produce a calculated overdue summary"
+        ],
+        [
+          "External Inquiry (EQ)",
+          "Query book availability"
+        ],
+        [
+          "Internal Logical File (ILF)",
+          "Loan data maintained by the system"
+        ],
+        [
+          "External Interface File (EIF)",
+          "Student records kept by another system"
+        ]
+      ],
+      "explain": "An output contains calculated data, while an inquiry just retrieves it. An EIF is only referenced, not maintained."
+    },
+    {
+      "id": "fp-measures",
+      "type": "mcq",
+      "topic": "Size: LOC and function points",
+      "q": "What do function points measure?",
+      "correct": "User-visible functional size",
+      "wrong": [
+        "Number of source files",
+        "Time taken by each function",
+        "Memory used by the program"
+      ],
+      "explain": "They depend on the functions delivered to the user and not on the programming language."
+    },
+    {
+      "id": "fp-first-step",
+      "type": "mcq",
+      "topic": "Size: LOC and function points",
+      "q": "What must be established first when counting function points?",
+      "correct": "The application boundary",
+      "wrong": [
+        "The adjustment factor",
+        "The programming language",
+        "The team's productivity"
+      ],
+      "explain": "The boundary decides which functions and files are internal and which are external."
+    },
+    {
+      "id": "fp-average-weights",
+      "type": "match",
+      "topic": "Size: LOC and function points",
+      "q": "Match each function type to its average-complexity weight.",
+      "pairs": [
+        [
+          "External Output",
+          "5"
+        ],
+        [
+          "External Inquiry",
+          "4"
+        ],
+        [
+          "Internal Logical File",
+          "10"
+        ],
+        [
+          "External Interface File",
+          "7"
+        ]
+      ],
+      "extra": [
+        "15"
+      ],
+      "explain": "The average weights are EI 4, EO 5, EQ 4, ILF 10 and EIF 7. Files weigh the most."
+    },
+    {
+      "id": "ufp-78",
+      "type": "fill",
+      "topic": "Size: LOC and function points",
+      "q": "With average weights, a system has 5 EI (weight 4), 3 EO (weight 5), 4 EQ (weight 4), 2 ILF (weight 10) and 1 EIF (weight 7). Its UFP is ___.",
+      "blanks": [
+        {
+          "number": 78
+        }
+      ],
+      "explain": "20 + 15 + 16 + 20 + 7 = 78 unadjusted function points."
+    },
+    {
+      "id": "ufp-effort-cost",
+      "type": "fill",
+      "topic": "Size: LOC and function points",
+      "q": "A college system has 8 EI (weight 4), 5 EO (weight 5), 4 EQ (weight 4), 3 ILF (weight 10) and 2 EIF (weight 7). Its UFP is ___. At 9 UFP per person-month, the effort is ___ person-months.",
+      "blanks": [
+        {
+          "number": 117
+        },
+        {
+          "number": 13
+        }
+      ],
+      "explain": "32 + 25 + 16 + 30 + 14 = 117, and 117 ÷ 9 = 13."
+    },
+    {
+      "id": "vaf-formula",
+      "type": "fill",
+      "topic": "Size: LOC and function points",
+      "q": "The value adjustment factor is $VAF = 0.65 + 0.01 \\times TDI$. For a TDI of 45, the VAF is ___.",
+      "blanks": [
+        {
+          "number": 1.1,
+          "tolerance": 0.001
+        }
+      ],
+      "explain": "0.65 + 0.45 = 1.10, so the unadjusted size is raised by 10%."
+    },
+    {
+      "id": "afp-calc",
+      "type": "fill",
+      "topic": "Size: LOC and function points",
+      "q": "A system has a UFP of 265 and a VAF of 1.10. Its adjusted function points are ___ (one decimal).",
+      "blanks": [
+        {
+          "number": 291.5,
+          "tolerance": 0.5
+        }
+      ],
+      "explain": "AFP = UFP × VAF = 265 × 1.10 = 291.5, or about 292."
+    },
+    {
+      "id": "ufp-mixed",
+      "type": "fill",
+      "topic": "Size: LOC and function points",
+      "q": "An e-commerce system has 5 low, 7 average and 3 high External Inputs. With weights of 3, 4 and 6, they contribute ___ function points.",
+      "blanks": [
+        {
+          "number": 61
+        }
+      ],
+      "explain": "5 × 3 + 7 × 4 + 3 × 6 = 15 + 28 + 18 = 61."
+    },
+    {
+      "id": "estimation-elements",
+      "type": "match",
+      "topic": "Estimation and decomposition",
+      "q": "Match each estimated quantity to its example.",
+      "pairs": [
+        [
+          "Size",
+          "78 function points"
+        ],
+        [
+          "Effort",
+          "40 person-days"
+        ],
+        [
+          "Duration",
+          "Five weeks"
+        ],
+        [
+          "Cost",
+          "₹1,80,000"
+        ]
+      ],
+      "explain": "Effort is the total human work, while duration is the elapsed calendar time."
+    },
+    {
+      "id": "person-month",
+      "type": "mcq",
+      "topic": "Estimation and decomposition",
+      "q": "A task needs 6 person-months of effort. Why might three people not finish it in exactly two months?",
+      "correct": "Dependencies and coordination also affect duration",
+      "wrong": [
+        "A person-month always equals one calendar month",
+        "Effort shrinks as more people join the task",
+        "Person-months measure cost and not work"
+      ],
+      "explain": "A person-month is a unit of effort. Calendar time also depends on coordination and resource availability."
+    },
+    {
+      "id": "cost-estimate",
+      "type": "fill",
+      "topic": "Estimation and decomposition",
+      "q": "Effort is 40 person-days at ₹4,000 per person-day, and infrastructure costs ₹20,000. The cost is ₹___, and with a 10% allowance it is ₹___ (digits only).",
+      "blanks": [
+        {
+          "number": 180000
+        },
+        {
+          "number": 198000
+        }
+      ],
+      "explain": "40 × 4,000 + 20,000 = 1,80,000, and 1,80,000 × 1.10 = 1,98,000."
+    },
+    {
+      "id": "decomposition-definition",
+      "type": "mcq",
+      "topic": "Estimation and decomposition",
+      "q": "What is the idea behind decomposition techniques?",
+      "correct": "Estimate small parts separately and add them up",
+      "wrong": [
+        "Apply a formula built from past project data",
+        "Take the average of several expert opinions",
+        "Compare the project with a commercial product"
+      ],
+      "explain": "A formula from historical data is empirical estimation instead."
+    },
+    {
+      "id": "three-point",
+      "type": "fill",
+      "topic": "Estimation and decomposition",
+      "q": "A task has an optimistic estimate of 8, a most likely estimate of 14 and a pessimistic estimate of 26 person-days. The three-point estimate is ___ person-days.",
+      "blanks": [
+        {
+          "number": 15
+        }
+      ],
+      "explain": "$E = \\frac{O + 4M + P}{6} = \\frac{8 + 56 + 26}{6} = 15$."
+    },
+    {
+      "id": "loc-decomposition",
+      "type": "fill",
+      "topic": "Estimation and decomposition",
+      "q": "Three modules have 1,500, 2,400 and 1,800 LOC, with productivity of 500, 600 and 450 LOC per person-month. The total effort is ___ person-months, or ___ with a 15% contingency.",
+      "blanks": [
+        {
+          "number": 11
+        },
+        {
+          "number": 12.65,
+          "tolerance": 0.01
+        }
+      ],
+      "explain": "3 + 4 + 4 = 11 person-months, and 11 × 1.15 = 12.65."
+    },
+    {
+      "id": "revised-estimate",
+      "type": "fill",
+      "topic": "Estimation and decomposition",
+      "q": "Four modules are estimated at 3, 5, 8 and 4 person-months. The third grows by 25%, and 4 person-months of integration work are added. The revised estimate is ___ person-months.",
+      "blanks": [
+        {
+          "number": 26
+        }
+      ],
+      "explain": "The original is 20. Module 3 adds 2 and integration adds 4, giving 26."
+    },
+    {
+      "id": "decomposition-limit",
+      "type": "mcq",
+      "topic": "Estimation and decomposition",
+      "q": "What is a typical weakness of decomposition?",
+      "correct": "Work missing from the breakdown is not counted",
+      "wrong": [
+        "It cannot be used without historical data",
+        "It gives no estimate for individual parts",
+        "It requires the size of the project in KLOC"
+      ],
+      "explain": "Integration work is easily forgotten, and small errors in each part add up."
+    },
+    {
+      "id": "wbs-no-history",
+      "type": "mcq",
+      "topic": "Estimation and decomposition",
+      "q": "A team has a detailed work breakdown but almost no data from similar projects. Which approach should it rely on?",
+      "correct": "Decomposition, with an empirical model as a cross-check",
+      "wrong": [
+        "An empirical model alone, using published coefficients",
+        "An empirical model, with no need for a size estimate",
+        "Neither, since both need calibrated historical data"
+      ],
+      "explain": "Empirical models depend on calibration with historical data, while the breakdown supports a bottom-up estimate directly."
+    },
+    {
+      "id": "cocomo-meaning",
+      "type": "fill",
+      "topic": "COCOMO",
+      "q": "COCOMO stands for ___ ___ Model. Its basic form estimates effort from software size in ___.",
+      "blanks": [
+        [
+          "constructive"
+        ],
+        [
+          "cost"
+        ],
+        [
+          "KLOC",
+          "kilo lines of code",
+          "thousands of lines of code"
+        ]
+      ],
+      "explain": "It is an empirical model, built from historical project data."
+    },
+    {
+      "id": "cocomo-modes",
+      "type": "match",
+      "topic": "COCOMO",
+      "q": "Match each COCOMO mode to its setting.",
+      "pairs": [
+        [
+          "Organic",
+          "Familiar work with flexible constraints"
+        ],
+        [
+          "Semi-detached",
+          "Mixed experience and intermediate constraints"
+        ],
+        [
+          "Embedded",
+          "Tight hardware or operational constraints"
+        ]
+      ],
+      "extra": [
+        "Projects built only from purchased components"
+      ],
+      "explain": "For the same size, estimated effort rises from organic to embedded."
+    },
+    {
+      "id": "cocomo-coefficients",
+      "type": "match",
+      "topic": "COCOMO",
+      "q": "Match each Basic COCOMO mode to its effort equation, with E in person-months.",
+      "pairs": [
+        [
+          "Organic",
+          "$2.4 \\times KLOC^{1.05}$"
+        ],
+        [
+          "Semi-detached",
+          "$3.0 \\times KLOC^{1.12}$"
+        ],
+        [
+          "Embedded",
+          "$3.6 \\times KLOC^{1.20}$"
+        ]
+      ],
+      "extra": [
+        "$2.5 \\times KLOC^{0.38}$"
+      ],
+      "explain": "The coefficient a rises by 0.6 per mode, and the exponent b rises too."
+    },
+    {
+      "id": "cocomo-time",
+      "type": "mcq",
+      "topic": "COCOMO",
+      "q": "Which equation gives the development time in Basic COCOMO?",
+      "correct": "$T = c \\times E^{d}$",
+      "wrong": [
+        "$T = a \\times KLOC^{b}$",
+        "$T = E \\div KLOC$",
+        "$T = c + E \\times d$"
+      ],
+      "explain": "Time in months is calculated from the effort. The coefficient c is 2.5 in all three modes."
+    },
+    {
+      "id": "cocomo-10kloc",
+      "type": "fill",
+      "topic": "COCOMO",
+      "q": "An organic project has 10 KLOC. Using $E = 2.4 \\times KLOC^{1.05}$ and $T = 2.5 \\times E^{0.38}$, the effort is ___ person-months and the time is ___ months (two decimals).",
+      "blanks": [
+        {
+          "number": 26.93,
+          "tolerance": 0.1
+        },
+        {
+          "number": 8.74,
+          "tolerance": 0.05
+        }
+      ],
+      "explain": "$10^{1.05} \\approx 11.22$, so E ≈ 26.93 and T ≈ 8.74."
+    },
+    {
+      "id": "cocomo-staff",
+      "type": "fill",
+      "topic": "COCOMO",
+      "q": "A project needs 26.93 person-months over 8.74 months. The average staffing is ___ people (two decimals).",
+      "blanks": [
+        {
+          "number": 3.08,
+          "tolerance": 0.03
+        }
+      ],
+      "explain": "Average staff = E ÷ T. The actual number can vary during development."
+    },
+    {
+      "id": "cocomo-15kloc",
+      "type": "fill",
+      "topic": "COCOMO",
+      "q": "For an organic project of 15 KLOC, with $15^{1.05} \\approx 17.175$, the Basic COCOMO effort is ___ person-months (two decimals).",
+      "blanks": [
+        {
+          "number": 41.22,
+          "tolerance": 0.1
+        }
+      ],
+      "explain": "2.4 × 17.175 ≈ 41.22. The time is then about 10.27 months, with around 4 people on average."
+    },
+    {
+      "id": "cocomo-levels",
+      "type": "match",
+      "topic": "COCOMO",
+      "q": "Match each form of COCOMO to what it uses.",
+      "pairs": [
+        [
+          "Basic",
+          "Only size and project mode"
+        ],
+        [
+          "Intermediate",
+          "Size, mode and 15 cost drivers"
+        ],
+        [
+          "Detailed",
+          "Cost drivers applied by phase and module"
+        ]
+      ],
+      "extra": [
+        "Function points without any size in KLOC"
+      ],
+      "explain": "Accuracy improves with each level, and so does the information needed."
+    },
+    {
+      "id": "cocomo-mode-atc",
+      "type": "mcq",
+      "topic": "COCOMO",
+      "q": "An air-traffic control system must meet strict hardware and operational limits. Which COCOMO mode applies?",
+      "correct": "Embedded",
+      "wrong": [
+        "Organic",
+        "Semi-detached",
+        "Intermediate"
+      ],
+      "explain": "Tight constraints point to embedded mode. Intermediate is a level of the model, not a project mode."
+    },
+    {
+      "id": "make-buy-options",
+      "type": "match",
+      "topic": "Make/buy decision",
+      "q": "Match each option to its example.",
+      "pairs": [
+        [
+          "Make",
+          "A college builds its own attendance system"
+        ],
+        [
+          "Buy",
+          "A college subscribes to a ready-made system"
+        ],
+        [
+          "Hybrid",
+          "A college buys a system and builds a custom report module"
+        ]
+      ],
+      "explain": "Buying means acquiring an existing product through a license or subscription and then configuring it."
+    },
+    {
+      "id": "make-suitable",
+      "type": "multi",
+      "topic": "Make/buy decision",
+      "q": "When is Make the suitable choice?",
+      "correct": [
+        "Existing products cannot support the workflow",
+        "Greater control over future changes is needed",
+        "There is time and staff to develop and maintain it"
+      ],
+      "wrong": [
+        "The system is needed very quickly",
+        "An existing product meets all mandatory needs"
+      ],
+      "explain": "Custom development usually takes more time and effort before deployment."
+    },
+    {
+      "id": "make-buy-factors",
+      "type": "multi",
+      "topic": "Make/buy decision",
+      "q": "Which factors should be compared in a make/buy decision?",
+      "correct": [
+        "Fit with mandatory requirements",
+        "Delivery time including setup and testing",
+        "Total cost over the same period",
+        "Integration with existing systems"
+      ],
+      "wrong": [
+        "Lines of code in the vendor's product",
+        "Number of past customers of the college"
+      ],
+      "explain": "Customization, and support and control, are also compared."
+    },
+    {
+      "id": "make-buy-cost-parts",
+      "type": "mcq",
+      "topic": "Make/buy decision",
+      "q": "A college compares only the subscription fee of a product with the development cost of its own system. What is wrong?",
+      "correct": "Setup, training, support and maintenance are left out",
+      "wrong": [
+        "Subscription fees should never be compared with costs",
+        "Development cost must be excluded from the comparison",
+        "Only the first year of each option should be counted"
+      ],
+      "explain": "Total cost must cover the same period and include every cost of running the software."
+    },
+    {
+      "id": "make-buy-3yr",
+      "type": "fill",
+      "topic": "Make/buy decision",
+      "q": "Make costs ₹4 lakh initially and ₹0.6 lakh a year. Buy costs ₹0.5 lakh initially and ₹1.5 lakh a year. Over 3 years, Make costs ₹___ lakh and Buy costs ₹___ lakh.",
+      "blanks": [
+        {
+          "number": 5.8,
+          "tolerance": 0.001
+        },
+        {
+          "number": 5
+        }
+      ],
+      "explain": "4 + 3 × 0.6 = 5.8 and 0.5 + 3 × 1.5 = 5."
+    },
+    {
+      "id": "make-buy-deadline",
+      "type": "mcq",
+      "topic": "Make/buy decision",
+      "q": "A portal is mandatory within 9 weeks. Make takes 12 weeks and is cheaper after 4 years. Buy takes 6 weeks. Both meet the requirements. Which should be chosen?",
+      "correct": "Buy, because Make misses the mandatory deadline",
+      "wrong": [
+        "Make, because it costs less in the long run",
+        "Make, because it gives more control over changes",
+        "Either one, because both meet the requirements"
+      ],
+      "explain": "A mandatory deadline rules out Make, whatever its long-term cost."
+    },
+    {
+      "id": "tco-retail",
+      "type": "fill",
+      "topic": "Make/buy decision",
+      "q": "Developing a system costs ₹8,00,000 plus ₹1,00,000 a year. Buying costs ₹5,00,000 plus ₹1,50,000 a year. Over three years, buying saves ₹___ (digits only), and the costs break even after ___ years.",
+      "blanks": [
+        {
+          "number": 150000
+        },
+        {
+          "number": 6
+        }
+      ],
+      "explain": "11,00,000 − 9,50,000 = 1,50,000. Break-even is the ₹3,00,000 initial gap ÷ the ₹50,000 yearly gap = 6 years."
+    },
+    {
+      "id": "build-buy-breakeven",
+      "type": "fill",
+      "topic": "Make/buy decision",
+      "q": "Building costs ₹7 lakh plus ₹0.8 lakh a year. Buying costs ₹4 lakh plus ₹2 lakh a year. The two options cost the same after ___ years.",
+      "blanks": [
+        {
+          "number": 2.5,
+          "tolerance": 0.001
+        }
+      ],
+      "explain": "7 + 0.8n = 4 + 2n gives n = 2.5, so building is cheaper from the end of year 3."
+    },
+    {
+      "id": "expected-cost",
+      "type": "fill",
+      "topic": "Make/buy decision",
+      "q": "Building costs ₹3,60,000 with a 25% chance of ₹1,20,000 extra. Buying costs ₹3,10,000 with a 40% chance of ₹1,50,000 extra. The expected cost of building is ₹___, and of buying ₹___ (digits only).",
+      "blanks": [
+        {
+          "number": 390000
+        },
+        {
+          "number": 370000
+        }
+      ],
+      "explain": "3,60,000 + 0.25 × 1,20,000 = 3,90,000, and 3,10,000 + 0.40 × 1,50,000 = 3,70,000."
+    },
+    {
+      "id": "vendor-claim",
+      "type": "mcq",
+      "topic": "Make/buy decision",
+      "q": "A vendor claims its library system supports the college's fine and waiver rules. What gives the strongest evidence before purchase?",
+      "correct": "A demonstration running scenarios from the SRS",
+      "wrong": [
+        "A review of the vendor's product documents",
+        "A signed statement from the vendor",
+        "A comparison of license prices"
+      ],
+      "explain": "Only running the software on the college's own rules shows how it behaves. Documents can only repeat the claim."
+    }
+  ]
+}
