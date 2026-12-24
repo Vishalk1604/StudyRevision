@@ -1,0 +1,523 @@
+{
+  "title": "Basics of Operating System and Its Structures",
+  "sources": [
+    "Module 1/Module 1 - Slides.pptx",
+    "Modules 1-2 Combined/Modules 1-2 - Notes with Mnemonics.pdf (Module 1 part)",
+    "Modules 1-2 Combined/Modules 1-2 - Last Minute Important.pdf (Module 1 part)"
+  ],
+  "questions": [
+    {
+      "id": "os-definition",
+      "type": "mcq",
+      "topic": "OS basics",
+      "q": "What is an operating system?",
+      "correct": "A program that acts as an intermediary between the user and the computer hardware",
+      "wrong": ["A program that translates source code into machine code for the hardware", "A hardware unit that controls the CPU, the memory and the I/O devices", "An application that users run to create, edit and organise their files"],
+      "explain": "The OS sits between users and hardware. Translating code is the job of a language translator."
+    },
+    {
+      "id": "os-goals",
+      "type": "multi",
+      "topic": "OS basics",
+      "q": "Which of these are goals of an operating system?",
+      "correct": ["Execute user programs and make solving user problems easier", "Make the computer system convenient to use", "Use the computer hardware efficiently"],
+      "wrong": ["Remove the need for application programs", "Give every user program direct control of the hardware"],
+      "explain": "The three goals are to execute user programs, to be convenient, and to use the hardware efficiently."
+    },
+    {
+      "id": "system-components",
+      "type": "match",
+      "topic": "OS basics",
+      "q": "Match each component of a computer system to its role.",
+      "pairs": [["Hardware", "Provides the basic computing resources"], ["Operating system", "Controls and coordinates use of the hardware"], ["Application programs", "Define how resources are used to solve user problems"], ["Users", "People, machines or other computers"]],
+      "explain": "From bottom to top the four components are hardware, operating system, application programs and users."
+    },
+    {
+      "id": "os-viewpoint-shared",
+      "type": "mcq",
+      "topic": "OS basics",
+      "q": "On a shared computer such as a mainframe, what is the operating system mainly seen as?",
+      "correct": "A resource allocator and control program",
+      "wrong": ["A tool for ease of use on a single desktop", "A battery and touch-screen optimiser", "A program that runs without any users"],
+      "explain": "A shared machine must keep all users happy, so the OS allocates resources efficiently and controls the execution of user programs."
+    },
+    {
+      "id": "os-viewpoints",
+      "type": "match",
+      "topic": "OS basics",
+      "q": "Match each kind of computer to what matters most for its operating system.",
+      "pairs": [["Mainframe or minicomputer", "Keeping all the users sharing it happy"], ["Workstation", "Dedicated resources, plus shared resources from servers"], ["Smartphone or tablet", "Usability and battery life"], ["Embedded computer in a car", "Running mainly without user intervention"]],
+      "explain": "What an OS should do depends on the point of view: shared, dedicated, mobile and embedded systems have different needs."
+    },
+    {
+      "id": "common-bus",
+      "type": "fill",
+      "topic": "OS basics",
+      "q": "One or more CPUs and device controllers connect through a common ___ that provides access to shared ___.",
+      "blanks": [["bus", "system bus"], ["memory", "main memory"]],
+      "explain": "The CPUs and devices run concurrently and compete for memory cycles over the bus."
+    },
+    {
+      "id": "services-for-user",
+      "type": "multi",
+      "topic": "OS services",
+      "q": "Which operating system services are provided mainly to help the **user**?",
+      "correct": ["Program execution", "I/O operations", "File-system manipulation", "Error detection"],
+      "wrong": ["Resource allocation", "Logging of resource usage"],
+      "explain": "Resource allocation and logging exist to keep the system itself running efficiently. The others directly help the user."
+    },
+    {
+      "id": "services-for-system",
+      "type": "multi",
+      "topic": "OS services",
+      "q": "Which services exist to keep the **system itself** operating efficiently?",
+      "correct": ["Resource allocation", "Logging", "Protection and security"],
+      "wrong": ["User interface", "Program execution", "Communications"],
+      "explain": "These three support resource sharing between many users or jobs. The other three help the user directly."
+    },
+    {
+      "id": "service-logging",
+      "type": "mcq",
+      "topic": "OS services",
+      "q": "Which service keeps track of which users use how much and what kinds of computer resources?",
+      "correct": "Logging",
+      "wrong": ["Error detection", "Resource allocation", "Communications"],
+      "explain": "Logging records usage. Resource allocation hands the resources out."
+    },
+    {
+      "id": "service-error-detection",
+      "type": "mcq",
+      "topic": "OS services",
+      "q": "A printer runs out of paper and the OS takes action so that computing stays correct and consistent. Which service is this?",
+      "correct": "Error detection",
+      "wrong": ["Logging", "Program execution", "Resource allocation"],
+      "explain": "Errors may occur in the CPU, memory, I/O devices or user programs, and the OS must take the appropriate action for each type."
+    },
+    {
+      "id": "communications-two-ways",
+      "type": "fill",
+      "topic": "OS services",
+      "q": "Processes may exchange information through shared ___ or through ___ passing, where the OS moves packets.",
+      "blanks": [["memory"], ["message"]],
+      "explain": "These are the two ways the communications service can be implemented, on one computer or across a network."
+    },
+    {
+      "id": "service-program-execution",
+      "type": "mcq",
+      "topic": "OS services",
+      "q": "Which of these belongs to the program execution service?",
+      "correct": "Loading a program into memory, running it and ending it",
+      "wrong": ["Recording how much CPU time each user has consumed", "Searching for files and managing their permissions", "Letting two processes exchange data over a network"],
+      "explain": "Program execution covers loading, running and ending a program, either normally or abnormally with an error."
+    },
+    {
+      "id": "component-tasks",
+      "type": "match",
+      "topic": "OS components",
+      "q": "Match each OS component to one of its core tasks.",
+      "pairs": [["Process management", "Creating, scheduling and terminating processes"], ["Main memory management", "Tracking which parts of memory are used and by whom"], ["File system", "Creating and deleting files and directories"], ["Mass-storage management", "Disk scheduling and free-space management"], ["Command interpreter", "Reading commands and executing the underlying system calls"]],
+      "explain": "Each component manages one kind of resource or one interface."
+    },
+    {
+      "id": "file-abstraction",
+      "type": "fill",
+      "topic": "OS components",
+      "q": "The OS abstracts different physical storage devices into a uniform logical unit called a ___.",
+      "blanks": [["file"]],
+      "explain": "HDDs, SSDs and optical drives store data in different formats, and the file hides those differences."
+    },
+    {
+      "id": "mass-storage-tasks",
+      "type": "multi",
+      "topic": "OS components",
+      "q": "Which are core tasks of mass-storage management?",
+      "correct": ["Free-space management", "Storage allocation", "Disk scheduling"],
+      "wrong": ["Suspending and resuming processes", "Reading commands typed by the user"],
+      "explain": "Disk scheduling orders the read and write requests to minimise mechanical or processing delay."
+    },
+    {
+      "id": "io-subsystem-parts",
+      "type": "multi",
+      "topic": "OS components",
+      "q": "Which are core components of the I/O subsystem?",
+      "correct": ["A buffer-caching system", "A general device-driver interface", "Drivers for specific hardware devices"],
+      "wrong": ["A long-term scheduler", "A linker and a loader"],
+      "explain": "Together they hide the peculiarities of individual hardware devices from users and applications."
+    },
+    {
+      "id": "protection-vs-security",
+      "type": "mcq",
+      "topic": "OS components",
+      "q": "Which statement separates protection from security correctly?",
+      "correct": "Protection controls access to resources; security defends against attacks",
+      "wrong": ["Protection defends against malware; security controls access to resources", "Protection applies only to hardware; security applies only to software", "Protection authenticates outsiders; security schedules the processes"],
+      "explain": "Protection regulates the access of programs, processes or users to resources. Security defends the system against external or internal attacks."
+    },
+    {
+      "id": "ram-nature",
+      "type": "mcq",
+      "topic": "OS components",
+      "q": "Which description fits main memory (RAM)?",
+      "correct": "Volatile, fast-access storage shared by the CPU and I/O devices",
+      "wrong": ["Non-volatile, slow storage used to back up all the files", "Volatile storage that is private to one device controller", "Non-volatile storage that holds every program permanently"],
+      "explain": "RAM loses its contents without power and is limited in size, so the system also relies on secondary storage."
+    },
+    {
+      "id": "outermost-layer",
+      "type": "mcq",
+      "topic": "OS components",
+      "q": "Which component is the outermost layer of the operating system?",
+      "correct": "Command interpreter (shell)",
+      "wrong": ["Main memory manager", "Device-driver interface", "Process scheduler"],
+      "explain": "The shell or GUI is the interface between the user and the system."
+    },
+    {
+      "id": "os-type-purpose",
+      "type": "match",
+      "topic": "Types of OS",
+      "q": "Match each type of operating system to its description.",
+      "pairs": [["Batch", "Runs groups of similar jobs without user interaction"], ["Time-sharing", "Gives each of many users a small slice of CPU time"], ["Real-time", "Responds within a guaranteed time limit"], ["Distributed", "Makes many networked computers appear as one system"], ["Embedded", "Runs a dedicated device with limited resources"]],
+      "explain": "Each type is defined by its main purpose."
+    },
+    {
+      "id": "os-type-examples",
+      "type": "match",
+      "topic": "Types of OS",
+      "q": "Match each type of operating system to its examples.",
+      "pairs": [["Real-time", "VxWorks, QNX"], ["Distributed", "Amoeba, Plan 9"], ["Network", "Novell NetWare, Windows Server"], ["Embedded", "Embedded Linux, Zephyr"], ["Batch", "Early IBM operating systems"]],
+      "extra": ["Windows and macOS on a personal computer"],
+      "explain": "VxWorks and QNX meet deadlines, Amoeba and Plan 9 join many machines, and Novell NetWare serves networked clients."
+    },
+    {
+      "id": "multiprogramming-switch",
+      "type": "mcq",
+      "topic": "Types of OS",
+      "q": "In a multiprogramming OS, when does the CPU move to another program in memory?",
+      "correct": "When the current program waits for I/O",
+      "wrong": ["When the user opens another window", "When a second processor becomes free", "When a whole batch of jobs has finished"],
+      "explain": "Several programs stay in memory so the CPU has something to run while one of them waits for I/O."
+    },
+    {
+      "id": "multitasking-example",
+      "type": "mcq",
+      "topic": "Types of OS",
+      "q": "One user listens to music while browsing the internet. Which type of OS does this describe best?",
+      "correct": "Multitasking",
+      "wrong": ["Batch", "Network", "Real-time"],
+      "explain": "Multitasking lets a single user run several applications at once by switching the CPU rapidly between tasks."
+    },
+    {
+      "id": "smp-vs-amp",
+      "type": "mcq",
+      "topic": "Types of OS",
+      "q": "In asymmetric multiprocessing (AMP), how do the processors work together?",
+      "correct": "One processor controls the others",
+      "wrong": ["All processors share equal responsibility", "Each processor belongs to a separate computer", "Only one processor is ever switched on"],
+      "explain": "Equal responsibility is symmetric multiprocessing (SMP). AMP has a controlling processor."
+    },
+    {
+      "id": "multiprocessing-definition",
+      "type": "mcq",
+      "topic": "Types of OS",
+      "q": "What makes an operating system a **multiprocessing** system?",
+      "correct": "It uses two or more CPUs to execute tasks simultaneously",
+      "wrong": ["It keeps several programs in memory for a single CPU", "It gives each user a time slice of a single CPU", "It groups similar jobs and runs them one by one"],
+      "explain": "Multiprocessing is about the number of processors, not the number of programs or users."
+    },
+    {
+      "id": "hard-rtos-uses",
+      "type": "multi",
+      "topic": "Types of OS",
+      "q": "Which applications need a **hard** real-time operating system?",
+      "correct": ["Aircraft control", "Medical equipment"],
+      "wrong": ["Multimedia playback", "Online gaming"],
+      "explain": "A missed deadline is unacceptable in a hard real-time system. Multimedia and gaming accept occasional delays, so they are soft real-time."
+    },
+    {
+      "id": "batch-disadvantages",
+      "type": "multi",
+      "topic": "Types of OS",
+      "q": "Which are disadvantages of a batch operating system?",
+      "correct": ["No direct interaction with users", "Long waiting time", "Errors are difficult to detect during execution"],
+      "wrong": ["Poor efficiency for repetitive tasks", "Unsuitable for large-volume processing"],
+      "explain": "Batch systems are efficient for repetitive, large-volume work such as payroll. The cost is no interaction and long waits."
+    },
+    {
+      "id": "time-slice",
+      "type": "fill",
+      "topic": "Types of OS",
+      "q": "In a time-sharing OS, the small amount of CPU time given to each user is called a ___.",
+      "blanks": [["time slice", "timeslice", "time quantum", "quantum", "slice"]],
+      "explain": "Turns come round so quickly that every user experiences smooth interaction."
+    },
+    {
+      "id": "nos-features",
+      "type": "multi",
+      "topic": "Types of OS",
+      "q": "Which are features of a network operating system?",
+      "correct": ["File sharing", "Printer sharing", "User authentication"],
+      "wrong": ["Making all computers appear as a single system", "Guaranteed response within a deadline"],
+      "explain": "A NOS provides services to networked computers. Appearing as a single system describes a distributed OS."
+    },
+    {
+      "id": "nos-weakness",
+      "type": "mcq",
+      "topic": "Types of OS",
+      "q": "Which is a disadvantage of a network operating system?",
+      "correct": "A server failure affects the clients",
+      "wrong": ["Management cannot be centralised", "Resources are hard to share", "Security is weaker than without it"],
+      "explain": "Clients depend on the server. Centralised management, easy sharing and better security are its advantages."
+    },
+    {
+      "id": "embedded-features",
+      "type": "multi",
+      "topic": "Types of OS",
+      "q": "Which statements about embedded operating systems are true?",
+      "correct": ["They are small in size", "They consume little power", "They are difficult to upgrade"],
+      "wrong": ["They offer very broad functionality", "They boot slowly"],
+      "explain": "Embedded systems boot fast and use few resources, but have limited functionality and are hard to upgrade."
+    },
+    {
+      "id": "controller-done-signal",
+      "type": "mcq",
+      "topic": "Interrupts and I/O",
+      "q": "How does a device controller tell the CPU that it has finished an operation?",
+      "correct": "It causes an interrupt",
+      "wrong": ["It calls the short-term scheduler", "It writes to the program counter", "It waits until the CPU checks it"],
+      "explain": "The interrupt lets the CPU do other work while the device operates, instead of repeatedly checking it."
+    },
+    {
+      "id": "io-data-path",
+      "type": "mcq",
+      "topic": "Interrupts and I/O",
+      "q": "During an input operation, where does the device first place its data?",
+      "correct": "In the local buffer of its controller",
+      "wrong": ["In the registers of the CPU", "In the main memory of the process", "In the cache of the file system"],
+      "explain": "I/O is from the device to the controller's local buffer. The CPU then moves the data between that buffer and main memory."
+    },
+    {
+      "id": "interrupt-driven",
+      "type": "fill",
+      "topic": "Interrupts and I/O",
+      "q": "An operating system is ___ driven.",
+      "blanks": [["interrupt", "interrupts"]],
+      "explain": "The OS reacts to hardware and software events that are signalled as interrupts."
+    },
+    {
+      "id": "interrupt-after-arrival",
+      "type": "mcq",
+      "topic": "Interrupts and I/O",
+      "q": "An interrupt signal arrives while an instruction is executing. What does the CPU do first?",
+      "correct": "Finishes the current instruction",
+      "wrong": ["Runs the interrupt service routine", "Restores the saved program state", "Terminates the running program"],
+      "explain": "The CPU finishes the instruction, saves the state, runs the service routine, restores the state and continues."
+    },
+    {
+      "id": "interrupt-order",
+      "type": "match",
+      "topic": "Interrupts and I/O",
+      "q": "Match each position to the step of interrupt handling.",
+      "pairs": [["1st", "CPU finishes the current instruction"], ["2nd", "CPU saves the registers and program counter"], ["3rd", "OS runs the interrupt service routine"], ["4th", "Saved state is restored"], ["5th", "Original program continues"]],
+      "explain": "The state is saved before the service routine and restored after it, so the program continues as if it had not been interrupted."
+    },
+    {
+      "id": "isr-name",
+      "type": "fill",
+      "topic": "Interrupts and I/O",
+      "q": "After saving the state, the OS runs an Interrupt ___ ___ to handle the interrupt.",
+      "blanks": [["service"], ["routine"]],
+      "explain": "The Interrupt Service Routine (ISR) is the code that deals with that type of interrupt."
+    },
+    {
+      "id": "interrupt-types",
+      "type": "match",
+      "topic": "Interrupts and I/O",
+      "q": "Match each event to its type of interrupt.",
+      "pairs": [["A key is pressed", "Hardware interrupt"], ["A program executes a trap instruction", "Software interrupt"], ["The system clock ticks every 10 ms", "Timer interrupt"], ["A program divides by zero", "Exception"]],
+      "explain": "Devices raise hardware interrupts, special instructions raise software interrupts, the clock raises timer interrupts, and abnormal conditions raise exceptions."
+    },
+    {
+      "id": "async-interrupts",
+      "type": "multi",
+      "topic": "Interrupts and I/O",
+      "q": "Which interrupts are asynchronous, that is, independent of the current instruction?",
+      "correct": ["Timer interrupts", "Hardware interrupts"],
+      "wrong": ["Software interrupts", "Exceptions and faults"],
+      "explain": "Software interrupts and exceptions are synchronous because the current instruction causes them."
+    },
+    {
+      "id": "exception-causes",
+      "type": "match",
+      "topic": "Interrupts and I/O",
+      "q": "Match each exception to its cause.",
+      "pairs": [["Divide by zero", "Arithmetic error"], ["Invalid instruction", "Illegal opcode"], ["Page fault", "Memory page not present"], ["Overflow", "Result too large for the arithmetic operation"]],
+      "explain": "The CPU raises an exception when it detects an abnormal condition in the current instruction."
+    },
+    {
+      "id": "timer-interrupt-purpose",
+      "type": "multi",
+      "topic": "Interrupts and I/O",
+      "q": "What are timer interrupts used for?",
+      "correct": ["Process scheduling", "Time sharing", "Maintaining system time"],
+      "wrong": ["Reporting an illegal opcode", "Signalling that a disk operation is complete"],
+      "explain": "The periodic interrupt lets the OS decide whether to switch processes and keeps the clock up to date."
+    },
+    {
+      "id": "why-interrupts",
+      "type": "mcq",
+      "topic": "Interrupts and I/O",
+      "q": "What would the CPU have to do if there were no interrupts?",
+      "correct": "Continuously check every device",
+      "wrong": ["Run every program in user mode", "Store all data in device buffers", "Give each device its own processor"],
+      "explain": "Constant checking wastes CPU time. Interrupts let the CPU respond quickly only when something happens."
+    },
+    {
+      "id": "kernel-resident",
+      "type": "mcq",
+      "topic": "Kernel and modes",
+      "q": "When is the kernel present in memory?",
+      "correct": "From start-up and throughout the computer's operation",
+      "wrong": ["Only while a system call is being handled", "Only until the first user program is loaded", "Only while the CPU has no process to run"],
+      "explain": "The kernel is loaded when the computer starts and remains resident in memory."
+    },
+    {
+      "id": "kernel-mode-statements",
+      "type": "multi",
+      "topic": "Kernel and modes",
+      "q": "Which statements are true of kernel mode?",
+      "correct": ["It has full privileges", "It can access hardware directly", "It fulfils system call requests"],
+      "wrong": ["It executes application programs", "It must use system calls to request services"],
+      "explain": "Application programs run in user mode with limited privileges and ask the kernel for anything privileged."
+    },
+    {
+      "id": "kernel-functions",
+      "type": "match",
+      "topic": "Kernel and modes",
+      "q": "Match each kernel function to an example of its work.",
+      "pairs": [["Memory management", "Paging and segmentation"], ["Security and access control", "Authentication and authorization"], ["Networking", "Socket management"], ["Process management", "Scheduling processes on the CPU"], ["File system management", "Reading and writing file data"]],
+      "explain": "The kernel also handles interrupts, device drivers and system calls."
+    },
+    {
+      "id": "user-mode-hardware",
+      "type": "mcq",
+      "topic": "Kernel and modes",
+      "q": "How does a program running in user mode get data from a hardware device?",
+      "correct": "It requests the service with a system call",
+      "wrong": ["It accesses the device registers directly", "It switches off protection for a moment", "It loads a second copy of the kernel"],
+      "explain": "User mode cannot access hardware directly, so the kernel performs the operation on its behalf."
+    },
+    {
+      "id": "syscall-definition",
+      "type": "mcq",
+      "topic": "System calls",
+      "q": "What is a system call?",
+      "correct": "A mechanism for a user program to request a service from the kernel",
+      "wrong": ["A signal sent by a device to stop the program that is running now", "A command that a user types to start a new application program", "A routine that combines object files into one executable program"],
+      "explain": "System calls are the interface between user mode and kernel mode."
+    },
+    {
+      "id": "syscall-steps",
+      "type": "match",
+      "topic": "System calls",
+      "q": "Match each position to the step in a system call such as `read()`.",
+      "pairs": [["1st", "User program calls a library function"], ["2nd", "Library function invokes the system call"], ["3rd", "CPU switches to kernel mode"], ["4th", "OS performs the requested service"], ["5th", "CPU returns to user mode with the result"]],
+      "explain": "The mode switches to kernel before the service and back to user after it."
+    },
+    {
+      "id": "syscall-categories",
+      "type": "match",
+      "topic": "System calls",
+      "q": "Match each system call to its category.",
+      "pairs": [["`fork()`", "Process control"], ["`unlink()`", "File management"], ["`ioctl()`", "Device management"], ["`getuid()`", "Information maintenance"], ["`mmap()`", "Memory management"], ["`shmget()`", "Interprocess communication"]],
+      "explain": "`unlink()` deletes a file, `ioctl()` controls a device, `mmap()` maps memory and `shmget()` obtains shared memory."
+    },
+    {
+      "id": "syscall-purposes",
+      "type": "match",
+      "topic": "System calls",
+      "q": "Match each Linux system call to its purpose.",
+      "pairs": [["`fork()`", "Create a new process"], ["`exec()`", "Execute a new program"], ["`wait()`", "Wait for a child process"], ["`exit()`", "Terminate the process"], ["`getpid()`", "Get the process ID"]],
+      "extra": ["Open a file"],
+      "explain": "All of these except `getpid()` are process control calls. `getpid()` is information maintenance."
+    },
+    {
+      "id": "ipc-syscalls",
+      "type": "multi",
+      "topic": "System calls",
+      "q": "Which of these are interprocess communication system calls?",
+      "correct": ["`pipe()`", "`socket()`", "`recv()`"],
+      "wrong": ["`brk()`", "`time()`", "`unlink()`"],
+      "explain": "`brk()` manages memory, `time()` gets information and `unlink()` deletes a file."
+    },
+    {
+      "id": "process-control-syscalls",
+      "type": "multi",
+      "topic": "System calls",
+      "q": "Which of these are process control system calls?",
+      "correct": ["`exec()`", "`wait()`", "`kill()`"],
+      "wrong": ["`open()`", "`munmap()`", "`ioctl()`"],
+      "explain": "Process control calls create, execute and terminate processes."
+    },
+    {
+      "id": "syscall-delete-file",
+      "type": "fill",
+      "topic": "System calls",
+      "q": "The Linux system call used to delete a file is ___.",
+      "blanks": [["unlink()", "unlink"]],
+      "explain": "File management calls include `open()`, `read()`, `write()`, `close()` and `unlink()`."
+    },
+    {
+      "id": "syscall-disadvantages",
+      "type": "multi",
+      "topic": "System calls",
+      "q": "Which are disadvantages of system calls?",
+      "correct": ["Mode switching adds overhead", "Frequent calls can reduce performance", "Incorrect use may leak resources"],
+      "wrong": ["They give programs insecure access to hardware", "They prevent processes from communicating"],
+      "explain": "System calls provide secure access to hardware and support communication. The cost is the switch between user and kernel mode."
+    },
+    {
+      "id": "linker-statements",
+      "type": "multi",
+      "topic": "System programs",
+      "q": "Which statements describe a **linker** and not a loader?",
+      "correct": ["It resolves external symbol references", "It produces the executable file", "It works before the program runs"],
+      "wrong": ["It allocates memory for the program", "It starts execution of the program"],
+      "explain": "The linker combines object files and libraries at build time. The loader brings the executable into main memory when the user runs it."
+    },
+    {
+      "id": "translators",
+      "type": "match",
+      "topic": "System programs",
+      "q": "Match each language translator to what it does.",
+      "pairs": [["Compiler", "Translates the entire program at once"], ["Interpreter", "Translates and executes code line by line"], ["Assembler", "Converts assembly language to machine language"]],
+      "extra": ["Combines object files into one executable"],
+      "explain": "All three are language translators, a type of system program."
+    },
+    {
+      "id": "system-program-types",
+      "type": "match",
+      "topic": "System programs",
+      "q": "Match each example to its type of system program.",
+      "pairs": [["Antivirus software", "Utility program"], ["FTP client", "Communication program"], ["Printer driver", "Device driver"], ["Compiler", "Language translator"]],
+      "explain": "Utilities do maintenance, communication programs support networking, drivers connect the OS to hardware and translators produce machine code."
+    },
+    {
+      "id": "system-program-role",
+      "type": "mcq",
+      "topic": "System programs",
+      "q": "What is the role of system programs?",
+      "correct": "They act as an interface between the OS and users or applications",
+      "wrong": ["They replace the kernel once the computer has finished starting", "They are the applications that users write to solve their problems", "They are the hardware circuits that carry out each system call"],
+      "explain": "System programs, also called system utilities, provide a platform for applications and make the system easier to use."
+    },
+    {
+      "id": "status-information",
+      "type": "mcq",
+      "topic": "System programs",
+      "q": "A program shows the date, the available memory and the free disk space. Which category of system program is it?",
+      "correct": "Status information",
+      "wrong": ["File modification", "Program loading", "Language support"],
+      "explain": "Status information programs format such data and display it on a terminal, window or file."
+    }
+  ]
+}
