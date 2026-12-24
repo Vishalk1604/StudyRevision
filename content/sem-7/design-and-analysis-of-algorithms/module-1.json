@@ -1,0 +1,1216 @@
+{
+  "title": "Advanced Algorithmic Analysis and NP-Completeness",
+  "sources": [
+    "Module 1/Module 1 - Notes.pdf",
+    "Module 1/Module 1 - Slides (merged).pdf",
+    "Module 1/Master Theorem - Exam Guide.pdf",
+    "Module 1/Tutorial Questions 1.pdf",
+    "Assignment/A1.pdf",
+    "Modules 1-2 Combined/Modules 1-2 - Picture Notes.pdf"
+  ],
+  "questions": [
+    {
+      "id": "iterative-vs-recursive-space",
+      "type": "mcq",
+      "topic": "Analysing algorithms",
+      "q": "How does the extra space of a typical recursive algorithm compare with an iterative one?",
+      "correct": "It grows with the recursion depth, because of the call stack",
+      "wrong": [
+        "It is always O(1), because no loop variables are kept",
+        "It equals the running time, because every call is stored",
+        "It is the same, because both keep one stack frame"
+      ],
+      "explain": "Each active call has its own stack frame, so space is O(depth). A loop normally needs only O(1) extra space."
+    },
+    {
+      "id": "base-case-term",
+      "type": "fill",
+      "topic": "Analysing algorithms",
+      "q": "The input for which a recursive function returns directly, without calling itself, is the ___ case. Without it the recursion never stops and the ___ overflows.",
+      "blanks": [
+        [
+          "base"
+        ],
+        [
+          "stack",
+          "call stack"
+        ]
+      ],
+      "explain": "Every recursive call must move the input toward the base case, which guarantees termination."
+    },
+    {
+      "id": "case-definitions",
+      "type": "match",
+      "topic": "Analysing algorithms",
+      "q": "Match each kind of analysis to its meaning for inputs of size $n$.",
+      "pairs": [
+        [
+          "Worst case",
+          "Maximum steps over all inputs"
+        ],
+        [
+          "Best case",
+          "Minimum steps over all inputs"
+        ],
+        [
+          "Average case",
+          "Expected steps under an assumed distribution"
+        ]
+      ],
+      "extra": [
+        "Steps for the most recently used input"
+      ],
+      "explain": "Worst case is a guarantee and is the default meaning of running time."
+    },
+    {
+      "id": "linear-search-average",
+      "type": "fill",
+      "topic": "Analysing algorithms",
+      "q": "In linear search over 9 items, the key is equally likely to be at any position. The expected number of comparisons is ___.",
+      "blanks": [
+        {
+          "number": 5
+        }
+      ],
+      "explain": "The average is $(1+2+\\dots+n)/n = (n+1)/2$, which is 5 for $n = 9$."
+    },
+    {
+      "id": "sort-search-worst",
+      "type": "match",
+      "topic": "Analysing algorithms",
+      "q": "Match each algorithm to its worst-case and best-case times.",
+      "pairs": [
+        [
+          "Insertion sort",
+          "Best $\\Theta(n)$, worst $\\Theta(n^2)$"
+        ],
+        [
+          "Quick sort",
+          "Best $\\Theta(n \\lg n)$, worst $\\Theta(n^2)$"
+        ],
+        [
+          "Merge sort",
+          "Best and worst $\\Theta(n \\lg n)$"
+        ],
+        [
+          "Binary search",
+          "Best $\\Theta(1)$, worst $\\Theta(\\lg n)$"
+        ],
+        [
+          "Linear search",
+          "Best $\\Theta(1)$, worst $\\Theta(n)$"
+        ]
+      ],
+      "explain": "Merge sort does the same work on every input. Insertion sort is fast on sorted input, and quick sort degrades when each partition removes only one element."
+    },
+    {
+      "id": "big-o-not-worst-case",
+      "type": "mcq",
+      "topic": "Analysing algorithms",
+      "q": "Which statement about cases and notation is correct?",
+      "correct": "An O, Ω or Θ bound can be given for any of the three cases",
+      "wrong": [
+        "O always means worst case and Ω always means best case",
+        "Θ may be used only for the average case",
+        "O describes the input and worst case describes the bound"
+      ],
+      "explain": "The case says which input is considered. The notation says what kind of bound is being given."
+    },
+    {
+      "id": "notation-meanings",
+      "type": "match",
+      "topic": "Asymptotic notation",
+      "q": "Match each notation to what it says about $f$ compared with $g$.",
+      "pairs": [
+        [
+          "$f = O(g)$",
+          "Upper bound (≤)"
+        ],
+        [
+          "$f = \\Omega(g)$",
+          "Lower bound (≥)"
+        ],
+        [
+          "$f = \\Theta(g)$",
+          "Tight bound (=)"
+        ],
+        [
+          "$f = o(g)$",
+          "Strictly smaller (<)"
+        ],
+        [
+          "$f = \\omega(g)$",
+          "Strictly larger (>)"
+        ]
+      ],
+      "explain": "$f = \\Theta(g)$ holds exactly when both $f = O(g)$ and $f = \\Omega(g)$ hold."
+    },
+    {
+      "id": "little-o-limit",
+      "type": "mcq",
+      "topic": "Asymptotic notation",
+      "q": "If $\\lim_{n\\to\\infty} f(n)/g(n) = 0$, which statement is the strongest correct one?",
+      "correct": "$f = o(g)$",
+      "wrong": [
+        "$f = \\Theta(g)$",
+        "$f = \\omega(g)$",
+        "$f = \\Omega(g)$"
+      ],
+      "explain": "A limit of 0 means $f$ grows strictly slower than $g$. A positive constant limit would give Θ, and an infinite limit would give ω."
+    },
+    {
+      "id": "growth-order",
+      "type": "mcq",
+      "topic": "Asymptotic notation",
+      "q": "Which list is in increasing order of growth?",
+      "correct": "$\\lg n,\\ \\sqrt{n},\\ n \\lg n,\\ n^2,\\ 2^n,\\ n!$",
+      "wrong": [
+        "$\\sqrt{n},\\ \\lg n,\\ n \\lg n,\\ n^2,\\ 2^n,\\ n!$",
+        "$\\lg n,\\ \\sqrt{n},\\ n^2,\\ n \\lg n,\\ n!,\\ 2^n$",
+        "$\\lg n,\\ n \\lg n,\\ \\sqrt{n},\\ n^2,\\ 2^n,\\ n!$"
+      ],
+      "explain": "Any power of $\\lg n$ grows slower than any positive power of $n$, and $2^n$ grows slower than $n!$."
+    },
+    {
+      "id": "bounds-of-quadratic",
+      "type": "multi",
+      "topic": "Asymptotic notation",
+      "q": "Which statements are true for $f(n) = 3n^2 + 5n + 2$?",
+      "correct": [
+        "$f(n) = \\Theta(n^2)$",
+        "$f(n) = O(n^3)$",
+        "$f(n) = \\Omega(n)$"
+      ],
+      "wrong": [
+        "$f(n) = O(n)$",
+        "$f(n) = o(n^2)$"
+      ],
+      "explain": "The tight bound is $n^2$. O may be any larger function and Ω any smaller one, but neither is then tight."
+    },
+    {
+      "id": "doubling-effect",
+      "type": "fill",
+      "topic": "Asymptotic notation",
+      "q": "Doubling $n$ makes a linear-time algorithm take about ___ times as long and a quadratic-time algorithm about ___ times as long.",
+      "blanks": [
+        {
+          "number": 2
+        },
+        {
+          "number": 4
+        }
+      ],
+      "explain": "$2n/n = 2$ and $(2n)^2/n^2 = 4$."
+    },
+    {
+      "id": "polynomially-smaller",
+      "type": "mcq",
+      "topic": "Asymptotic notation",
+      "q": "Which function is smaller than $n$ but **not** polynomially smaller?",
+      "correct": "$n/\\lg n$",
+      "wrong": [
+        "$\\sqrt{n}$",
+        "$n^{0.9}$",
+        "$\\lg n$"
+      ],
+      "explain": "$n/\\lg n$ is below $n$ only by a log factor, so no fixed $\\varepsilon > 0$ gives $n/\\lg n = O(n^{1-\\varepsilon})$."
+    },
+    {
+      "id": "algorithm-recurrences",
+      "type": "match",
+      "topic": "Recurrences",
+      "q": "Match each algorithm to its recurrence.",
+      "pairs": [
+        [
+          "Binary search",
+          "$T(n) = T(n/2) + c$"
+        ],
+        [
+          "Merge sort",
+          "$T(n) = 2T(n/2) + cn$"
+        ],
+        [
+          "Tower of Hanoi",
+          "$T(n) = 2T(n-1) + 1$"
+        ],
+        [
+          "Recursive factorial",
+          "$T(n) = T(n-1) + c$"
+        ],
+        [
+          "Naive Fibonacci",
+          "$T(n) = T(n-1) + T(n-2) + 1$"
+        ]
+      ],
+      "explain": "Add one $T(\\cdot)$ term per recursive call, then the work done outside the calls."
+    },
+    {
+      "id": "recurrence-parts",
+      "type": "match",
+      "topic": "Recurrences",
+      "q": "In $T(n) = aT(n/b) + f(n)$, match each part to its meaning.",
+      "pairs": [
+        [
+          "$a$",
+          "Number of recursive calls"
+        ],
+        [
+          "$n/b$",
+          "Size of each subproblem"
+        ],
+        [
+          "$f(n)$",
+          "Divide and combine work outside the calls"
+        ]
+      ],
+      "extra": [
+        "Depth of the recursion"
+      ],
+      "explain": "$a$ counts how many calls are made, while $b$ says how much smaller each one is."
+    },
+    {
+      "id": "hanoi-moves",
+      "type": "fill",
+      "topic": "Recurrences",
+      "q": "Tower of Hanoi satisfies $T(n) = 2T(n-1) + 1$ with $T(1) = 1$. For 5 disks it takes ___ moves.",
+      "blanks": [
+        {
+          "number": 31
+        }
+      ],
+      "explain": "The closed form is $2^n - 1$, so $2^5 - 1 = 31$."
+    },
+    {
+      "id": "handshake-count",
+      "type": "fill",
+      "topic": "Recurrences",
+      "q": "At a party of 10 guests, each new guest shakes hands with everyone already there: $T(n) = T(n-1) + (n-1)$, $T(1) = 0$. The total is ___ handshakes.",
+      "blanks": [
+        {
+          "number": 45
+        }
+      ],
+      "explain": "The sum is $n(n-1)/2 = 10 \\cdot 9/2 = 45$."
+    },
+    {
+      "id": "series-geometric",
+      "type": "mcq",
+      "topic": "Recurrences",
+      "q": "For a constant $r > 1$, the sum $1 + r + r^2 + \\dots + r^k$ is",
+      "correct": "$\\Theta(r^k)$",
+      "wrong": [
+        "$\\Theta(k)$",
+        "$\\Theta(1)$",
+        "$\\Theta(k \\cdot r^k)$"
+      ],
+      "explain": "When $r > 1$ the last term dominates. When $r = 1$ the sum is $k+1$, and when $r < 1$ it is Θ(1)."
+    },
+    {
+      "id": "subtractive-solutions",
+      "type": "match",
+      "topic": "Recurrences",
+      "q": "Match each recurrence to its order of growth.",
+      "pairs": [
+        [
+          "$T(n-1) + 1$",
+          "$\\Theta(n)$"
+        ],
+        [
+          "$T(n-1) + n$",
+          "$\\Theta(n^2)$"
+        ],
+        [
+          "$2T(n-1) + 1$",
+          "$\\Theta(2^n)$"
+        ],
+        [
+          "$T(n/2) + 1$",
+          "$\\Theta(\\lg n)$"
+        ]
+      ],
+      "extra": [
+        "$\\Theta(n \\lg n)$"
+      ],
+      "explain": "For $aT(n-b) + \\Theta(n^k)$: $a = 1$ gives $\\Theta(n^{k+1})$ and $a > 1$ gives $\\Theta(a^{n/b})$."
+    },
+    {
+      "id": "characteristic-roots",
+      "type": "mcq",
+      "topic": "Recurrences",
+      "q": "$t(n) = 5t(n-1) - 6t(n-2)$ with $t(0) = 0$, $t(1) = 1$. What is $t(n)$?",
+      "correct": "$3^n - 2^n$",
+      "wrong": [
+        "$2^n - 3^n$",
+        "$3^n + 2^n$",
+        "$(1+n)\\,2^n$"
+      ],
+      "explain": "The characteristic equation $x^2 - 5x + 6 = 0$ has roots 2 and 3. The initial conditions give coefficients $+1$ for $3^n$ and $-1$ for $2^n$."
+    },
+    {
+      "id": "characteristic-repeated",
+      "type": "mcq",
+      "topic": "Recurrences",
+      "q": "A second-order linear recurrence has a characteristic equation with one repeated root $r$. Its general solution is",
+      "correct": "$(A + Bn)\\,r^n$",
+      "wrong": [
+        "$A\\,r^n + B\\,r^n$",
+        "$A\\,r^n + B$",
+        "$A\\,n^r + B\\,r^n$"
+      ],
+      "explain": "A repeated root needs the extra factor $n$ to give two independent solutions. Distinct roots give $A r_1^n + B r_2^n$."
+    },
+    {
+      "id": "back-substitution-kth",
+      "type": "mcq",
+      "topic": "Substitution method",
+      "q": "Unrolling merge sort's $T(n) = 2T(n/2) + n$ for $k$ steps gives",
+      "correct": "$2^k T(n/2^k) + kn$",
+      "wrong": [
+        "$2^k T(n/2^k) + 2^k n$",
+        "$2T(n/2^k) + kn$",
+        "$k\\,T(n/2^k) + n$"
+      ],
+      "explain": "Each expansion doubles the number of calls, halves their size and adds another $n$ of work. Setting $k = \\lg n$ gives $n \\lg n + n$ when $T(1) = 1$."
+    },
+    {
+      "id": "merge-sort-exact",
+      "type": "fill",
+      "topic": "Substitution method",
+      "q": "$T(n) = 2T(n/2) + n$ with $T(1) = 1$. Then $T(16) = $ ___.",
+      "blanks": [
+        {
+          "number": 80
+        }
+      ],
+      "explain": "$T(n) = n \\lg n + n$, so $16 \\cdot 4 + 16 = 80$."
+    },
+    {
+      "id": "induction-exact-form",
+      "type": "mcq",
+      "topic": "Substitution method",
+      "q": "Someone proves $T(n) = 2T(\\lfloor n/2 \\rfloor) + n$ is $O(n)$ by writing $T(n) \\le cn + n = O(n)$. What is wrong?",
+      "correct": "The step must end in exactly $T(n) \\le cn$, and $cn + n > cn$",
+      "wrong": [
+        "The base case has to be checked before the inductive step",
+        "The floor cannot be removed in an upper bound",
+        "The hypothesis has to use Θ and not an upper bound"
+      ],
+      "explain": "The constant may not change during the induction. The true answer is $\\Theta(n \\lg n)$."
+    },
+    {
+      "id": "strengthen-hypothesis",
+      "type": "mcq",
+      "topic": "Substitution method",
+      "q": "The guess $T(n) \\le cn$ fails for $T(n) = 2T(\\lfloor n/2 \\rfloor) + 1$, although $T(n) = O(n)$ is true. What is the standard fix?",
+      "correct": "Prove $T(n) \\le cn - d$ for a constant $d \\ge 1$",
+      "wrong": [
+        "Prove $T(n) \\le cn + d$ for a constant $d \\ge 1$",
+        "Prove $T(n) \\le cn$ with a much larger $c$",
+        "Prove $T(n) \\le cn^2$ and then divide by $n$"
+      ],
+      "explain": "Subtracting a lower-order term makes the hypothesis stronger: $2(cn/2 - d) + 1 = cn - 2d + 1 \\le cn - d$ when $d \\ge 1$."
+    },
+    {
+      "id": "n0-equals-two",
+      "type": "mcq",
+      "topic": "Substitution method",
+      "q": "When proving $T(n) \\le c\\,n \\lg n$ with $T(1) = 1$, why is the base case not taken at $n = 1$?",
+      "correct": "$c \\cdot 1 \\cdot \\lg 1 = 0$, so the bound is false there",
+      "wrong": [
+        "The recurrence is not defined for odd values of $n$",
+        "Induction must always begin at an even number",
+        "$c$ would have to be negative at $n = 1$"
+      ],
+      "explain": "An asymptotic bound only has to hold for $n \\ge n_0$, so $n_0 = 2$ is chosen and $n = 2, 3$ serve as base cases."
+    },
+    {
+      "id": "change-of-variables",
+      "type": "mcq",
+      "topic": "Substitution method",
+      "q": "Substituting $m = \\lg n$ solves $T(n) = 2T(\\sqrt{n}) + \\lg n$. What is $T(n)$?",
+      "correct": "$\\Theta(\\lg n \\cdot \\lg\\lg n)$",
+      "wrong": [
+        "$\\Theta(n \\lg n)$",
+        "$\\Theta(\\sqrt{n}\\, \\lg n)$",
+        "$\\Theta(\\lg^2 n)$"
+      ],
+      "explain": "It becomes $S(m) = 2S(m/2) + m = \\Theta(m \\lg m)$. Replacing $m$ by $\\lg n$ gives the answer."
+    },
+    {
+      "id": "substitution-steps",
+      "type": "multi",
+      "topic": "Substitution method",
+      "q": "Which are steps of the guess-and-prove substitution method?",
+      "correct": [
+        "Guess the form of the bound",
+        "Assume the bound for all smaller inputs",
+        "Find constants that make the inductive step work"
+      ],
+      "wrong": [
+        "Compare $f(n)$ with the critical term",
+        "Check the regularity condition"
+      ],
+      "explain": "The method is a proof by strong induction. The critical term and regularity belong to the master theorem."
+    },
+    {
+      "id": "tree-level-count",
+      "type": "fill",
+      "topic": "Recursion tree",
+      "q": "In the recursion tree of $T(n) = 3T(n/4) + cn^2$, level 2 has ___ nodes, each of size $n/$___.",
+      "blanks": [
+        {
+          "number": 9
+        },
+        {
+          "number": 16
+        }
+      ],
+      "explain": "Level $i$ has $a^i$ nodes of size $n/b^i$, so level 2 has $3^2$ nodes of size $n/4^2$."
+    },
+    {
+      "id": "tree-leaf-count",
+      "type": "mcq",
+      "topic": "Recursion tree",
+      "q": "How many leaves does the recursion tree of $T(n) = aT(n/b) + f(n)$ have?",
+      "correct": "$n^{\\log_b a}$",
+      "wrong": [
+        "$n^{\\log_a b}$",
+        "$\\log_b n$",
+        "$a \\cdot \\log_b n$"
+      ],
+      "explain": "The height is $\\log_b n$ and each level multiplies the nodes by $a$, giving $a^{\\log_b n} = n^{\\log_b a}$."
+    },
+    {
+      "id": "tree-shapes",
+      "type": "match",
+      "topic": "Recursion tree",
+      "q": "Match each recurrence to where its recursion tree does most of the work.",
+      "pairs": [
+        [
+          "$2T(n/2) + n^2$",
+          "At the root"
+        ],
+        [
+          "$2T(n/2) + n$",
+          "Equally on every level"
+        ],
+        [
+          "$3T(n/2) + n$",
+          "At the leaves"
+        ]
+      ],
+      "extra": [
+        "Only on the middle level"
+      ],
+      "explain": "The level costs form geometric series with ratios $1/2$, $1$ and $3/2$. A shrinking series is root-heavy and a growing one is leaf-heavy."
+    },
+    {
+      "id": "tree-quarter-sum",
+      "type": "mcq",
+      "topic": "Recursion tree",
+      "q": "The levels of $T(n) = 3T(n/4) + cn^2$ cost $cn^2(3/16)^i$. Their infinite sum is",
+      "correct": "$\\frac{16}{13}\\,cn^2$",
+      "wrong": [
+        "$\\frac{16}{3}\\,cn^2$",
+        "$\\frac{13}{16}\\,cn^2$",
+        "$\\frac{4}{3}\\,cn^2$"
+      ],
+      "explain": "$1/(1 - 3/16) = 16/13$. The total is therefore a constant times the root cost, so $T(n) = \\Theta(n^2)$."
+    },
+    {
+      "id": "tree-unequal-split",
+      "type": "mcq",
+      "topic": "Recursion tree",
+      "q": "$T(n) = T(n/3) + T(2n/3) + cn$ solves to",
+      "correct": "$\\Theta(n \\lg n)$",
+      "wrong": [
+        "$\\Theta(n)$",
+        "$\\Theta(n^2)$",
+        "$\\Theta(n \\lg\\lg n)$"
+      ],
+      "explain": "Every complete level costs $cn$, and both the shortest path ($\\log_3 n$) and the longest ($\\log_{3/2} n$) are Θ(lg n) levels long."
+    },
+    {
+      "id": "tree-harmonic",
+      "type": "mcq",
+      "topic": "Recursion tree",
+      "q": "In the tree of $T(n) = 2T(n/2) + n/\\lg n$, level $i$ costs $n/(\\lg n - i)$. Which series does the total become?",
+      "correct": "Harmonic",
+      "wrong": [
+        "Geometric with ratio $1/2$",
+        "Arithmetic",
+        "Geometric with ratio 2"
+      ],
+      "explain": "The sum is $n(1 + 1/2 + \\dots + 1/\\lg n)$, which gives $\\Theta(n \\lg\\lg n)$."
+    },
+    {
+      "id": "master-cases",
+      "type": "match",
+      "topic": "Master theorem",
+      "q": "With $q = \\log_b a$, match each master theorem case to its result.",
+      "pairs": [
+        [
+          "$f(n)$ polynomially smaller than $n^q$",
+          "$\\Theta(n^q)$"
+        ],
+        [
+          "$f(n) = \\Theta(n^q \\lg^k n)$, $k \\ge 0$",
+          "$\\Theta(n^q \\lg^{k+1} n)$"
+        ],
+        [
+          "$f(n)$ polynomially larger and regular",
+          "$\\Theta(f(n))$"
+        ]
+      ],
+      "extra": [
+        "$\\Theta(n^q f(n))$"
+      ],
+      "explain": "The larger of leaf work and root work wins. When they tie, the lg power goes up by one."
+    },
+    {
+      "id": "critical-exponent-8",
+      "type": "fill",
+      "topic": "Master theorem",
+      "q": "For $T(n) = 8T(n/2) + n^2$, the critical term is $n$ to the power ___. This is Case ___, and $T(n) = \\Theta(n^d)$ with $d = $ ___.",
+      "blanks": [
+        {
+          "number": 3
+        },
+        {
+          "number": 1
+        },
+        {
+          "number": 3
+        }
+      ],
+      "explain": "$\\log_2 8 = 3$ and $n^2 = O(n^{3-1})$, so the leaves dominate."
+    },
+    {
+      "id": "master-karatsuba",
+      "type": "mcq",
+      "topic": "Master theorem",
+      "q": "Karatsuba multiplication satisfies $T(n) = 3T(n/2) + n$. Its exact order is",
+      "correct": "$\\Theta(n^{\\log_2 3})$",
+      "wrong": [
+        "$\\Theta(n \\lg n)$",
+        "$\\Theta(n^{\\log_3 2})$",
+        "$\\Theta(n^2)$"
+      ],
+      "explain": "Case 1 applies because $1 < \\log_2 3 \\approx 1.585$. Keep the exact exponent, since a rounded one is a different order."
+    },
+    {
+      "id": "master-n-lg-n",
+      "type": "mcq",
+      "topic": "Master theorem",
+      "q": "$T(n) = 2T(n/2) + n \\lg n$ solves to",
+      "correct": "$\\Theta(n \\lg^2 n)$",
+      "wrong": [
+        "$\\Theta(n \\lg n)$",
+        "$\\Theta(n^2)$",
+        "$\\Theta(n \\lg\\lg n)$"
+      ],
+      "explain": "This is extended Case 2 with $k = 1$. Case 3 fails because $n \\lg n$ is larger than $n$ only by a log factor."
+    },
+    {
+      "id": "master-case3-lg",
+      "type": "mcq",
+      "topic": "Master theorem",
+      "q": "$T(n) = 3T(n/4) + n \\lg n$ solves to",
+      "correct": "$\\Theta(n \\lg n)$",
+      "wrong": [
+        "$\\Theta(n \\lg^2 n)$",
+        "$\\Theta(n^{\\log_4 3})$",
+        "$\\Theta(n^{\\log_4 3} \\lg n)$"
+      ],
+      "explain": "$\\log_4 3 \\approx 0.792 < 1$, and regularity holds with $c = 3/4$, so Case 3 gives $\\Theta(f(n))$."
+    },
+    {
+      "id": "master-mixed",
+      "type": "match",
+      "topic": "Master theorem",
+      "q": "Match each recurrence to its solution.",
+      "pairs": [
+        [
+          "$4T(n/2) + n$",
+          "$\\Theta(n^2)$"
+        ],
+        [
+          "$4T(n/2) + n^2$",
+          "$\\Theta(n^2 \\lg n)$"
+        ],
+        [
+          "$4T(n/2) + n^3$",
+          "$\\Theta(n^3)$"
+        ],
+        [
+          "$4T(n/2) + n^2 \\lg n$",
+          "$\\Theta(n^2 \\lg^2 n)$"
+        ]
+      ],
+      "extra": [
+        "$\\Theta(n)$"
+      ],
+      "explain": "The critical term is $n^2$ for all four, so only $f(n)$ decides the case."
+    },
+    {
+      "id": "regularity-condition",
+      "type": "mcq",
+      "topic": "Master theorem",
+      "q": "What does the regularity condition of Case 3 require for large $n$?",
+      "correct": "$a\\,f(n/b) \\le c\\,f(n)$ for some constant $c < 1$",
+      "wrong": [
+        "$a\\,f(n/b) \\ge c\\,f(n)$ for some constant $c > 1$",
+        "$b\\,f(n/a) \\le c\\,f(n)$ for some constant $c < 1$",
+        "$f(n) \\le c\\,n^{\\log_b a}$ for some constant $c < 1$"
+      ],
+      "explain": "It says each level costs at most a fixed fraction of the level above, so the root dominates."
+    },
+    {
+      "id": "regularity-ratio",
+      "type": "fill",
+      "topic": "Master theorem",
+      "q": "For $T(n) = 3T(n/2) + n^2$, regularity holds with the smallest constant $c = $ ___ (as a decimal).",
+      "blanks": [
+        {
+          "number": 0.75
+        }
+      ],
+      "explain": "$3(n/2)^2 = \\frac{3}{4}n^2$, so $c = 3/4$."
+    },
+    {
+      "id": "largest-epsilon",
+      "type": "fill",
+      "topic": "Master theorem",
+      "q": "For $T(n) = 4T(n/2) + \\sqrt{n}$, the largest $\\varepsilon$ with $f(n) = O(n^{\\log_2 4 - \\varepsilon})$ is ___.",
+      "blanks": [
+        {
+          "number": 1.5
+        }
+      ],
+      "explain": "The gap is $\\log_2 4 - 1/2 = 1.5$. Any smaller positive value also works."
+    },
+    {
+      "id": "cheat-sheet-algorithms",
+      "type": "match",
+      "topic": "Master theorem",
+      "q": "Match each algorithm to its running time.",
+      "pairs": [
+        [
+          "Binary search",
+          "$\\Theta(\\lg n)$"
+        ],
+        [
+          "Merge sort",
+          "$\\Theta(n \\lg n)$"
+        ],
+        [
+          "Strassen",
+          "$\\Theta(n^{\\log_2 7})$"
+        ],
+        [
+          "Naive divide-and-conquer matrix multiplication",
+          "$\\Theta(n^3)$"
+        ],
+        [
+          "Karatsuba",
+          "$\\Theta(n^{\\log_2 3})$"
+        ]
+      ],
+      "explain": "Strassen uses 7 half-size products where the naive method uses 8, which lowers the exponent from 3 to about 2.807."
+    },
+    {
+      "id": "master-parameter-a",
+      "type": "mcq",
+      "topic": "Master theorem",
+      "q": "$T(n) = aT(n/2) + n^2$. For which $a$ is the answer $\\Theta(n^2 \\lg n)$?",
+      "correct": "$a = 4$",
+      "wrong": [
+        "$a = 2$",
+        "$a = 8$",
+        "$a = 1$"
+      ],
+      "explain": "Case 2 needs $\\log_2 a = 2$. Smaller $a$ gives $\\Theta(n^2)$ and larger $a$ gives $\\Theta(n^{\\log_2 a})$."
+    },
+    {
+      "id": "master-not-applicable",
+      "type": "multi",
+      "topic": "Master theorem limits",
+      "q": "Which recurrences are **not** in the form the master theorem needs?",
+      "correct": [
+        "$T(n) = T(n-1) + n$",
+        "$T(n) = 2^n\\,T(n/2) + n$",
+        "$T(n) = T(n/3) + T(2n/3) + n$",
+        "$T(n) = 0.5\\,T(n/2) + n$"
+      ],
+      "wrong": [
+        "$T(n) = T(n/2) + 1$",
+        "$T(n) = 7T(n/3) + n^2$"
+      ],
+      "explain": "The form needs constant $a \\ge 1$, constant $b > 1$ and equal-sized subproblems."
+    },
+    {
+      "id": "gap-case",
+      "type": "mcq",
+      "topic": "Master theorem limits",
+      "q": "Why does no standard case cover $T(n) = 2T(n/2) + n/\\lg n$?",
+      "correct": "$f(n)$ is smaller than $n$, but not by a power of $n$",
+      "wrong": [
+        "$f(n)$ is larger than $n$, but fails regularity",
+        "The two subproblems have different sizes",
+        "The number of subproblems is not constant"
+      ],
+      "explain": "It falls in the gap between Cases 1 and 2, because $k = -1$. A recursion tree gives $\\Theta(n \\lg\\lg n)$."
+    },
+    {
+      "id": "extended-master",
+      "type": "match",
+      "topic": "Master theorem limits",
+      "q": "For $T(n) = 2T(n/2) + f(n)$, match $f(n)$ to the solution.",
+      "pairs": [
+        [
+          "$n$",
+          "$\\Theta(n \\lg n)$"
+        ],
+        [
+          "$n \\lg n$",
+          "$\\Theta(n \\lg^2 n)$"
+        ],
+        [
+          "$n/\\lg n$",
+          "$\\Theta(n \\lg\\lg n)$"
+        ],
+        [
+          "$n/\\lg^2 n$",
+          "$\\Theta(n)$"
+        ]
+      ],
+      "explain": "In $n \\lg^k n$: $k \\ge 0$ raises the lg power by one, $k = -1$ gives $\\lg\\lg n$, and $k < -1$ leaves only the leaf cost."
+    },
+    {
+      "id": "akra-bazzi-p",
+      "type": "fill",
+      "topic": "Master theorem limits",
+      "q": "Akra–Bazzi for $T(n) = T(n/3) + T(2n/3) + n$ needs $p$ with $(1/3)^p + (2/3)^p = 1$. Here $p = $ ___.",
+      "blanks": [
+        {
+          "number": 1
+        }
+      ],
+      "explain": "$1/3 + 2/3 = 1$, so $p = 1$, and the theorem gives $\\Theta(n \\lg n)$."
+    },
+    {
+      "id": "method-choice",
+      "type": "match",
+      "topic": "Master theorem limits",
+      "q": "Match each question to the most suitable method.",
+      "pairs": [
+        [
+          "$T(n) = 2T(n/2) + n^2$",
+          "Master theorem"
+        ],
+        [
+          "$T(n) = T(n-1) + n$",
+          "Back-substitution"
+        ],
+        [
+          "$T(n) = T(n/3) + T(2n/3) + n$",
+          "Recursion tree"
+        ],
+        [
+          "$t(n) = t(n-1) + t(n-2)$",
+          "Characteristic equation"
+        ],
+        [
+          "$T(n) = 2T(\\sqrt{n}) + \\lg n$",
+          "Change of variables"
+        ]
+      ],
+      "explain": "Equal division suits the master theorem, subtraction suits unrolling, and unequal parts suit a recursion tree."
+    },
+    {
+      "id": "np-stands-for",
+      "type": "fill",
+      "topic": "P and NP",
+      "q": "NP stands for ___ polynomial time. A short proof that lets a YES answer be checked quickly is called a ___.",
+      "blanks": [
+        [
+          "nondeterministic",
+          "non deterministic"
+        ],
+        [
+          "certificate",
+          "witness"
+        ]
+      ],
+      "explain": "NP does not mean non-polynomial. Its YES answers can be verified in polynomial time."
+    },
+    {
+      "id": "class-p-definition",
+      "type": "mcq",
+      "topic": "P and NP",
+      "q": "Which problems make up the class P?",
+      "correct": "Decision problems a deterministic algorithm solves in polynomial time",
+      "wrong": [
+        "Decision problems whose answers can only be checked in polynomial time",
+        "Optimisation problems with a known exponential algorithm",
+        "All problems that a computer can solve in finite time"
+      ],
+      "explain": "P is the class of problems that are easy to solve, in $O(n^k)$ worst-case time for a constant $k$."
+    },
+    {
+      "id": "problems-in-p",
+      "type": "multi",
+      "topic": "P and NP",
+      "q": "Which of these are in P?",
+      "correct": [
+        "Minimum spanning tree",
+        "2-colouring a graph",
+        "Fractional knapsack",
+        "Single-source shortest path"
+      ],
+      "wrong": [
+        "Halting problem",
+        "Finding the shortest travelling salesman tour (assuming P ≠ NP)"
+      ],
+      "explain": "The first four have polynomial algorithms. Halting is undecidable, and finding the shortest tour is NP-hard."
+    },
+    {
+      "id": "p-subset-np",
+      "type": "mcq",
+      "topic": "P and NP",
+      "q": "Why is P a subset of NP?",
+      "correct": "A problem solved in polynomial time can also be verified by solving it",
+      "wrong": [
+        "Every NP problem has already been solved in polynomial time",
+        "Certificates are always shorter than the input",
+        "Nondeterministic algorithms are slower than deterministic ones"
+      ],
+      "explain": "The verifier can ignore the certificate and solve the problem. Whether P = NP is still open."
+    },
+    {
+      "id": "pseudo-polynomial",
+      "type": "mcq",
+      "topic": "P and NP",
+      "q": "0/1 knapsack has an $O(nW)$ algorithm. Why does this not place it in P?",
+      "correct": "$W$ is written in $\\lg W$ bits, so $nW$ is exponential in the input size",
+      "wrong": [
+        "The algorithm gives only an approximate answer",
+        "The algorithm needs more than polynomial space for every $W$",
+        "$W$ has to be larger than $2^n$ in every instance"
+      ],
+      "explain": "$O(nW) = O(n \\cdot 2^{\\lg W})$. Such a running time is called pseudo-polynomial."
+    },
+    {
+      "id": "nondeterministic-operations",
+      "type": "match",
+      "topic": "P and NP",
+      "q": "Match each operation of a nondeterministic algorithm to its role.",
+      "pairs": [
+        [
+          "Choice(S)",
+          "Guesses an element of a set"
+        ],
+        [
+          "Success()",
+          "Ends the run with YES"
+        ],
+        [
+          "Failure()",
+          "Ends the run without success"
+        ]
+      ],
+      "extra": [
+        "Sorts the set before searching"
+      ],
+      "explain": "The guess plays the part of the certificate, and the checking stage is the verifier."
+    },
+    {
+      "id": "nondeterministic-search",
+      "type": "mcq",
+      "topic": "P and NP",
+      "q": "What is the nondeterministic time to search for $x$ in an unsorted array of $n$ elements?",
+      "correct": "$O(1)$",
+      "wrong": [
+        "$O(\\lg n)$",
+        "$O(n)$",
+        "$O(n \\lg n)$"
+      ],
+      "explain": "The algorithm guesses the position and makes one comparison. A deterministic search needs Θ(n)."
+    },
+    {
+      "id": "decision-version",
+      "type": "mcq",
+      "topic": "P and NP",
+      "q": "How is an optimisation problem turned into its decision version?",
+      "correct": "Ask whether a solution meets a threshold $k$",
+      "wrong": [
+        "Ask for every solution in sorted order",
+        "Ask for the best solution of a smaller input",
+        "Ask for the number of optimal solutions"
+      ],
+      "explain": "For example, \"find the shortest tour\" becomes \"is there a tour of length at most $k$?\"."
+    },
+    {
+      "id": "class-meanings",
+      "type": "match",
+      "topic": "NP-completeness",
+      "q": "Match each class to its short description.",
+      "pairs": [
+        [
+          "P",
+          "Easy to solve"
+        ],
+        [
+          "NP",
+          "Easy to verify"
+        ],
+        [
+          "NP-complete",
+          "Hardest problems inside NP"
+        ],
+        [
+          "NP-hard",
+          "At least as hard as every NP problem"
+        ]
+      ],
+      "explain": "NP-complete is the overlap of NP and NP-hard."
+    },
+    {
+      "id": "npc-conditions",
+      "type": "multi",
+      "topic": "NP-completeness",
+      "q": "Which two conditions together make a problem $L$ NP-complete?",
+      "correct": [
+        "$L$ is in NP",
+        "A known NP-complete problem reduces to $L$ in polynomial time"
+      ],
+      "wrong": [
+        "$L$ reduces to a problem in P",
+        "$L$ is an optimisation problem",
+        "$L$ has no exponential-time algorithm"
+      ],
+      "explain": "The first gives fast verification and the second gives NP-hardness. The second alone shows only NP-hard."
+    },
+    {
+      "id": "cook-levin",
+      "type": "mcq",
+      "topic": "NP-completeness",
+      "q": "What does the Cook–Levin theorem state?",
+      "correct": "SAT is NP-complete",
+      "wrong": [
+        "P is not equal to NP",
+        "CLIQUE reduces to VERTEX-COVER",
+        "The halting problem is undecidable"
+      ],
+      "explain": "SAT was the first problem proved NP-complete, directly from the definition of NP. Later proofs reduce from known NP-complete problems."
+    },
+    {
+      "id": "npc-in-p-collapse",
+      "type": "mcq",
+      "topic": "NP-completeness",
+      "q": "What follows if one NP-complete problem is solved in polynomial time?",
+      "correct": "P = NP",
+      "wrong": [
+        "Only that problem moves into P",
+        "NP-hard problems all become decidable",
+        "P becomes a proper subset of NP"
+      ],
+      "explain": "Every NP problem reduces to that problem, so all of NP would be solvable in polynomial time."
+    },
+    {
+      "id": "halting-class",
+      "type": "mcq",
+      "topic": "NP-completeness",
+      "q": "How is the halting problem classified?",
+      "correct": "NP-hard but not in NP",
+      "wrong": [
+        "NP-complete",
+        "In NP but not NP-hard",
+        "In P"
+      ],
+      "explain": "SAT reduces to it, so it is NP-hard. It is undecidable, so it cannot be in NP and is not NP-complete."
+    },
+    {
+      "id": "tsp-optimisation-not-np",
+      "type": "mcq",
+      "topic": "NP-completeness",
+      "q": "Why is finding the shortest travelling salesman tour not in NP?",
+      "correct": "It is not a yes/no question, and NP holds only decision problems",
+      "wrong": [
+        "It has been proved to need exponential time",
+        "No tour can be checked in polynomial time",
+        "It is easier than the decision version"
+      ],
+      "explain": "It is NP-hard because the decision version reduces to it. The decision version itself is NP-complete."
+    },
+    {
+      "id": "np-hard-facts",
+      "type": "multi",
+      "topic": "NP-completeness",
+      "q": "Which statements about NP-hard problems are true?",
+      "correct": [
+        "Every NP problem reduces to them",
+        "They may be optimisation problems",
+        "Some of them are undecidable"
+      ],
+      "wrong": [
+        "They are all in NP",
+        "They are proved hard by counting steps directly"
+      ],
+      "explain": "An NP-hard problem need not be in NP. Hardness is shown by reduction from a known hard problem."
+    },
+    {
+      "id": "npc-certificates",
+      "type": "match",
+      "topic": "NP-completeness",
+      "q": "Match each NP-complete problem to its certificate.",
+      "pairs": [
+        [
+          "SAT",
+          "A truth assignment"
+        ],
+        [
+          "CLIQUE",
+          "$k$ mutually adjacent vertices"
+        ],
+        [
+          "HAM-CYCLE",
+          "An order visiting every vertex once"
+        ],
+        [
+          "SUBSET-SUM",
+          "A subset adding up to the target"
+        ],
+        [
+          "3-COLOUR",
+          "A colouring with no clashing edge"
+        ]
+      ],
+      "explain": "Each certificate can be checked in polynomial time, which places the problem in NP."
+    },
+    {
+      "id": "subset-sum-example",
+      "type": "fill",
+      "topic": "NP-completeness",
+      "q": "In $S = \\{3, 7, 11, 14, 19\\}$, the only subset with sum 28 is $\\{3, 11, $ ___$\\}$. Brute force would examine ___ subsets.",
+      "blanks": [
+        {
+          "number": 14
+        },
+        {
+          "number": 32
+        }
+      ],
+      "explain": "$3 + 11 + 14 = 28$, and a set of 5 elements has $2^5 = 32$ subsets."
+    },
+    {
+      "id": "two-vs-three-colour",
+      "type": "mcq",
+      "topic": "NP-completeness",
+      "q": "How do 2-colouring and 3-colouring a graph compare?",
+      "correct": "2-colouring is in P, 3-colouring is NP-complete",
+      "wrong": [
+        "Both are in P",
+        "Both are NP-complete",
+        "2-colouring is NP-complete, 3-colouring is in P"
+      ],
+      "explain": "2-colouring is a bipartite test by BFS in $O(V+E)$. 3-SAT reduces to 3-colouring."
+    },
+    {
+      "id": "reduction-meaning",
+      "type": "mcq",
+      "topic": "Reductions",
+      "q": "$A \\le_p B$ tells us that",
+      "correct": "$B$ is at least as hard as $A$",
+      "wrong": [
+        "$A$ is at least as hard as $B$",
+        "$A$ and $B$ are equally hard",
+        "$B$ can be solved in polynomial time"
+      ],
+      "explain": "An algorithm for $B$ also solves $A$ after a polynomial-time translation."
+    },
+    {
+      "id": "reduction-direction",
+      "type": "mcq",
+      "topic": "Reductions",
+      "q": "To show that a new problem $X$ is NP-hard, which reduction is needed?",
+      "correct": "From a known NP-complete problem to $X$",
+      "wrong": [
+        "From $X$ to a known NP-complete problem",
+        "From $X$ to a problem in P",
+        "From a problem in P to $X$"
+      ],
+      "explain": "Reducing $X$ to a hard problem shows only that $X$ is no harder than that problem."
+    },
+    {
+      "id": "reduction-lemma",
+      "type": "fill",
+      "topic": "Reductions",
+      "q": "If $A \\le_p B$ and $B$ is in P, then $A$ is in ___. If $A \\le_p B$ and $B \\le_p C$, then $A \\le_p C$, so the relation is ___.",
+      "blanks": [
+        [
+          "P",
+          "class P"
+        ],
+        [
+          "transitive"
+        ]
+      ],
+      "explain": "A polynomial of a polynomial is a polynomial, so the translations can be chained."
+    },
+    {
+      "id": "clique-to-vc",
+      "type": "mcq",
+      "topic": "Reductions",
+      "q": "The reduction from CLIQUE to VERTEX-COVER maps $(G, k)$ to",
+      "correct": "$(\\overline{G},\\ |V| - k)$",
+      "wrong": [
+        "$(G,\\ |V| - k)$",
+        "$(\\overline{G},\\ k)$",
+        "$(\\overline{G},\\ |E| - k)$"
+      ],
+      "explain": "$C$ is a clique in $G$ exactly when the remaining $|V| - |C|$ vertices cover every edge of the complement graph."
+    },
+    {
+      "id": "ham-to-tsp",
+      "type": "mcq",
+      "topic": "Reductions",
+      "q": "HAM-CYCLE reduces to TSP by giving graph edges cost 0 and non-edges cost 1. What threshold is asked for?",
+      "correct": "A tour of cost at most 0",
+      "wrong": [
+        "A tour of cost at most 1",
+        "A tour of cost at most $|V|$",
+        "A tour of cost at most $|E|$"
+      ],
+      "explain": "A tour of cost 0 uses only edges of the graph, so it is a Hamiltonian cycle. With weights 1 and 2 the threshold would be $|V|$."
+    },
+    {
+      "id": "sat-to-clique-size",
+      "type": "fill",
+      "topic": "Reductions",
+      "q": "Reducing 3-CNF-SAT to CLIQUE makes one vertex per literal occurrence. A formula with 5 clauses gives ___ vertices, and the clique asked for has size ___.",
+      "blanks": [
+        {
+          "number": 15
+        },
+        {
+          "number": 5
+        }
+      ],
+      "explain": "There are 3 literals per clause, and a satisfying assignment supplies one true literal from each clause."
+    },
+    {
+      "id": "sat-to-clique-edges",
+      "type": "mcq",
+      "topic": "Reductions",
+      "q": "In the reduction from 3-CNF-SAT to CLIQUE, when are two vertices joined by an edge?",
+      "correct": "They are in different clauses and are not $x$ and $\\lnot x$",
+      "wrong": [
+        "They are in the same clause and are not $x$ and $\\lnot x$",
+        "They are in different clauses and use the same variable",
+        "They are in the same clause or are $x$ and $\\lnot x$"
+      ],
+      "explain": "A clique of size $k$ then picks one literal from each clause, all of which can be true together."
+    }
+  ]
+}
